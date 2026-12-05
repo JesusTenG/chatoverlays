@@ -4,7 +4,8 @@ import { getCatalog, getCategories, getTemplate, getFeaturedTemplates, absoluteU
 import { getMessages, localizePath, guidePath, type Locale } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/metadata';
 import { skinDocument } from '@/lib/skin-document';
-import { getSkins, getBasePreview } from '@/lib/skins';
+import { getSkins } from '@/lib/skins';
+import { getHeroBackdropSkins } from '@/lib/hero-previews';
 import { Gallery } from './gallery';
 import { PreviewMedia } from './preview-media';
 import { Breadcrumbs, ChatStyleLink, ChatStyleLogo, ChatStyleButton, StructuredData } from './site-chrome';
@@ -33,30 +34,15 @@ export function homeMetadata(locale: Locale) {
 export function HomePage({ locale }: { locale: Locale }) {
   const { home: h, seo } = getMessages(locale);
   const catalog = getCatalog(locale);
-  const backdropSkins = [
-    getSkins('sleeping-cats').find(skin => skin.id === 725),
-    getSkins('y2k-media-player').find(skin => skin.id === 988),
-    getSkins('lofi-windows-93').find(skin => skin.id === 1119),
-    getBasePreview('magical-love'),
-    getSkins('arcade-pixel').find(skin => skin.id === 1068),
-    getBasePreview('daydream'),
-    getBasePreview('retromon-silver'),
-    getSkins('sleeping-cats').find(skin => skin.id === 776),
-    getBasePreview('lunar-omen'),
-    getSkins('kuromi').find(skin => skin.id === 682),
-    getSkins('microchip-flow').find(skin => skin.id === 965),
-    getSkins('floral-cuteness').find(skin => skin.id === 952),
-    getSkins('neo-tokyo').find(skin => skin.id === 939),
-    getSkins('poker-stack').find(skin => skin.id === 818),
-  ];
+  const backdropSkins = getHeroBackdropSkins();
   return <div className="home-page">
     <section className="hero-section">
-      <HeroBackdrop bubbles={
+      <HeroBackdrop locale={locale} bubbles={
         backdropSkins.flatMap(skin => skin ? [{
           id: skin.id,
           href: localizePath('/overlays/' + skin.preview.split('/')[3] + '/', locale),
           label: catalog.find(template => template.slug === skin.preview.split('/')[3])!.name + ' · ' + skin.name,
-          preview: locale === 'de' ? skin.preview : skin.preview.replace(/\.html$/, `.${locale}.html`),
+          preview: skin.preview,
         }] : [])}/>
       <div className="hero wrap">
       <div className="hero-heading"><h1><span className="headline-line">{h.hero[0]}</span>{' '}<span className="headline-line accent">{h.hero[1]}</span></h1><p>{h.tagline}</p><div className="hero-actions"><ChatStyleButton href="https://chatstyle.gg/" label={h.platform}/><a className="button hero-discover" href="#templates"><GridIcon/>{h.discover}</a></div></div>

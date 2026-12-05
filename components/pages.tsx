@@ -15,6 +15,9 @@ import { getGuideBundle, getGuides, articlePath, guidesPath } from '@/lib/guides
 import { GuideExamples } from './guide-pages';
 import { DiscoverCard } from './discover-card';
 import { HeroBackdrop } from './hero-backdrop';
+import templateSearchCopy from '@/source/template-search-copy.json';
+
+const searchCopy: Record<string, Record<Locale, { heading: string; body: string }>> = templateSearchCopy;
 
 function RichText({ text, locale }: { text: string; locale: Locale }) {
   return <>{text.split(/(\[[^\]]+\]\(\/[^)]+\))/g).map((part, index) => {
@@ -53,7 +56,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           id: skin.id,
           href: localizePath('/overlays/' + skin.preview.split('/')[3] + '/', locale),
           label: catalog.find(template => template.slug === skin.preview.split('/')[3])!.name + ' · ' + skin.name,
-          document: skinDocument(skin.preview, locale, true),
+          preview: locale === 'de' ? skin.preview : skin.preview.replace(/\.html$/, `.${locale}.html`),
         }] : [])}/>
       <div className="hero wrap">
       <div className="hero-heading"><h1><span className="headline-line">{h.hero[0]}</span>{' '}<span className="headline-line accent">{h.hero[1]}</span></h1><p>{h.tagline}</p><div className="hero-actions"><ChatStyleButton href="https://chatstyle.gg/" label={h.platform}/><a className="button hero-discover" href="#templates"><GridIcon/>{h.discover}</a></div></div>
@@ -71,8 +74,8 @@ export function HomePage({ locale }: { locale: Locale }) {
 export function templateMetadata(slug: string, locale: Locale) {
   const template = getTemplate(slug, locale);
   if (!template) notFound();
-  const { seo } = getMessages(locale);
-  return pageMetadata(`/overlays/${slug}/`, seo.detailTitle.replace('{name}', template.name).replace('{category}', template.category), `${template.description} ${seo.detailDescription}`, template.image, locale);
+  const copy = searchCopy[slug][locale];
+  return pageMetadata(`/overlays/${slug}/`, `${template.name} · ${copy.heading}`, copy.body, template.image, locale);
 }
 export function TemplatePage({ slug, locale }: { slug: string; locale: Locale }) {
   const template = getTemplate(slug, locale);
@@ -81,14 +84,45 @@ export function TemplatePage({ slug, locale }: { slug: string; locale: Locale })
   const category = getCategories(locale).find(item => item.slug === template.categorySlug)!;
   const related = getCatalog(locale).filter(item => item.slug !== slug && item.categorySlug === template.categorySlug).slice(0, 3);
   const skins = getSkins(slug);
+  const { templateSetup: setup, sleepingCats } = getMessages(locale);
+  const copy = searchCopy[slug][locale];
+  const guides = getGuides(locale);
+  const guidePriority = [
+    'add-chat-overlay-obs',
+    ...guides.filter(guide => guide.examples.some(example => example.slug === slug)).map(guide => guide.slug),
+    'customize-chatstyle',
+    'chat-overlay-skins',
+    'obs-chat-not-showing',
+  ];
+  const recommendedGuides = [...new Set(guidePriority)].slice(0, 4)
+    .map(guideSlug => guides.find(guide => guide.slug === guideSlug)!);
   return <div className="wrap detail-page" data-category={template.categorySlug}><Breadcrumbs name={template.name} category={category}/>
-    <section className="detail-hero"><PreviewMedia key={slug} template={template} mode="detail"/><div className="detail-copy"><h1 data-reveal>{template.name}</h1><p className="lead">{template.description}</p><ChatStyleButton href={template.shopUrl}/><p className="shop-note">{template.free ? ui.free : ui.price}</p><div className="design-note"><h2>{ui.forStream}</h2><p>{template.advice}</p></div></div></section>
+    <section className="detail-hero"><PreviewMedia key={slug} template={template} mode="detail"/><div className="detail-copy"><h1 data-reveal>{template.name}</h1><p className="lead">{template.description}</p>{slug === 'sleeping-cats' && <section className="cat-colors" aria-labelledby="cat-colors-title"><h2 id="cat-colors-title">{sleepingCats.line}</h2><p>{sleepingCats.body}</p><a className="button button-outline" href="#skins">{sleepingCats.link}</a></section>}<ChatStyleButton href={template.shopUrl}/><p className="shop-note">{template.free ? ui.free : ui.price}</p><div className="design-note"><h2>{copy.heading}</h2><p>{copy.body}</p></div></div></section>
     {skins.length > 0 && <SkinGallery key={slug} skins={skins.map(skin => ({ ...skin, document: skinDocument(skin.preview, locale) }))} templateName={template.name}/>}
-    <DiscoverCard locale={locale}/>
-    <aside className="template-guides"><h2>{getGuideBundle(locale).ui.nav}</h2><div>{getGuides(locale).filter(guide => guide.examples.some(example => example.slug === slug)).slice(0, 2).map(guide => <Link key={guide.slug} href={localizePath(articlePath(guide.slug), locale)}>{guide.heading}</Link>)}<Link href={localizePath(guidesPath, locale)}>{getGuideBundle(locale).ui.all}</Link></div></aside>
+    <section className="template-setup" aria-labelledby="template-setup-title">
+      <h2 id="template-setup-title">{setup.heading.replace('{name}', () => template.name)}</h2>
+      <ol>{setup.steps.map(([title, description], index) => (
+        <li key={title} className={index === 1 ? 'template-setup-optional' : undefined}>
+          {index === 1 && <span className="template-setup-label">{setup.optional}</span>}
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>
+      ))}</ol>
+      <div className="template-setup-actions">
+        <ChatStyleButton href={template.shopUrl} label={setup.cta}/>
+        <Link className="button button-outline" href={localizePath(articlePath('add-chat-overlay-obs'), locale)}>{setup.guide}</Link>
+      </div>
+    </section>
     <section className="section related-section"><h2 data-reveal>{ui.related}</h2><div className="template-grid">{related.map(item => <TemplateCard key={item.slug} template={item}/>)}</div></section>
+    <DiscoverCard locale={locale}/>
+    <aside className="template-guides" aria-labelledby="template-guide-title">
+      <h2 id="template-guide-title">{setup.recommendations}</h2>
+      <ul>{recommendedGuides.map(guide => (
+        <li key={guide.slug}><Link className="button button-outline" href={localizePath(articlePath(guide.slug), locale)}>{guide.heading}</Link></li>
+      ))}</ul>
+    </aside>
     <StructuredData data={{ '@graph': [
-      { '@type': 'CreativeWork', inLanguage: locale, name: template.name, description: template.description, image: absoluteUrl(template.image), url: absoluteUrl(localizePath(`/overlays/${slug}/`, locale)), creator: { '@type': 'Person', name: config.creator, url: config.creatorUrl }, sameAs: template.url },
+      { '@type': 'CreativeWork', inLanguage: locale, name: template.name, description: copy.body, image: absoluteUrl(template.image), url: absoluteUrl(localizePath(`/overlays/${slug}/`, locale)), creator: { '@type': 'Person', name: config.creator, url: config.creatorUrl }, sameAs: template.url },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: ui.home, item: absoluteUrl(localizePath('/', locale)) }, { '@type': 'ListItem', position: 2, name: category.name, item: absoluteUrl(localizePath(`/styles/${category.slug}/`, locale)) }, { '@type': 'ListItem', position: 3, name: template.name, item: absoluteUrl(localizePath(`/overlays/${slug}/`, locale)) }] },
     ] }}/>
   </div>;

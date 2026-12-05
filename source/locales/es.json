@@ -1,4 +1,29 @@
 {
+  "templateSetup": {
+    "heading": "Configura {name} en OBS",
+    "cta": "Configurar esta plantilla en",
+    "guide": "Leer la guía completa de OBS",
+    "steps": [
+      [
+        "Abre la plantilla en ChatStyle",
+        "Inicia sesión como streamer, conecta el canal que quieras mostrar y selecciona esta plantilla para tu overlay."
+      ],
+      [
+        "Personaliza el diseño",
+        "Si quieres, elige un skin o ajusta los colores, la fuente y el espaciado disponibles. Comprueba cómo se ve un mensaje largo antes de guardar."
+      ],
+      [
+        "Copia la URL del overlay en directo",
+        "Guarda tu overlay en ChatStyle y copia la URL en directo de tu canal. Esta es la dirección que usarás en OBS."
+      ],
+      [
+        "Pega la URL en OBS",
+        "En tu escena de OBS, elige Fuentes → + → Navegador. Pega la URL del overlay en el campo URL, ajusta el ancho y el alto y envía un mensaje de prueba."
+      ]
+    ],
+    "optional": "Opcional",
+    "recommendations": "Guías recomendadas"
+  },
   "ui": {
     "skip": "Saltar al contenido",
     "home": "Inicio",
@@ -34,8 +59,8 @@
     "pausePreviews": "Pausar vistas previas",
     "playPreviews": "Reproducir vistas previas",
     "forStream": "Para tu directo",
-    "free": "Gratis en ChatStyle.",
-    "price": "Consulta el precio y las opciones de personalización en ChatStyle.",
+    "free": "Plantilla gratuita. Personalízala en ChatStyle.",
+    "price": "Personaliza esta plantilla y consulta su precio en ChatStyle.",
     "related": "Más de este estilo.",
     "skinsTitle": "Un estilo. Tu versión.",
     "skins": "variantes",
@@ -56,7 +81,7 @@
       "Chat con",
       "carácter"
     ],
-    "tagline": "Descubre overlays de chat animados y compara sus skins. Encuentra el estilo para tu directo de Twitch, personalízalo en ChatStyle y sigue nuestras guías para añadirlo a OBS.",
+    "tagline": "Descubre overlays animados y prueba sus skins. Personaliza cualquier plantilla en ChatStyle y añádela a OBS con nuestras guías.",
     "discover": "Explorar overlays",
     "platform": "Descubre",
     "gallery": "Encuentra tu estilo.",
@@ -203,5 +228,10 @@
     "checked": "{count} plantillas marcadas como Free en el catálogo de ChatStyle, comprobadas el {date}. Diseños de toda la comunidad; consulta las condiciones actuales en cada página original.",
     "free": "Publicada como gratuita en ChatStyle",
     "all": "Mostrar las {count} plantillas gratuitas"
+  },
+  "sleepingCats": {
+    "line": "Tu gato. Tu color.",
+    "body": "Elige el aspecto de los gatos que duermen sobre las burbujas. Candy aporta rosa suave, Matcha verde claro y Tiger rayas naranjas. Si habilitas los skins para espectadores en ChatStyle, cada persona del chat podrá elegir su color entre las variantes que ofrezcas.",
+    "link": "Explorar colores de gato"
   }
 }

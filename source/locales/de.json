@@ -1,4 +1,29 @@
 {
+  "templateSetup": {
+    "heading": "{name} in OBS einrichten",
+    "cta": "Dieses Template einrichten auf",
+    "guide": "Ausführliche OBS-Anleitung lesen",
+    "steps": [
+      [
+        "Template auf ChatStyle öffnen",
+        "Melde dich als Streamer an, verbinde den gewünschten Kanal und wähle dieses Template für dein Overlay aus."
+      ],
+      [
+        "Design anpassen",
+        "Wähle bei Bedarf einen Skin oder passe verfügbare Farben, Schrift und Abstände an. Prüfe vor dem Speichern, wie eine längere Nachricht aussieht."
+      ],
+      [
+        "Live-Overlay-URL kopieren",
+        "Speichere dein Overlay in ChatStyle und kopiere die Live-URL für deinen Kanal. Diese Adresse brauchst du in OBS."
+      ],
+      [
+        "URL in OBS einfügen",
+        "Wähle in deiner OBS-Szene Quellen → + → Browser. Füge die Live-Overlay-URL ins URL-Feld ein, stelle Breite und Höhe ein und sende eine Testnachricht."
+      ]
+    ],
+    "optional": "Optional",
+    "recommendations": "Empfohlene Guides"
+  },
   "ui": {
     "skip": "Zum Inhalt",
     "home": "Start",
@@ -34,8 +59,8 @@
     "pausePreviews": "Vorschauen pausieren",
     "playPreviews": "Vorschauen abspielen",
     "forStream": "Für deinen Stream",
-    "free": "Kostenlos auf ChatStyle.",
-    "price": "Preis und Anpassungen findest du auf ChatStyle.",
+    "free": "Kostenloses Template. Anpassung auf ChatStyle möglich.",
+    "price": "Passe dieses Template auf ChatStyle an. Dort findest du auch den Preis.",
     "related": "Mehr in diesem Stil.",
     "skinsTitle": "Ein Look. Deine Variante.",
     "skins": "Skins",
@@ -56,7 +81,7 @@
       "Chat mit",
       "Charakter"
     ],
-    "tagline": "Entdecke animierte Chat-Overlays und vergleiche ihre Skins. Finde den Look für deinen Twitch-Stream, passe ihn auf ChatStyle an und bring ihn mit unseren Guides in OBS.",
+    "tagline": "Entdecke animierte Chat-Overlays und vergleiche ihre Skins. Jedes Template lässt sich auf ChatStyle anpassen und mit unseren Anleitungen in OBS einrichten.",
     "discover": "Overlays entdecken",
     "platform": "Entdecke",
     "gallery": "Finde deinen Look.",
@@ -203,5 +228,10 @@
     "checked": "{count} im ChatStyle-Katalog als Free markierte Templates, geprüft am {date}. Designs aus der gesamten Community; aktuelle Bedingungen stehen auf der jeweiligen Originalseite.",
     "free": "Auf ChatStyle als kostenlos gelistet",
     "all": "Alle {count} kostenlosen Templates zeigen"
+  },
+  "sleepingCats": {
+    "line": "Deine Katze. Deine Farbe.",
+    "body": "Wähle den Look der Katzen, die auf deinen Chatblasen schlafen. Candy bringt sanftes Rosa, Matcha zartes Grün und Tiger orangefarbene Streifen in deinen Stream. Wenn du Zuschauer-Skins auf ChatStyle freigibst, kann jeder im Chat aus den verfügbaren Varianten seine Katzenfarbe wählen.",
+    "link": "Katzenfarben entdecken"
   }
 }

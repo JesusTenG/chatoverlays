@@ -1,0 +1,562 @@
+{
+  "neo-tokyo": {
+    "en": {
+      "heading": "Retro CRT cyberpunk chat overlay",
+      "body": "Neo Tokyo looks like a stack of dark desktop terminals with pixel text and window controls. Compare VHS for a retro monitor look or Shibuya for a purple cyberpunk scene."
+    },
+    "de": {
+      "heading": "Cyberpunk-Chat-Overlay im Retro-CRT-Stil",
+      "body": "Dunkle Terminalfenster, Pixelschrift und Fensterknöpfe machen Neo Tokyo zum Chat für Cyberpunk-Szenen. VHS erinnert an alte Monitore, Shibuya setzt violette Akzente."
+    },
+    "es": {
+      "heading": "Overlay cyberpunk de terminal CRT retro",
+      "body": "Neo Tokyo apila ventanas oscuras con texto pixelado. Prueba VHS para una estética de monitor retro o Shibuya para una escena cyberpunk violeta."
+    }
+  },
+  "lofi-windows-93": {
+    "en": {
+      "heading": "90s Windows chat overlay with lo-fi skins",
+      "body": "Turn your chat into a stack of retro desktop windows. Sakura brings pink to a cozy scene, Miami leans into vaporwave, and Dark suits a dim OBS layout."
+    },
+    "de": {
+      "heading": "Lo-Fi-Chat-Overlay im Windows-Look der 90er",
+      "body": "Die Nachrichten erscheinen als gestapelte Desktopfenster. Sakura passt in rosa Cozy-Szenen, Miami bringt Vaporwave-Farben und Dark eignet sich für dunkle OBS-Layouts."
+    },
+    "es": {
+      "heading": "Overlay lo-fi de chat estilo Windows de los 90",
+      "body": "El chat se apila en ventanas de escritorio retro. Sakura aporta rosa, Miami se acerca al vaporwave y Dark combina con escenas oscuras de OBS."
+    }
+  },
+  "lunar-omen": {
+    "en": {
+      "heading": "Gothic moon and occult chat overlay",
+      "body": "A moon emblem and ivory edge give the dark chat panels a gothic look. Use Amethyst for purple dark fantasy or compare Ritual and Blood for a red horror scene."
+    },
+    "de": {
+      "heading": "Gotisches Mond-Chat-Overlay für Horrorstreams",
+      "body": "Mondemblem und elfenbeinfarbene Konturen passen zu okkulten und gotischen Szenen. Amethyst setzt violette Akzente, Ritual und Blood passen zu roten Horrorlayouts."
+    },
+    "es": {
+      "heading": "Overlay gótico de chat con lunas y motivos ocultos",
+      "body": "La luna y el borde marfil encajan en escenas góticas. Prueba Amethyst para fantasía oscura violeta o Ritual y Blood para un directo de terror en rojo."
+    }
+  },
+  "whatschat-lofi": {
+    "en": {
+      "heading": "Retro messenger chat overlay for cozy streams",
+      "body": "A pale desktop messenger window frames the conversation. Compare Matcha and Mint for a calm study layout or Dark for a late-night Just Chatting scene."
+    },
+    "de": {
+      "heading": "Retro-Messenger-Chat-Overlay für Cozy-Streams",
+      "body": "Ein helles Messenger-Fenster rahmt die Unterhaltung ein. Matcha und Mint passen zu ruhigen Study-Streams, Dark zu späten Just-Chatting-Szenen."
+    },
+    "es": {
+      "heading": "Overlay de chat estilo mensajería retro y lo-fi",
+      "body": "Una ventana clara de mensajería enmarca la conversación. Compara Matcha y Mint para estudio o Dark para un directo nocturno de charla."
+    }
+  },
+  "chromatic-flow": {
+    "en": {
+      "heading": "RGB gradient chat overlay with event cards",
+      "body": "Slim gradients border dark messages, while event cards take up more room. Try it in a futuristic gaming layout that uses RGB accents sparingly."
+    },
+    "de": {
+      "heading": "RGB-Chat-Overlay mit Farbverläufen und Event-Karten",
+      "body": "Schmale Farbverläufe umrahmen dunkle Nachrichten. Größere Event-Karten brauchen etwas mehr Fläche. Das passt zu futuristischen Gaming-Szenen mit gezielten RGB-Akzenten."
+    },
+    "es": {
+      "heading": "Overlay RGB de chat con degradados y tarjetas de eventos",
+      "body": "Los degradados finos rodean mensajes oscuros y las tarjetas de eventos ocupan más espacio. Encaja en escenas futuristas con acentos RGB."
+    }
+  },
+  "magical-love": {
+    "en": {
+      "heading": "Pastel magical girl anime chat overlay",
+      "body": "Hearts, stars and moons give these pale bubbles a magical girl look. Compare Strawberry for soft pink with Kuromi for a darker anime scene."
+    },
+    "de": {
+      "heading": "Magical-Girl-Chat-Overlay mit Herzen und Sternen",
+      "body": "Herzen, Sterne und Monde rahmen helle Nachrichtenblasen. Strawberry passt zu rosa Anime-Szenen, Kuromi bringt einen dunkleren Kontrast."
+    },
+    "es": {
+      "heading": "Overlay pastel de chat de anime magical girl",
+      "body": "Corazones, estrellas y lunas enmarcan burbujas claras. Strawberry aporta rosa suave y Kuromi un estilo anime más oscuro."
+    }
+  },
+  "illusion-frames": {
+    "en": {
+      "heading": "Black and white chat overlay with tilted avatars",
+      "body": "Dark outer frames, white message panels and angled avatar tiles separate chat from busy gameplay. Try it beside a monochrome webcam frame."
+    },
+    "de": {
+      "heading": "Schwarzweißes Chat-Overlay mit geneigten Avataren",
+      "body": "Dunkle Außenrahmen, weiße Textflächen und geneigte Avatar-Kacheln setzen den Chat vom Spielbild ab. Das passt neben einen schwarzweißen Webcamrahmen."
+    },
+    "es": {
+      "heading": "Overlay de chat en blanco y negro con avatares inclinados",
+      "body": "Los bordes oscuros y los paneles blancos destacan sobre el juego. Los avatares inclinados combinan con un marco de cámara monocromo."
+    }
+  },
+  "skate-check": {
+    "en": {
+      "heading": "Checkerboard skate chat overlay",
+      "body": "Chunky patterned cards give chat a skate-zine look. Pick Surf for a warm checkerboard, Zigzag for a graphic monochrome scene or Bubblegum for bright pink and cyan."
+    },
+    "de": {
+      "heading": "Skater-Chat-Overlay mit Schachbrettmuster",
+      "body": "Die gemusterten Karten erinnern an Skate-Zines. Surf zeigt ein warmes Schachbrettmuster, Zigzag setzt auf Schwarzweiß und Bubblegum kombiniert Pink mit Cyan."
+    },
+    "es": {
+      "heading": "Overlay de chat skater con damero",
+      "body": "Las tarjetas estampadas recuerdan a los fanzines de skate. Surf ofrece un damero cálido, Zigzag un patrón monocromo y Bubblegum mezcla rosa y cian."
+    }
+  },
+  "medieval-announcement": {
+    "en": {
+      "heading": "Medieval heraldry chat overlay for fantasy RPGs",
+      "body": "Shield badges and brown announcement panels fit a tabletop or medieval RPG stream. Compare Obsidian and Ice to match the heraldry to your scene."
+    },
+    "de": {
+      "heading": "Mittelalterliches Chat-Overlay mit Wappen für RPGs",
+      "body": "Schildwappen und braune Tafeln passen zu Pen-and-Paper und mittelalterlichen RPG-Streams. Vergleiche Obsidian und Ice für unterschiedliche Wappen im selben Layout."
+    },
+    "es": {
+      "heading": "Overlay de chat medieval con escudos para RPG",
+      "body": "Los escudos y paneles marrones encajan en rol de mesa y RPG medievales. Compara Obsidian e Ice para elegir la heráldica de tu escena."
+    }
+  },
+  "neon-chat": {
+    "en": {
+      "heading": "Retro vaporwave chat overlay with neon sunsets",
+      "body": "Thin neon frames, striped suns and vivid gradients fit vaporwave and synthwave streams. Try Sunrise or Sunset for the retro sun motif, or Grid for a darker 80s-style scene."
+    },
+    "de": {
+      "heading": "Retro-Vaporwave-Chat-Overlay mit Neon-Sonnen",
+      "body": "Leuchtende Rahmen, gestreifte Sonnen und kräftige Verläufe passen zu Vaporwave und Synthwave. Sunrise und Sunset zeigen das Retro-Sonnenmotiv, Grid passt zu dunklen 80er-Szenen."
+    },
+    "es": {
+      "heading": "Overlay de chat retro vaporwave con soles de neón",
+      "body": "Los marcos de neón, los soles rayados y los degradados intensos encajan con vaporwave y synthwave. Prueba Sunrise o Sunset para el sol retro y Grid para una escena oscura de los 80."
+    }
+  },
+  "receipt-flow": {
+    "en": {
+      "heading": "Thermal receipt chat overlay with ASCII pets",
+      "body": "Messages look like printed shop receipts. Bunny, Cat and Frog add small text-art pets, while Refund and Declined play up the checkout theme."
+    },
+    "de": {
+      "heading": "Kassenbon-Chat-Overlay mit ASCII-Tieren",
+      "body": "Nachrichten sehen aus wie gedruckte Kassenzettel. Bunny, Cat und Frog ergänzen kleine Textkunst-Tiere, Refund und Declined greifen das Kassenmotiv auf."
+    },
+    "es": {
+      "heading": "Overlay de chat de tickets térmicos con animales ASCII",
+      "body": "Los mensajes parecen recibos impresos. Bunny, Cat y Frog añaden animales hechos con texto, mientras Refund y Declined refuerzan el estilo de caja."
+    }
+  },
+  "system-failure": {
+    "en": {
+      "heading": "Retro system error chat overlay for sci-fi",
+      "body": "Red outlined warning panels evoke a computer error screen. Hazard adds a black-and-yellow warning look, while Green and Cyan suit a cooler terminal palette."
+    },
+    "de": {
+      "heading": "Retro-Chat-Overlay im Systemfehler-Stil",
+      "body": "Rote Warnfenster erinnern an eine Computer-Fehlermeldung. Hazard setzt auf Schwarzgelb, Green und Cyan passen zu einer kühleren Terminal-Szene."
+    },
+    "es": {
+      "heading": "Overlay retro de chat con errores de sistema",
+      "body": "Los paneles rojos evocan una pantalla de error. Hazard añade un aviso negro y amarillo, y Green y Cyan encajan en una terminal de tonos fríos."
+    }
+  },
+  "gemstone-flow": {
+    "en": {
+      "heading": "Elegant gold and jewel-tone chat overlay",
+      "body": "Dark rounded panels, jewel colors and prominent avatars fit a fantasy or luxury stream layout. The Gold skin pairs an amber edge with a dark message panel."
+    },
+    "de": {
+      "heading": "Elegantes Chat-Overlay in Gold und Edelsteinfarben",
+      "body": "Dunkle abgerundete Flächen, Edelsteinfarben und große Avatare passen zu Fantasy- oder eleganten Streamlayouts. Gold kombiniert einen bernsteinfarbenen Rand mit einer dunklen Textfläche."
+    },
+    "es": {
+      "heading": "Overlay elegante de chat en oro y tonos joya",
+      "body": "Los paneles oscuros redondeados y los avatares grandes encajan en fantasía o escenas elegantes. Gold combina un borde ámbar con un panel oscuro."
+    }
+  },
+  "90s-vibe": {
+    "en": {
+      "heading": "Colorful 90s arcade-style chat overlay",
+      "body": "Bright blue panels, saturated outlines and layered avatar frames suit colorful throwback gaming. Try it on a simple backdrop so the thick borders remain distinct."
+    },
+    "de": {
+      "heading": "Buntes 90er-Jahre-Chat-Overlay im Arcade-Look",
+      "body": "Blaue Flächen, kräftige Konturen und mehrlagige Avatarrahmen passen zu bunten Retro-Gaming-Szenen. Ein ruhiger Hintergrund lässt die dicken Rahmen gut erkennen."
+    },
+    "es": {
+      "heading": "Overlay de chat arcade de los 90 con colores vivos",
+      "body": "Los paneles azules y los marcos en capas encajan con videojuegos retro de estética colorida. Un fondo sencillo deja ver mejor los contornos gruesos."
+    }
+  },
+  "wooden-signs": {
+    "en": {
+      "heading": "Rustic wooden sign chat overlay for farming games",
+      "body": "Dark wooden plaques look at home beside farming games, woodland builds and survival streams. Place the signs against a clear patch of the scene so the wood grain stands out."
+    },
+    "de": {
+      "heading": "Rustikales Holzschild-Chat-Overlay für Farmspiele",
+      "body": "Dunkle Holztafeln passen zu Farmspielen, Waldbauten und Survival-Streams. Vor einer ruhigen Fläche bleibt die Holzmaserung gut sichtbar."
+    },
+    "es": {
+      "heading": "Overlay de chat de madera rústica para juegos de granja",
+      "body": "Las tablillas oscuras encajan en granjas, construcciones de bosque y juegos de supervivencia. Busca un fondo tranquilo para que destaque la veta de la madera."
+    }
+  },
+  "daydream": {
+    "en": {
+      "heading": "Dreamy pastel glow chat overlay with floating avatars",
+      "body": "Soft pill-shaped messages and floating avatars fit cozy art streams. Compare Starlight and Matcha for subtle tones, or Lava and Holo for a brighter glow."
+    },
+    "de": {
+      "heading": "Verträumtes Pastell-Chat-Overlay mit Glow und Avataren",
+      "body": "Abgerundete Nachrichten und schwebende Avatare passen zu Cozy- und Kunststreams. Starlight und Matcha bleiben dezent, Lava und Holo setzen stärkere Leuchtakzente."
+    },
+    "es": {
+      "heading": "Overlay pastel de chat con brillo y avatares flotantes",
+      "body": "Las burbujas redondeadas y los avatares flotantes encajan en directos de arte. Starlight y Matcha son suaves, mientras Lava y Holo brillan más."
+    }
+  },
+  "sakura-cherry-blossom": {
+    "en": {
+      "heading": "Sakura cherry blossom chat overlay for spring",
+      "body": "Blossoms run along the side of each message, giving chat a framed spring look. Compare Matcha for green, Peach for warm tones or Midnight for a dark scene."
+    },
+    "de": {
+      "heading": "Sakura-Chat-Overlay mit Kirschblüten für Frühlingsszenen",
+      "body": "Seitliche Blüten rahmen die Nachrichten ein. Matcha bringt Grün, Peach wärmere Töne und Midnight eine dunklere Wahl für Anime- oder Frühlingsszenen."
+    },
+    "es": {
+      "heading": "Overlay de chat Sakura con flores de cerezo",
+      "body": "Las flores recorren el lateral de los mensajes. Prueba Matcha en verde, Peach en tonos cálidos o Midnight para una escena oscura."
+    }
+  },
+  "arcade-pixel": {
+    "en": {
+      "heading": "8-bit arcade chat overlay with pixel borders",
+      "body": "Dark boxes, pixel lettering and arcade accents fit speedruns and retro gaming. Space adds stars, Rainbow adds a multicolored edge and VIP uses a purple frame."
+    },
+    "de": {
+      "heading": "8-Bit-Arcade-Chat-Overlay mit Pixelrahmen",
+      "body": "Dunkle Kästen und Pixelschrift passen zu Speedruns und Retro-Gaming. Space ergänzt Sterne, Rainbow einen bunten Rand und VIP einen violetten Rahmen."
+    },
+    "es": {
+      "heading": "Overlay de chat arcade de 8 bits con bordes pixelados",
+      "body": "Los recuadros oscuros y las letras pixeladas encajan en speedruns. Space añade estrellas, Rainbow un borde multicolor y VIP un marco violeta."
+    }
+  },
+  "retromon-silver": {
+    "en": {
+      "heading": "Monochrome handheld RPG dialogue chat overlay",
+      "body": "The base uses white dialogue boxes, black pixel text and a little arrow like a handheld RPG. Keep the dialogue shape with Pink, Red, Purple or Blue outlines."
+    },
+    "de": {
+      "heading": "Schwarzweißes Handheld-RPG-Chat-Overlay",
+      "body": "Die Basis zeigt weiße Dialogboxen mit schwarzer Pixelschrift und kleinem Dialogpfeil. Pink, Red, Purple und Blue behalten die Form mit farbigen Konturen."
+    },
+    "es": {
+      "heading": "Overlay de chat monocromo de diálogo RPG portátil",
+      "body": "La base usa cajas blancas, texto negro pixelado y una pequeña flecha de diálogo. Pink, Red, Purple y Blue conservan la forma con bordes de color."
+    }
+  },
+  "prism-shift": {
+    "en": {
+      "heading": "Pastel glass chat overlay with prism gradients",
+      "body": "Rounded message bubbles use pale aqua, coral and lavender accents with bright name labels. Try this look in a light art or variety stream layout."
+    },
+    "de": {
+      "heading": "Pastell-Chat-Overlay im Glas-Look mit Prismaverläufen",
+      "body": "Abgerundete Nachrichten treffen auf helle Aqua-, Korall- und Lavendeltöne mit kräftigen Namenslabels. Das passt zu hellen Kunst- und Variety-Streams."
+    },
+    "es": {
+      "heading": "Overlay de chat pastel de cristal con degradados prisma",
+      "body": "Las burbujas redondeadas mezclan agua, coral y lavanda con nombres de color intenso. Encaja en escenas luminosas de arte o variedad."
+    }
+  },
+  "cyberchat-2077": {
+    "en": {
+      "heading": "Cyan-magenta cyberpunk HUD chat overlay",
+      "body": "Dark boxy messages use crisp cyan and magenta borders over a neon city palette. It fits beside futuristic HUDs in sci-fi and cyberpunk games."
+    },
+    "de": {
+      "heading": "Cyberpunk-HUD-Chat-Overlay in Cyan und Magenta",
+      "body": "Kantige dunkle Nachrichten mit Konturen in Cyan und Magenta greifen die Farbpalette einer Neonstadt auf. Das Design passt neben futuristische Spielinterfaces."
+    },
+    "es": {
+      "heading": "Overlay de chat cyberpunk HUD en cian y magenta",
+      "body": "Los recuadros oscuros tienen bordes en cian y magenta, como una ciudad de neón. Encajan junto a interfaces de juegos futuristas."
+    }
+  },
+  "zuluxxman": {
+    "en": {
+      "heading": "Slim angular neon chat overlay",
+      "body": "Angled end caps and tight message rows suit a minimalist gaming HUD. Compare Scan and Holo for cyan accents or Rainbow for a multicolor edge."
+    },
+    "de": {
+      "heading": "Schmales Neon-Chat-Overlay mit schrägen Kanten",
+      "body": "Schräge Enden und kompakte Zeilen passen in ein minimalistisches Gaming-HUD. Scan und Holo setzen Cyan-Akzente, Rainbow bringt mehrere Farben an den Rand."
+    },
+    "es": {
+      "heading": "Overlay de chat neón estrecho con extremos angulares",
+      "body": "Los extremos inclinados y las filas compactas encajan en un HUD sencillo. Scan y Holo aportan cian, mientras Rainbow añade un borde multicolor."
+    }
+  },
+  "sakura-ice-tea": {
+    "en": {
+      "heading": "Turquoise sakura branch chat overlay",
+      "body": "Teal message panels with delicate branch lines suit a spring, botanical or anime scene. Use a quiet backdrop so the fine sakura pattern stays visible."
+    },
+    "de": {
+      "heading": "Türkises Sakura-Chat-Overlay mit Blütenzweigen",
+      "body": "Türkise Nachrichtenflächen mit feinen Blütenzweigen passen zu Frühlings-, Pflanzen- und Anime-Szenen. Vor ruhigem Hintergrund bleibt das zarte Muster sichtbar."
+    },
+    "es": {
+      "heading": "Overlay de chat sakura turquesa con ramas florales",
+      "body": "Los paneles turquesa con ramas finas encajan en escenas de primavera, plantas o anime. Un fondo tranquilo ayuda a distinguir el dibujo."
+    }
+  },
+  "small-talk": {
+    "en": {
+      "heading": "Compact dark Just Chatting overlay",
+      "body": "Slim dark message rows leave room for a webcam or interview layout. Mint, Red and Purple give the text area distinct accents without changing its compact shape."
+    },
+    "de": {
+      "heading": "Kompaktes dunkles Chat-Overlay für Just Chatting",
+      "body": "Schmale dunkle Zeilen lassen Platz für Webcam und Interviews. Mint, Red und Purple setzen verschiedene Farbakzente bei gleichbleibend kompakter Form."
+    },
+    "es": {
+      "heading": "Overlay oscuro y compacto para Just Chatting",
+      "body": "Las filas oscuras y estrechas dejan sitio para la cámara o una entrevista. Mint, Red y Purple aportan color sin cambiar el formato compacto."
+    }
+  },
+  "floral-cuteness": {
+    "en": {
+      "heading": "Cute flower-framed chat overlay in pastel colors",
+      "body": "Rounded light bubbles have tiny flowers at their ends. Mint and Lavender work for cozy or crafting streams, while Midnight shows the same floral frame in a darker tone."
+    },
+    "de": {
+      "heading": "Niedliches Pastell-Chat-Overlay mit Blumenrahmen",
+      "body": "Abgerundete helle Blasen tragen kleine Blumen an den Enden. Mint und Lavender passen zu Cozy- und Bastelstreams, Midnight zeigt den Blumenrahmen in dunkleren Tönen."
+    },
+    "es": {
+      "heading": "Overlay pastel de chat con marco de flores",
+      "body": "Las burbujas claras y redondeadas llevan flores en los extremos. Mint y Lavender encajan en manualidades, mientras Midnight ofrece el mismo marco floral en oscuro."
+    }
+  },
+  "dark-glitch": {
+    "en": {
+      "heading": "Black glitch chat overlay for horror streams",
+      "body": "Dark message blocks and restrained signal accents leave the gameplay prominent. Xray adds cyan, Amber adds warm highlights and Redline works for a red horror palette."
+    },
+    "de": {
+      "heading": "Schwarzes Glitch-Chat-Overlay für Horrorstreams",
+      "body": "Dunkle Nachrichtenblöcke und dezente Signalakzente lassen das Spielbild im Vordergrund. Xray bringt Cyan, Amber warme Akzente und Redline passt in rote Horrorszenen."
+    },
+    "es": {
+      "heading": "Overlay negro de chat glitch para terror",
+      "body": "Los bloques oscuros y los acentos discretos dejan protagonismo al juego. Xray añade cian, Amber un tono cálido y Redline encaja en escenas de terror rojas."
+    }
+  },
+  "neon-talks": {
+    "en": {
+      "heading": "Minimal neon chat bars for Just Chatting",
+      "body": "Slim dark bars use clear neon accents rather than large frames. Compare Blue, Pink and Purple for a late-night synthwave palette or Poison for a brighter effect."
+    },
+    "de": {
+      "heading": "Minimalistische Neon-Chatleisten für Just Chatting",
+      "body": "Schmale dunkle Leisten setzen auf klare Neonakzente. Blue, Pink und Purple passen zu einer späten Synthwave-Szene, Poison leuchtet kräftiger."
+    },
+    "es": {
+      "heading": "Barras de chat neón minimalistas para conversar",
+      "body": "Las barras oscuras y finas llevan acentos de neón definidos. Compara Blue, Pink y Purple para synthwave nocturno o Poison para un efecto más intenso."
+    }
+  },
+  "sleeping-cats": {
+    "en": {
+      "heading": "Cute sleeping cat chat bubbles for Twitch",
+      "body": "Cats nap along the tops of rounded message cards. Candy and Knitted fit a cozy stream, Tiger adds orange stripes, and Vaporwave gives the cat overlay neon edges."
+    },
+    "de": {
+      "heading": "Niedliche Katzen-Chatblasen für Twitch und Cozy-Streams",
+      "body": "Schlafende Katzen liegen auf den abgerundeten Chatblasen. Candy und Knitted passen zu Cozy-Streams, Tiger bringt orangefarbene Streifen und Vaporwave leuchtende Kanten."
+    },
+    "es": {
+      "heading": "Burbujas de chat con gatos dormidos para Twitch",
+      "body": "Los gatos descansan sobre las burbujas redondeadas. Candy y Knitted encajan en directos acogedores, Tiger añade rayas naranjas y Vaporwave bordes de neón."
+    }
+  },
+  "violet-frame": {
+    "en": {
+      "heading": "Purple neon corner-frame chat overlay",
+      "body": "Bright violet corner brackets surround stacked chat messages, leaving the center open. Match it to a purple stream border or a dark neon scene."
+    },
+    "de": {
+      "heading": "Chat-Overlay mit violetten Neon-Eckrahmen",
+      "body": "Leuchtende violette Eckrahmen fassen gestapelte Chatnachrichten ein und lassen die Mitte offen. Das passt zu lila Streamrahmen und dunklen Neon-Szenen."
+    },
+    "es": {
+      "heading": "Overlay de chat con esquinas de neón violeta",
+      "body": "Las esquinas de neón violeta enmarcan mensajes apilados y dejan libre el centro. Combina con marcos morados o escenas oscuras de neón."
+    }
+  },
+  "microchip-flow": {
+    "en": {
+      "heading": "Circuit board HUD chat overlay",
+      "body": "Circuit traces, dark panels and tiny interface labels evoke a microchip display. Compare Overload in cool tones with Rose or Red for a warmer tech scene."
+    },
+    "de": {
+      "heading": "Leiterplatten-Chat-Overlay im Tech-HUD-Stil",
+      "body": "Leiterbahnen, dunkle Flächen und kleine Interface-Labels erinnern an eine Mikrochip-Anzeige. Overload bleibt kühl, Rose und Red bringen wärmere Akzente."
+    },
+    "es": {
+      "heading": "Overlay de chat HUD con placa de circuito",
+      "body": "Las pistas, los paneles oscuros y las etiquetas pequeñas evocan un microchip. Compara el tono frío de Overload con Rose o Red."
+    }
+  },
+  "lightning-flow": {
+    "en": {
+      "heading": "Electric cyan chat overlay with slim frames",
+      "body": "Cyan outlines and small avatar tiles keep the chat narrow and technical. It suits fast gameplay where space beside a scoreboard is limited."
+    },
+    "de": {
+      "heading": "Elektrisches Chat-Overlay in Cyan mit schmalen Rahmen",
+      "body": "Cyanfarbene Konturen und kleine Avatar-Kacheln halten den Chat schmal. Das passt zu schnellem Gameplay mit wenig Platz neben der Punkteanzeige."
+    },
+    "es": {
+      "heading": "Overlay de chat eléctrico cian con marcos finos",
+      "body": "Los bordes cian y los avatares pequeños mantienen el chat estrecho. Encaja en juegos rápidos con poco espacio junto al marcador."
+    }
+  },
+  "pacchat-ghosts": {
+    "en": {
+      "heading": "Retro maze arcade chat overlay with pixel ghosts",
+      "body": "Colorful pixel ghosts sit beside dark chat boxes. The maze-arcade look works for retro game nights and layouts that leave room for the characters."
+    },
+    "de": {
+      "heading": "Retro-Labyrinthspiel-Chat-Overlay mit Pixelgeistern",
+      "body": "Bunte Pixelgeister stehen neben dunklen Nachrichtenboxen. Der Arcade-Look passt zu Retro-Spieleabenden, wenn neben dem Spielbild Platz für die Figuren bleibt."
+    },
+    "es": {
+      "heading": "Overlay de chat arcade de laberinto con fantasmas pixelados",
+      "body": "Los fantasmas pixelados de colores acompañan a recuadros oscuros. El estilo de laberinto arcade encaja en noches de juegos retro."
+    }
+  },
+  "chat-garden": {
+    "en": {
+      "heading": "Green garden chat overlay with climbing vines",
+      "body": "A leafy vertical stem runs alongside pale green messages. The botanical look fits farming games, plant streams and cozy layouts with a dedicated chat column."
+    },
+    "de": {
+      "heading": "Grünes Garten-Chat-Overlay mit Ranken",
+      "body": "Eine vertikale Blattranke begleitet hellgrüne Nachrichten. Das botanische Design passt zu Farmspielen, Pflanzenstreams und Cozy-Szenen mit eigener Chatspalte."
+    },
+    "es": {
+      "heading": "Overlay de chat de jardín verde con enredaderas",
+      "body": "Una enredadera vertical acompaña los mensajes verde claro. El diseño botánico encaja en granjas, directos de plantas y escenas acogedoras con columna de chat."
+    }
+  },
+  "inline-flow": {
+    "en": {
+      "heading": "Compact inline chat overlay for OBS",
+      "body": "Usernames and messages sit side by side across the same row. Compare Black, White and Rainbow to fit a minimal layout or add a bright gradient accent."
+    },
+    "de": {
+      "heading": "Kompaktes Inline-Chat-Overlay für OBS",
+      "body": "Nutzername und Nachricht stehen nebeneinander in derselben Zeile. Black und White passen zu schlichten OBS-Szenen, Rainbow ergänzt einen kräftigen Farbverlauf."
+    },
+    "es": {
+      "heading": "Overlay de chat compacto en línea para OBS",
+      "body": "El nombre y el mensaje aparecen juntos en la misma fila. Black y White encajan en escenas minimalistas y Rainbow añade un degradado vivo."
+    }
+  },
+  "poker-stack": {
+    "en": {
+      "heading": "Poker chip chat overlay with playing-card suits",
+      "body": "Round chip avatars sit beside capsule-shaped messages. Hearts gives the chat a red card-table look, Clubs leans darker, and Royal brings a gold accent."
+    },
+    "de": {
+      "heading": "Poker-Chat-Overlay mit Chips und Kartenfarben",
+      "body": "Runde Chip-Avatare sitzen neben kapselförmigen Nachrichten. Hearts bringt Rot an den Kartentisch, Clubs wirkt dunkler und Royal setzt goldene Akzente."
+    },
+    "es": {
+      "heading": "Overlay de chat de póquer con fichas y palos de cartas",
+      "body": "Los avatares de ficha acompañan mensajes en forma de cápsula. Hearts aporta rojo, Clubs un tono más oscuro y Royal detalles dorados."
+    }
+  },
+  "manhunt-2026": {
+    "en": {
+      "heading": "Orange tactical team chat overlay",
+      "body": "Orange outlines and tight dark bars fit challenge and pursuit streams. Team skins offer colored accents, so you can match the chat to your team palette and keep timers clear."
+    },
+    "de": {
+      "heading": "Taktisches Team-Chat-Overlay in Orange",
+      "body": "Orange Konturen und schmale dunkle Leisten passen zu Challenges und Verfolgungsjagden. Team-Skins setzen unterschiedliche Farbakzente, passend zur Teamfarbe im Stream."
+    },
+    "es": {
+      "heading": "Overlay de chat táctico naranja para equipos",
+      "body": "Los bordes naranjas y las barras oscuras encajan en retos y persecuciones. Los skins de equipo permiten combinar los acentos con sus colores."
+    }
+  },
+  "violet-frame-slim": {
+    "en": {
+      "heading": "Slim purple neon chat bars for compact layouts",
+      "body": "Thin violet lines outline narrow message bars with little visual bulk. Use them in a compact sidebar or below a webcam when a larger neon frame takes too much space."
+    },
+    "de": {
+      "heading": "Schmale violette Neon-Chatleisten für kompakte Szenen",
+      "body": "Feine violette Linien umrahmen schmale Nachrichtenleisten. Das lässt Platz in einer kompakten Seitenleiste oder unter der Webcam."
+    },
+    "es": {
+      "heading": "Barras de chat neón violeta para escenas compactas",
+      "body": "Las líneas violetas finas enmarcan barras de mensajes estrechas. Úsalas debajo de la cámara o en una barra lateral con poco espacio."
+    }
+  },
+  "y2k-media-player": {
+    "en": {
+      "heading": "Y2K retro media player chat overlay",
+      "body": "Each message takes the shape of a small player window with a title bar. Winamp brings a dark music-player look, Chrome a silver finish, and Bubblegum a pastel Y2K palette."
+    },
+    "de": {
+      "heading": "Y2K-Chat-Overlay mit Retro-Media-Player-Fenstern",
+      "body": "Jede Nachricht wirkt wie ein kleines Player-Fenster mit Titelleiste. Winamp bleibt dunkel, Chrome glänzt silbern und Bubblegum liefert Pastelltöne im Y2K-Stil."
+    },
+    "es": {
+      "heading": "Overlay de chat Y2K de reproductor retro",
+      "body": "Cada mensaje parece una pequeña ventana de reproductor con barra de título. Winamp es oscuro, Chrome tiene un acabado plateado y Bubblegum aporta colores pastel."
+    }
+  },
+  "kuromi": {
+    "en": {
+      "heading": "Dark kawaii skull chat overlay in purple",
+      "body": "Rounded black panels, purple borders and skull details fit a dark kawaii or anime layout. Compare Skull and Darkskull, or use Rainbow to brighten the same shape."
+    },
+    "de": {
+      "heading": "Dunkles Kawaii-Chat-Overlay mit Totenköpfen in Lila",
+      "body": "Abgerundete schwarze Flächen, lila Rahmen und Totenköpfe passen zu dunklen Kawaii- und Anime-Szenen. Vergleiche Skull und Darkskull oder probiere die buntere Rainbow-Variante."
+    },
+    "es": {
+      "heading": "Overlay kawaii oscuro de chat con calaveras violetas",
+      "body": "Los paneles negros redondeados, los marcos morados y las calaveras encajan en anime o kawaii oscuro. Compara Skull y Darkskull con la variante más colorida Rainbow."
+    }
+  },
+  "pastel-love": {
+    "en": {
+      "heading": "Lavender pastel chat overlay with soft glow",
+      "body": "Pale lavender frames, soft white message panels and rounded avatars fit a light art stream or cozy camera scene. A muted backdrop lets the glow show around the chat."
+    },
+    "de": {
+      "heading": "Lavendelfarbenes Pastell-Chat-Overlay mit sanftem Glow",
+      "body": "Lavendelfarbene Rahmen, helle Textflächen und runde Avatare passen zu Kunststreams und Cozy-Kameraszenen. Vor einem ruhigen Hintergrund bleibt das Leuchten sichtbar."
+    },
+    "es": {
+      "heading": "Overlay pastel lavanda de chat con brillo suave",
+      "body": "Los bordes lavanda, los paneles claros y los avatares redondeados encajan en arte o escenas acogedoras. Un fondo suave permite apreciar el brillo del chat."
+    }
+  }
+}

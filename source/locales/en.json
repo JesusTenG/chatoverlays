@@ -1,4 +1,29 @@
 {
+  "templateSetup": {
+    "heading": "Set up {name} in OBS",
+    "cta": "Set up this template on",
+    "guide": "Read the full OBS guide",
+    "steps": [
+      [
+        "Open the template on ChatStyle",
+        "Sign in as a streamer, connect the channel you want to show and select this template for your overlay."
+      ],
+      [
+        "Make it your own",
+        "If you like, choose a skin or adjust the available colors, font and spacing. Check the preview with a longer message before saving."
+      ],
+      [
+        "Copy your live overlay URL",
+        "Save your overlay in ChatStyle and copy the live URL for your channel. You’ll use this URL in OBS."
+      ],
+      [
+        "Paste the URL into OBS",
+        "In your OBS scene, choose Sources → + → Browser. Paste the live overlay URL into the URL field, set the source width and height, then send a test message."
+      ]
+    ],
+    "optional": "Optional",
+    "recommendations": "Recommended guides"
+  },
   "ui": {
     "skip": "Skip to content",
     "home": "Home",
@@ -34,8 +59,8 @@
     "pausePreviews": "Pause previews",
     "playPreviews": "Play previews",
     "forStream": "For your stream",
-    "free": "Free on ChatStyle.",
-    "price": "Find pricing and customization options on ChatStyle.",
+    "free": "Free template. Customization available on ChatStyle.",
+    "price": "Customize this template and see pricing on ChatStyle.",
     "related": "More in this style.",
     "skinsTitle": "One look. Your version.",
     "skins": "skins",
@@ -56,7 +81,7 @@
       "Chat with",
       "character"
     ],
-    "tagline": "Discover animated chat overlays and preview their skins. Find a look for your Twitch stream, customize it on ChatStyle, and follow our guides to add it to OBS.",
+    "tagline": "Discover animated chat overlays and preview their skins. Customize any template on ChatStyle, then add it to OBS with our setup guides.",
     "discover": "Explore overlays",
     "platform": "Check out",
     "gallery": "Find your look.",
@@ -203,5 +228,10 @@
     "checked": "{count} templates marked Free in the ChatStyle catalog, checked on {date}. Designs from across the community; current conditions are on each original page.",
     "free": "Listed as free on ChatStyle",
     "all": "Show all {count} free templates"
+  },
+  "sleepingCats": {
+    "line": "Your cat. Your color.",
+    "body": "Pick the look of the cats curled up on your chat bubbles. Go soft with pink Candy or green Matcha, or give your chat orange stripes with Tiger. If you enable viewer skins on ChatStyle, viewers can pick a cat color from the variants you make available.",
+    "link": "Explore cat colors"
   }
 }

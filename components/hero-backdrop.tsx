@@ -1,17 +1,27 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useVideoState } from './video-provider';
 
-type BackdropBubble = { id: number | string; href: string; label: string; document: string };
+type BackdropBubble = { id: number | string; href: string; label: string; preview: string };
 const exitEdges = ['top', 'top', 'top', 'top', 'left', 'right', 'left', 'right', 'top', 'top', 'left', 'right', 'right', 'right'] as const;
 
 export function HeroBackdrop({ bubbles }: { bubbles: BackdropBubble[] }) {
   const backdropRef = useRef<HTMLDivElement>(null);
   const { reducedMotion } = useVideoState();
+  const [desktop, setDesktop] = useState(false);
 
   useEffect(() => {
+    const query = window.matchMedia('(min-width: 681px)');
+    const update = () => setDesktop(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (!desktop) return;
     const backdrop = backdropRef.current;
     const section = backdrop?.closest('section');
     if (!backdrop || !section) return;
@@ -93,14 +103,21 @@ export function HeroBackdrop({ bubbles }: { bubbles: BackdropBubble[] }) {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', resize);
     };
-  }, [reducedMotion]);
+  }, [desktop, reducedMotion]);
 
   return <div ref={backdropRef} className="hero-backdrop">
     {bubbles.map((bubble, index) => {
       const className = `hero-bubble hero-bubble-${index + 1}`;
       return <Link key={bubble.id} href={bubble.href} prefetch={false} aria-label={bubble.label}
         className={className + ' hero-bubble-live'} data-exit={exitEdges[index]}>
-        <iframe srcDoc={bubble.document} title={bubble.label} aria-hidden="true" sandbox="allow-same-origin" tabIndex={-1}/>
+        {desktop && <iframe src={bubble.preview} title={bubble.label} aria-hidden="true" sandbox="allow-same-origin" tabIndex={-1}
+          onLoad={event => {
+            const doc = event.currentTarget.contentDocument;
+            if (!doc) return;
+            const style = doc.createElement('style');
+            style.textContent = '.skin-content { padding: 12px; zoom: .5; zoom: tan(atan2(100vw, 385px)); } @media (prefers-reduced-motion: no-preference) { .skin-content .cs-bubble { animation: hero-skin-reveal .85s .38s cubic-bezier(.16,1,.3,1) both !important; } } @keyframes hero-skin-reveal { from { opacity: .25; translate: 0 14px; scale: .92; } to { opacity: 1; translate: 0 0; scale: 1; } }';
+            doc.head.append(style);
+          }}/>}
       </Link>;
     })}
   </div>;

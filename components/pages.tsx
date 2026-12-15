@@ -18,6 +18,7 @@ import { DiscoverCard } from './discover-card';
 import { HeroBackdrop } from './hero-backdrop';
 import { StreamFeature } from './stream-feature';
 import { HomeStreamRotation } from './home-stream-rotation';
+import { StreamChatDetailFrame } from './stream-chat-document';
 import templateSearchCopy from '@/source/template-search-copy.json';
 
 const searchCopy: Record<string, Record<Locale, { heading: string; body: string }>> = templateSearchCopy;
@@ -86,7 +87,7 @@ export function TemplatePage({ slug, locale }: { slug: string; locale: Locale })
   const recommendedGuides = [...new Set(guidePriority)].slice(0, 4)
     .map(guideSlug => guides.find(guide => guide.slug === guideSlug)!);
   return <div className="wrap detail-page" data-category={template.categorySlug}><Breadcrumbs name={template.name} category={category}/>
-    <section className="detail-hero">{slug === 'skate-check' ? <div className="detail-preview skate-detail-preview"><iframe src={`/assets/stream/chat/skate-check.html?lang=${locale}&mode=detail`} title={`${template.name} – ${ui.overlay}`} loading="lazy"/></div> : <PreviewMedia key={slug} template={template} mode="detail"/>}<div className="detail-copy"><h1 data-reveal>{template.name}</h1><p className="lead">{template.description}</p>{slug === 'sleeping-cats' && <section className="cat-colors" aria-labelledby="cat-colors-title"><h2 id="cat-colors-title">{sleepingCats.line}</h2><p>{sleepingCats.body}</p><a className="button button-outline" href="#skins">{sleepingCats.link}</a></section>}<ChatStyleButton href={template.shopUrl}/><p className="shop-note">{template.free ? ui.free : ui.price}</p><div className="design-note"><h2>{copy.heading}</h2><p>{copy.body}</p></div></div></section>
+    <section className="detail-hero">{slug === 'skate-check' ? <div className="detail-preview skate-detail-preview"><StreamChatDetailFrame slug="skate-check" locale={locale} title={`${template.name} – ${ui.overlay}`}/></div> : <PreviewMedia key={slug} template={template} mode="detail"/>}<div className="detail-copy"><h1 data-reveal>{template.name}</h1><p className="lead">{template.description}</p>{slug === 'sleeping-cats' && <section className="cat-colors" aria-labelledby="cat-colors-title"><h2 id="cat-colors-title">{sleepingCats.line}</h2><p>{sleepingCats.body}</p><a className="button button-outline" href="#skins">{sleepingCats.link}</a></section>}<ChatStyleButton href={template.shopUrl}/><p className="shop-note">{template.free ? ui.free : ui.price}</p><div className="design-note"><h2>{copy.heading}</h2><p>{copy.body}</p></div></div></section>
     <StreamFeature slug={slug} name={template.name} locale={locale}/>
     {skins.length > 0 && <SkinGallery key={slug} skins={skins.map(skin => ({ ...skin, document: skinDocument(skin.preview, locale) }))} templateName={template.name}/>}
     <section className="template-setup" aria-labelledby="template-setup-title">

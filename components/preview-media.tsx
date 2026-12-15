@@ -7,6 +7,7 @@ import { localizePath } from '@/lib/routing.mjs';
 import type { Template } from '@/lib/catalog';
 import { useVideoState } from './video-provider';
 import { ChatStyleLogo } from './site-chrome';
+import { useStreamChatDocument } from './stream-chat-document';
 
 export function PreviewMedia({ template, mode, active = true, externalUrl }: { template: Pick<Template, 'slug' | 'name' | 'image' | 'video'>; mode: 'hero' | 'hover' | 'detail' | 'stream'; active?: boolean; externalUrl?: string }) {
   const { locale, t } = useLocale();
@@ -56,7 +57,7 @@ export function PreviewMedia({ template, mode, active = true, externalUrl }: { t
   const className = mode === 'hero' ? 'hero-media' : mode === 'detail' ? 'detail-media' : mode === 'stream' ? 'stream-media' : 'card-media';
   const sizes = mode === 'hero' ? '(max-width: 680px) 47vw, 23vw' : mode === 'detail' ? '(max-width: 680px) 100vw, 50vw' : '(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw';
   const responsiveImage = mode === 'hover' || mode === 'detail';
-  const streamChatUrl = `/assets/stream/chat/${template.slug}.html?lang=${locale}`;
+  const streamChatDocument = useStreamChatDocument(template.slug, locale, false, mode === 'stream');
   const syncLensVideo = () => {
     const source = videoRef.current;
     const lens = lensVideoRef.current;
@@ -87,7 +88,7 @@ export function PreviewMedia({ template, mode, active = true, externalUrl }: { t
   if (mode === 'stream') return <div ref={node => { mediaRef.current = node; }} className={mediaClass}
     onPointerEnter={moveLens} onPointerMove={moveLens} onPointerLeave={() => setMagnifying(false)} onPointerCancel={() => setMagnifying(false)}>
     {media}
-    <iframe ref={chatRef} src={streamChatUrl} title={template.name} loading="lazy"
+    <iframe ref={chatRef} srcDoc={streamChatDocument} title={template.name} loading="lazy"
       tabIndex={-1} aria-hidden="true" onLoad={syncChat}/>
     <span className="stream-lens-hint">{t.ui.streamZoomHint}</span>
     {magnifying && documentVisible && <div className="stream-lens" aria-hidden="true">
@@ -96,7 +97,7 @@ export function PreviewMedia({ template, mode, active = true, externalUrl }: { t
           <img src={template.image} alt=""/>
           {playing && <video ref={lensVideoRef} src={template.video} muted loop playsInline
             tabIndex={-1} onLoadedData={syncLensVideo}/>}
-          <iframe ref={lensChatRef} src={streamChatUrl}
+          <iframe ref={lensChatRef} srcDoc={streamChatDocument}
             title={template.name} tabIndex={-1} onLoad={syncChat}/>
         </div>
       </div>

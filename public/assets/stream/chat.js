@@ -58,8 +58,8 @@ const translations = {
     events: ['¡Se acaba de suscribir!', '¡Lleva 6 meses de suscripción!', '¡Ha regalado una suscripción!', '¡Lleva 12 meses de suscripción!'],
   },
 };
-const requestedLanguage = new URLSearchParams(location.search).get('lang');
-const previewMode = new URLSearchParams(location.search).get('mode');
+const requestedLanguage = document.documentElement.dataset.previewLanguage ?? new URLSearchParams(location.search).get('lang');
+const previewMode = document.documentElement.dataset.previewMode ?? new URLSearchParams(location.search).get('mode');
 if (previewMode === 'detail') document.documentElement.dataset.previewMode = 'detail';
 const language = ['en', 'de', 'es'].includes(requestedLanguage) ? requestedLanguage : 'en';
 const translation = translations[language];

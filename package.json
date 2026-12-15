@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
-    "build": "node scripts/localize-skin-previews.mjs && next build && node scripts/fix-static-export.mjs",
+    "build": "node scripts/localize-skin-previews.mjs && node scripts/prepare-stream-documents.mjs && next build && node scripts/fix-static-export.mjs",
     "start": "node server.mjs",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && node --test tests/*.test.mjs && node check.mjs",

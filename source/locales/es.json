@@ -54,6 +54,7 @@
     "more": "Más plantillas",
     "details": "Ver detalles",
     "overlay": "overlay de chat",
+    "streamZoomHint": "Pasa el cursor para ampliar",
     "pause": "Pausar",
     "play": "Reproducir",
     "pausePreviews": "Pausar vistas previas",
@@ -77,6 +78,10 @@
     "guides": "Guías"
   },
   "home": {
+    "streamFeature": "Descubre los diseños en directo",
+    "streamFeatureLink": "Explorar {name}",
+    "streamDetail": "{name} en directo",
+    "streamOfficialPreview": "{name} en acción",
     "hero": [
       "Chat con",
       "carácter"

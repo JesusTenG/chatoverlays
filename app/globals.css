@@ -35,6 +35,7 @@
 @media(max-width:370px){.brand{font-size:18px}.brand svg{width:24px;height:24px}.nav-bar,.is-scrolled .nav-bar{padding-inline:10px;gap:5px}.language-toggle{width:37px}.menu-toggle{width:30px;padding-inline:5px}}
 
 /* Keep the three live windows readable within a compact, layered composition. */
+.legal-page{padding-block:32px 88px}.legal-card{max-width:860px;padding:clamp(24px,5vw,48px);background:var(--sage);border:1px solid var(--card-border);border-radius:var(--card-radius);box-shadow:var(--card-shadow);overflow-wrap:anywhere}.legal-card h1{font-size:clamp(48px,6vw,72px);margin-bottom:28px}.legal-card h2{font-size:clamp(27px,3vw,34px);margin-bottom:15px}.legal-card section{margin-top:36px}.legal-card p,.legal-card address{font-size:18px;line-height:1.6;font-style:normal}.legal-card a{text-decoration:underline;text-underline-offset:4px}
 .hero-section{padding-top:140px}
 .hero{padding-bottom:32px}
 .hero-heading{padding-bottom:12px}

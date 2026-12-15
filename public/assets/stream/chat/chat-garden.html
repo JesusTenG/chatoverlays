@@ -1,0 +1,2280 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.chatstyle.gg; base-uri 'none'; form-action 'none'">
+<title>Chat Garden</title><link rel="stylesheet" href="/assets/skins/shared/cad414f221929ba99d52.css"><link rel="stylesheet" href="/assets/skins/shared/238d0b760d93ce311d0c.css">
+<style>
+
+
+/*//////////////CHAT//////////////*/
+
+.cs-chat{
+    gap:var(--cs-bubble-gap,10px);
+
+    padding-block-start:
+        var(
+            --cs-chat-padding-top,
+            var(--cs-chat-padding,10px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-chat-padding-right,
+            var(--cs-chat-padding,10px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-chat-padding-bottom,
+            var(--cs-chat-padding,10px)
+        );
+
+    padding-inline-start:
+        var(
+            --cs-chat-padding-left,
+            var(--cs-chat-padding,10px)
+        );
+}
+
+
+/*//////////////////////////////////////////////////////////
+  BUBBLE
+//////////////////////////////////////////////////////////*/
+
+.cs-bubble{
+    --vine-width:44px;
+    --vine-decoration-height:77px;
+    --vine-gutter:44px;
+
+    --vine-stroke-width:2.4px;
+
+
+    /*//////////////RANKE//////////////*/
+
+    --vine-stem:
+        var(
+            --cs-bubble-border-color,
+            #5f8f35
+        );
+
+    --vine-leaf:
+        color-mix(
+            in srgb,
+            var(--vine-stem) 58%,
+            #b9df64 42%
+        );
+
+
+    /*//////////////BLÜTE//////////////*/
+
+    /*
+        Avatar Background steuert die Blütenfarbe.
+
+        Falls im Customizer kein eigener
+        Avatar Background gesetzt ist:
+        Usercolor.
+    */
+
+    --vine-flower:
+        var(
+            --cs-avatar-background-color,
+            var(--cs-usercolor,#b6a4e8)
+        );
+
+    --vine-flower-edge:
+        color-mix(
+            in srgb,
+            var(--vine-flower) 72%,
+            #5d4c91 28%
+        );
+
+    --vine-flower-center:
+        var(
+            --cs-avatar-border-color,
+            #f2df72
+        );
+
+
+    position:relative;
+    isolation:isolate;
+
+    box-sizing:border-box;
+
+    inline-size:fit-content;
+
+    max-inline-size:
+        calc(
+            var(--cs-bubble-width,400px)
+            + var(--vine-gutter)
+        );
+
+
+    /*//////////////PADDING//////////////*/
+
+    padding-block-start:
+        var(
+            --cs-bubble-padding-top,
+            var(--cs-bubble-padding,0px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-bubble-padding-right,
+            var(--cs-bubble-padding,0px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-bubble-padding-bottom,
+            var(--cs-bubble-padding,0px)
+        );
+
+    padding-inline-start:
+        calc(
+            var(
+                --cs-bubble-padding-left,
+                var(--cs-bubble-padding,0px)
+            )
+            + var(--vine-gutter)
+        );
+
+
+    /*
+        Bubble selbst dient nur als Wrapper.
+        Der sichtbare Hintergrund liegt auf .cs-content.
+    */
+
+    background:transparent;
+
+    border:0;
+
+    box-shadow:none;
+
+    overflow:visible;
+
+    animation:none;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  HAUPTRANKE VERLÄNGERUNG
+//////////////////////////////////////////////////////////*/
+
+/*
+    Die ersten 77px der Hauptranke befinden sich
+    im festen SVG.
+
+    Ab dort übernimmt dieses normale CSS-Element.
+
+    Dadurch ist die Länge direkt an die echte Höhe
+    von .cs-bubble gekoppelt und hängt nicht mehr
+    von der SVG-Höhenberechnung ab.
+*/
+
+.cs-bubble::before{
+    content:"";
+
+    position:absolute;
+
+    z-index:0;
+
+
+    /*
+        Die Rankenachse befindet sich im SVG
+        exakt bei x=40.
+
+        40 / 80 von 44px = 22px.
+    */
+
+    inset-inline-start:
+        calc(
+            var(--vine-width) / 2
+            - var(--vine-stroke-width) / 2
+        );
+
+
+    /*
+        Start knapp vor dem Ende des festen SVGs,
+        damit keine sichtbare Lücke entsteht.
+    */
+
+    top:
+        calc(
+            var(--vine-decoration-height)
+            - var(--cs-bubble-gap,10px) / 2
+            - 2px
+        );
+
+
+    /*
+        Bis zur Mitte des Gaps unter der Bubble.
+        Dort beginnt exakt das nächste Rankensegment.
+    */
+
+    bottom:
+        calc(
+            var(--cs-bubble-gap,10px)
+            / -2
+        );
+
+    width:
+        var(--vine-stroke-width);
+
+    min-height:0;
+
+    background:
+        var(--vine-stem);
+
+    border-radius:999px;
+
+    pointer-events:none;
+
+    transform-origin:top;
+
+    animation:
+        vine-extension-grow
+        700ms
+        400ms
+        cubic-bezier(.25,.75,.25,1)
+        both;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  FESTE BOTANISCHE DEKORATION
+//////////////////////////////////////////////////////////*/
+
+.vine-decoration{
+    position:absolute;
+
+    z-index:1;
+
+    display:none;
+
+    inset-inline-start:0;
+
+    top:
+        calc(
+            var(--cs-bubble-gap,10px)
+            / -2
+        );
+
+
+    /*
+        Original:
+        80 × 140
+
+        Rendering:
+        44 × 77
+
+        Exakt dasselbe Seitenverhältnis.
+    */
+
+    width:
+        var(--vine-width);
+
+    height:
+        var(--vine-decoration-height);
+
+    min-width:0;
+    min-height:0;
+
+    max-width:none;
+    max-height:none;
+
+    overflow:visible;
+
+    pointer-events:none;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  ROLLEN
+//////////////////////////////////////////////////////////*/
+
+
+/*//////////////STANDARD//////////////*/
+
+.vine-2{
+    display:block;
+}
+
+
+/*//////////////VIP//////////////*/
+
+.cs-bubble.cs-vip .vine-decoration{
+    display:none;
+}
+
+.cs-bubble.cs-vip .vine-flower{
+    display:block;
+}
+
+
+/*//////////////SUBSCRIBER//////////////*/
+
+.cs-bubble.cs-sub .vine-decoration{
+    display:none;
+}
+
+.cs-bubble.cs-sub .vine-flower{
+    display:block;
+}
+
+
+/*//////////////MODERATOR//////////////*/
+
+.cs-bubble.cs-mod .vine-decoration{
+    display:none;
+}
+
+.cs-bubble.cs-mod .vine-flower{
+    display:block;
+}
+
+
+/*//////////////BROADCASTER//////////////*/
+
+.cs-bubble.cs-broadcaster .vine-decoration{
+    display:none;
+}
+
+.cs-bubble.cs-broadcaster .vine-2{
+    display:block;
+}
+
+
+/*//////////////EVENT//////////////*/
+
+.cs-bubble.cs-event .vine-decoration{
+    display:none;
+}
+
+.cs-bubble.cs-event .vine-2{
+    display:block;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  LOKALE HAUPTRANKE
+//////////////////////////////////////////////////////////*/
+
+.vine-local-main{
+    fill:none;
+
+    stroke:
+        var(--vine-stem);
+
+    stroke-width:
+        var(--vine-stroke-width);
+
+    stroke-linecap:round;
+    stroke-linejoin:round;
+
+    vector-effect:
+        non-scaling-stroke;
+
+    stroke-dasharray:1;
+    stroke-dashoffset:1;
+
+    animation:
+        vine-main-draw
+        850ms
+        0ms
+        cubic-bezier(.25,.75,.25,1)
+        forwards;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  ÄSTE
+//////////////////////////////////////////////////////////*/
+
+.vine-branches path{
+    fill:none;
+
+    stroke:
+        var(--vine-stem);
+
+    stroke-width:
+        var(--vine-stroke-width);
+
+    stroke-linecap:butt;
+    stroke-linejoin:round;
+
+    vector-effect:
+        non-scaling-stroke;
+
+    stroke-dasharray:1;
+    stroke-dashoffset:1;
+}
+
+
+/*//////////////OBERER AST//////////////*/
+
+.vine-branches path:nth-child(2){
+    animation:
+        vine-branch-draw
+        300ms
+        160ms
+        cubic-bezier(.25,.75,.25,1)
+        forwards;
+}
+
+
+/*//////////////UNTERER AST//////////////*/
+
+.vine-branches path:nth-child(1){
+    animation:
+        vine-branch-draw
+        320ms
+        310ms
+        cubic-bezier(.25,.75,.25,1)
+        forwards;
+}
+
+
+/*//////////////BLUMENAST//////////////*/
+
+.vine-branches path:nth-child(3){
+    animation:
+        vine-branch-draw
+        330ms
+        470ms
+        cubic-bezier(.25,.75,.25,1)
+        forwards;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  BLÄTTER
+//////////////////////////////////////////////////////////*/
+
+.vine-leaf{
+    fill:
+        var(--vine-leaf);
+
+    stroke:
+        var(--vine-stem);
+
+    stroke-width:1.5px;
+
+    stroke-linejoin:round;
+
+    vector-effect:
+        non-scaling-stroke;
+
+    opacity:0;
+
+    transform-box:view-box;
+}
+
+
+/*//////////////OBERES BLATT//////////////*/
+
+.leaf-b{
+    transform-origin:57px 41px;
+
+    animation:
+        vine-leaf-grow
+        550ms
+        270ms
+        cubic-bezier(.18,1.32,.32,1)
+        forwards;
+}
+
+
+/*//////////////UNTERES BLATT//////////////*/
+
+.leaf-a{
+    transform-origin:24px 70px;
+
+    animation:
+        vine-leaf-grow
+        550ms
+        420ms
+        cubic-bezier(.18,1.32,.32,1)
+        forwards;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  BLÜTE
+//////////////////////////////////////////////////////////*/
+
+.vine-bloom{
+    fill:
+        var(--vine-flower);
+
+    stroke:
+        var(--vine-flower-edge);
+
+    stroke-width:1.2px;
+
+    stroke-linejoin:round;
+
+    vector-effect:
+        non-scaling-stroke;
+
+    opacity:0;
+
+    transform-box:view-box;
+
+    transform-origin:58px 99px;
+
+    animation:
+        vine-flower-grow
+        620ms
+        570ms
+        cubic-bezier(.18,1.34,.32,1)
+        forwards;
+}
+
+
+/*//////////////BLÜTENMITTE//////////////*/
+
+.vine-bloom-center{
+    fill:
+        var(--vine-flower-center);
+
+    stroke:
+        var(--vine-flower-edge);
+
+    stroke-width:1px;
+
+    vector-effect:
+        non-scaling-stroke;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  HEADER
+//////////////////////////////////////////////////////////*/
+
+.cs-header{
+    position:relative;
+
+    z-index:4;
+
+    display:flex;
+    align-items:center;
+
+    gap:5px;
+
+    inline-size:fit-content;
+
+    margin-block-end:4px;
+
+    opacity:1;
+
+    transform:none;
+
+    animation:none;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  AVATAR
+//////////////////////////////////////////////////////////*/
+
+.cs-avatar{
+    position:relative;
+
+    z-index:2;
+
+    flex-shrink:0;
+
+    opacity:0;
+
+    transform:
+        translate3d(-20px,-8px,0)
+        rotate(-5deg)
+        scale(.72);
+
+    transform-origin:center;
+
+    backface-visibility:hidden;
+
+    animation:
+        garden-avatar-in
+        720ms
+        180ms
+        cubic-bezier(.22,1.38,.36,1)
+        forwards;
+}
+
+
+/*//////////////AVATAR IMAGE//////////////*/
+
+.cs-avatar img{
+    display:block;
+
+    box-sizing:border-box;
+
+    inline-size:
+        var(--cs-avatar-size,28px);
+
+    block-size:
+        var(--cs-avatar-size,28px);
+
+    object-fit:cover;
+
+
+    /*//////////////PADDING//////////////*/
+
+    padding-block-start:
+        var(
+            --cs-avatar-padding-top,
+            var(--cs-avatar-padding,0px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-avatar-padding-right,
+            var(--cs-avatar-padding,0px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-avatar-padding-bottom,
+            var(--cs-avatar-padding,0px)
+        );
+
+    padding-inline-start:
+        var(
+            --cs-avatar-padding-left,
+            var(--cs-avatar-padding,0px)
+        );
+
+
+    /*//////////////BACKGROUND//////////////*/
+
+    /*
+        Avatar Background:
+        Customizer zuerst,
+        Usercolor als Default.
+    */
+
+    background-color:
+        var(
+            --cs-avatar-background-color,
+            var(--cs-usercolor,transparent)
+        );
+
+    background-image:
+        var(
+            --cs-avatar-background-gradient,
+            none
+        );
+
+    background-repeat:no-repeat;
+
+
+    /*//////////////BORDER//////////////*/
+
+    border-width:
+        var(
+            --cs-avatar-border-width,
+            0px
+        );
+
+    border-style:
+        var(
+            --cs-avatar-border-style,
+            solid
+        );
+
+    border-color:
+        var(
+            --cs-avatar-border-color,
+            transparent
+        );
+
+
+    /*//////////////ROUNDNESS//////////////*/
+
+    /*
+        Avatar hat exakt dieselbe Roundness
+        wie die Message-Bubble.
+    */
+
+    border-start-start-radius:
+        var(
+            --cs-bubble-border-radius-top-left,
+            var(--cs-bubble-border-radius,8px)
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-bubble-border-radius-top-right,
+            var(--cs-bubble-border-radius,8px)
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-bubble-border-radius-bottom-right,
+            var(--cs-bubble-border-radius,8px)
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-bubble-border-radius-bottom-left,
+            var(--cs-bubble-border-radius,8px)
+        );
+
+
+    /*//////////////SHADOW//////////////*/
+
+    box-shadow:
+        var(--cs-avatar-box-shadow-inset,)
+        var(--cs-avatar-box-shadow-offset-x,0px)
+        var(--cs-avatar-box-shadow-offset-y,0px)
+        var(--cs-avatar-box-shadow-blur-radius,0px)
+        var(--cs-avatar-box-shadow-spread-radius,0px)
+        var(--cs-avatar-box-shadow-color,transparent);
+
+    animation:none;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  USERNAME
+//////////////////////////////////////////////////////////*/
+
+.cs-user{
+    inline-size:fit-content;
+
+
+    /*//////////////PADDING//////////////*/
+
+    padding-block-start:
+        var(
+            --cs-username-padding-top,
+            var(--cs-username-padding,4px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-username-padding-right,
+            var(--cs-username-padding,10px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-username-padding-bottom,
+            var(--cs-username-padding,4px)
+        );
+
+    padding-inline-start:
+        var(
+            --cs-username-padding-left,
+            var(--cs-username-padding,10px)
+        );
+
+
+    /*//////////////BACKGROUND//////////////*/
+
+    background-color:
+        var(
+            --cs-username-background-color,
+            #8ecb4b
+        );
+
+    background-image:
+        var(
+            --cs-username-background-gradient,
+            none
+        );
+
+    background-repeat:no-repeat;
+
+
+    /*//////////////BORDER//////////////*/
+
+    border-width:
+        var(
+            --cs-username-border-width,
+            1px
+        );
+
+    border-style:
+        var(
+            --cs-username-border-style,
+            solid
+        );
+
+    border-color:
+        var(
+            --cs-username-border-color,
+            #6ea33b
+        );
+
+
+    /*//////////////ROUNDNESS//////////////*/
+
+    border-start-start-radius:
+        var(
+            --cs-username-border-radius-top-left,
+            var(--cs-username-border-radius,999px)
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-username-border-radius-top-right,
+            var(--cs-username-border-radius,999px)
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-username-border-radius-bottom-right,
+            var(--cs-username-border-radius,999px)
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-username-border-radius-bottom-left,
+            var(--cs-username-border-radius,999px)
+        );
+
+
+    /*//////////////REVEAL//////////////*/
+
+    opacity:0;
+
+    transform:
+        translate3d(18px,-7px,0)
+        rotate(2deg)
+        scale(.86);
+
+    transform-origin:left center;
+
+    backface-visibility:hidden;
+
+    animation:
+        garden-user-in
+        760ms
+        290ms
+        cubic-bezier(.22,1.34,.36,1)
+        forwards;
+}
+
+
+/*//////////////USERNAME TEXT//////////////*/
+
+.cs-username,
+.cs-username--inline{
+    color:
+        var(
+            --cs-username-font-color,
+            #26351b
+        );
+}
+
+
+/*//////////////////////////////////////////////////////////
+  BADGES
+//////////////////////////////////////////////////////////*/
+
+.cs-badges{
+    gap:3px;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  MESSAGE BUBBLE
+//////////////////////////////////////////////////////////*/
+
+.cs-content{
+    position:relative;
+
+    z-index:3;
+
+    box-sizing:border-box;
+
+    inline-size:fit-content;
+
+    min-inline-size:
+        min(170px,100%);
+
+    max-inline-size:
+        var(--cs-bubble-width,400px);
+
+
+    /*//////////////BACKGROUND//////////////*/
+
+    /*
+        Standard:
+        #f6ffce
+
+        Customizer kann den Wert weiterhin
+        über Bubble Background verändern.
+    */
+
+    background-color:
+        var(
+            --cs-bubble-background-color,
+            #f6ffce
+        );
+
+    background-image:
+        var(
+            --cs-bubble-background-gradient,
+            none
+        );
+
+    background-repeat:no-repeat;
+
+
+    /*//////////////BORDER//////////////*/
+
+    border-width:
+        var(
+            --cs-bubble-border-width,
+            1.5px
+        );
+
+    border-style:
+        var(
+            --cs-bubble-border-style,
+            solid
+        );
+
+    border-color:
+        var(
+            --cs-bubble-border-color,
+            #79ad42
+        );
+
+
+    /*//////////////ROUNDNESS//////////////*/
+
+    border-start-start-radius:
+        var(
+            --cs-bubble-border-radius-top-left,
+            var(--cs-bubble-border-radius,8px)
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-bubble-border-radius-top-right,
+            var(--cs-bubble-border-radius,8px)
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-bubble-border-radius-bottom-right,
+            var(--cs-bubble-border-radius,8px)
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-bubble-border-radius-bottom-left,
+            var(--cs-bubble-border-radius,8px)
+        );
+
+
+    /*//////////////SHADOW//////////////*/
+
+    box-shadow:
+        var(--cs-bubble-box-shadow-inset,)
+        var(--cs-bubble-box-shadow-offset-x,0px)
+        var(--cs-bubble-box-shadow-offset-y,0px)
+        var(--cs-bubble-box-shadow-blur-radius,0px)
+        var(--cs-bubble-box-shadow-spread-radius,0px)
+        var(--cs-bubble-box-shadow-color,transparent);
+
+
+    overflow:hidden;
+
+
+    /*//////////////REVEAL//////////////*/
+
+    opacity:0;
+
+    transform:
+        translate3d(-16px,9px,0)
+        scale(.93);
+
+    transform-origin:left center;
+
+    backface-visibility:hidden;
+
+    animation:
+        garden-card-in
+        820ms
+        410ms
+        cubic-bezier(.22,1.30,.36,1)
+        forwards;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  MESSAGE
+//////////////////////////////////////////////////////////*/
+
+.cs-message{
+    box-sizing:border-box;
+
+    inline-size:100%;
+    min-inline-size:0;
+
+
+    /*//////////////PADDING//////////////*/
+
+    padding-block-start:
+        var(
+            --cs-message-padding-top,
+            var(--cs-message-padding,9px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-message-padding-right,
+            var(--cs-message-padding,12px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-message-padding-bottom,
+            var(--cs-message-padding,9px)
+        );
+
+    padding-inline-start:
+        var(
+            --cs-message-padding-left,
+            var(--cs-message-padding,12px)
+        );
+
+
+    /*//////////////BACKGROUND//////////////*/
+
+    background-color:
+        var(
+            --cs-message-background-color,
+            transparent
+        );
+
+    background-image:
+        var(
+            --cs-message-background-gradient,
+            none
+        );
+
+
+    /*//////////////BORDER//////////////*/
+
+    border-width:
+        var(
+            --cs-message-border-width,
+            0px
+        );
+
+    border-style:
+        var(
+            --cs-message-border-style,
+            solid
+        );
+
+    border-color:
+        var(
+            --cs-message-border-color,
+            transparent
+        );
+
+
+    /*//////////////TEXT//////////////*/
+
+    color:
+        var(
+            --cs-message-font-color,
+            #29351f
+        );
+
+    overflow-wrap:anywhere;
+
+
+    /*//////////////REVEAL//////////////*/
+
+    opacity:0;
+
+    transform:
+        translate3d(0,10px,0)
+        scale(.985);
+
+    transform-origin:center;
+
+    backface-visibility:hidden;
+
+    animation:
+        garden-message-in
+        680ms
+        610ms
+        cubic-bezier(.22,1.24,.36,1)
+        forwards;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  INLINE USERNAME
+//////////////////////////////////////////////////////////*/
+
+.cs-bubble.cs-username-position-inline .cs-header{
+    display:none;
+}
+
+
+.cs-bubble.cs-username-position-inline .cs-user--inline{
+    margin-inline-end:5px;
+
+    padding:2px 7px;
+
+    background-color:
+        var(
+            --cs-username-background-color,
+            #8ecb4b
+        );
+
+    border-radius:
+        var(
+            --cs-username-border-radius,
+            999px
+        );
+}
+
+/*//////////////EMOTES//////////////////*/
+
+.cs-message .emote {
+    display:inline-block;
+
+    flex:0 0 auto;
+
+    width:auto!important;
+    inline-size:auto!important;
+
+    height:
+        calc(
+            var(--cs-message-font-size,16px)
+            * 1.55
+        )
+        !important;
+
+    block-size:
+        calc(
+            var(--cs-message-font-size,16px)
+            * 1.55
+        )
+        !important;
+
+    max-width:none!important;
+    max-inline-size:none!important;
+
+    max-height:
+        calc(
+            var(--cs-message-font-size,16px)
+            * 1.55
+        )
+        !important;
+
+    max-block-size:
+        calc(
+            var(--cs-message-font-size,16px)
+            * 1.55
+        )
+        !important;
+
+    object-fit:contain;
+
+    margin-inline:2px;
+
+    vertical-align:middle;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  EVENT
+//////////////////////////////////////////////////////////*/
+
+.cs-bubble.cs-event .cs-avatar,
+.cs-bubble.cs-event .cs-badges,
+.cs-bubble.cs-event .cs-pronouns{
+    display:none!important;
+}
+
+
+.cs-bubble.cs-event .cs-header{
+    inline-size:100%;
+
+    justify-content:center;
+}
+
+
+.cs-bubble.cs-event .cs-user{
+    margin-inline:auto;
+
+    transform-origin:center;
+}
+
+
+.cs-bubble.cs-event .cs-message{
+    justify-content:center;
+
+    text-align:center;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  FULL WIDTH
+//////////////////////////////////////////////////////////*/
+
+.cs-chat.cs-full-width .cs-bubble{
+    inline-size:100%;
+
+    max-inline-size:none;
+}
+
+
+.cs-chat.cs-full-width .cs-content{
+    inline-size:100%;
+
+    max-inline-size:none;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  RTL
+//////////////////////////////////////////////////////////*/
+
+.cs-bubble.cs-direction-rtl .cs-avatar{
+    transform:
+        translate3d(20px,-8px,0)
+        rotate(5deg)
+        scale(.72);
+
+    animation-name:
+        garden-avatar-in-rtl;
+}
+
+
+.cs-bubble.cs-direction-rtl .cs-user{
+    transform:
+        translate3d(-18px,-7px,0)
+        rotate(-2deg)
+        scale(.86);
+
+    transform-origin:right center;
+
+    animation-name:
+        garden-user-in-rtl;
+}
+
+
+.cs-bubble.cs-direction-rtl .cs-content{
+    transform:
+        translate3d(16px,9px,0)
+        scale(.93);
+
+    transform-origin:right center;
+
+    animation-name:
+        garden-card-in-rtl;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  HAUPTRANKE DRAW
+//////////////////////////////////////////////////////////*/
+
+@keyframes vine-main-draw{
+
+    from{
+        stroke-dashoffset:1;
+    }
+
+    to{
+        stroke-dashoffset:0;
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  RANKENVERLÄNGERUNG
+//////////////////////////////////////////////////////////*/
+
+@keyframes vine-extension-grow{
+
+    from{
+        transform:scaleY(0);
+    }
+
+    to{
+        transform:scaleY(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  ÄSTE DRAW
+//////////////////////////////////////////////////////////*/
+
+@keyframes vine-branch-draw{
+
+    from{
+        stroke-dashoffset:1;
+    }
+
+    to{
+        stroke-dashoffset:0;
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  BLÄTTER GROW
+//////////////////////////////////////////////////////////*/
+
+@keyframes vine-leaf-grow{
+
+    from{
+        opacity:0;
+
+        transform:
+            scale(.15)
+            rotate(-8deg);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            scale(1)
+            rotate(0deg);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  BLÜTE GROW
+//////////////////////////////////////////////////////////*/
+
+@keyframes vine-flower-grow{
+
+    from{
+        opacity:0;
+
+        transform:
+            scale(.1)
+            rotate(-12deg);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            scale(1)
+            rotate(0deg);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  AVATAR REVEAL
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-avatar-in{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(-20px,-8px,0)
+            rotate(-5deg)
+            scale(.72);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            rotate(0deg)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  USERNAME REVEAL
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-user-in{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(18px,-7px,0)
+            rotate(2deg)
+            scale(.86);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            rotate(0deg)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  BUBBLE REVEAL
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-card-in{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(-16px,9px,0)
+            scale(.93);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  MESSAGE REVEAL
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-message-in{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(0,10px,0)
+            scale(.985);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  RTL AVATAR
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-avatar-in-rtl{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(20px,-8px,0)
+            rotate(5deg)
+            scale(.72);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            rotate(0deg)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  RTL USERNAME
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-user-in-rtl{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(-18px,-7px,0)
+            rotate(-2deg)
+            scale(.86);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            rotate(0deg)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  RTL BUBBLE
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-card-in-rtl{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(16px,9px,0)
+            scale(.93);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  REDUCED MOTION
+//////////////////////////////////////////////////////////*/
+
+@media(prefers-reduced-motion:reduce){
+
+    .vine-local-main,
+    .vine-branches path,
+    .vine-leaf,
+    .vine-bloom,
+    .cs-avatar,
+    .cs-user,
+    .cs-content,
+    .cs-message{
+        animation-duration:1ms!important;
+        animation-delay:0ms!important;
+    }
+
+    .cs-bubble::before{
+        animation-duration:1ms!important;
+        animation-delay:0ms!important;
+    }
+}
+
+/*//////////////////////////////////////////////////////////
+  HORIZONTAL CHAT FLOW
+//////////////////////////////////////////////////////////*/
+
+/*
+    Horizontale Chats werden oben ausgerichtet.
+
+    Dadurch liegt die Ranke immer auf exakt
+    derselben Höhe – unabhängig davon,
+    wie hoch die einzelnen Messages sind.
+*/
+
+.cs-chat:is(
+    .cs-chat--left-to-right,
+    .cs-chat--right-to-left
+){
+    align-items:flex-start!important;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  HORIZONTAL BUBBLE
+//////////////////////////////////////////////////////////*/
+
+.cs-chat:is(
+    .cs-chat--left-to-right,
+    .cs-chat--right-to-left
+) .cs-bubble{
+
+    /*
+        Der linke Pflanzen-Gutter wird
+        im horizontalen Flow nicht benötigt.
+    */
+
+    padding-inline-start:
+        var(
+            --cs-bubble-padding-left,
+            var(--cs-bubble-padding,0px)
+        );
+
+
+    /*
+        Stattdessen reservieren wir oben
+        Platz für die horizontale Ranke.
+    */
+
+    padding-block-start:
+        calc(
+            var(
+                --cs-bubble-padding-top,
+                var(--cs-bubble-padding,0px)
+            )
+            + var(--vine-gutter)
+        );
+
+    padding-block-end:
+        var(
+            --cs-bubble-padding-bottom,
+            var(--cs-bubble-padding,0px)
+        );
+
+    max-inline-size:300px;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  HORIZONTAL CONTENT
+//////////////////////////////////////////////////////////*/
+
+.cs-chat:is(
+    .cs-chat--left-to-right,
+    .cs-chat--right-to-left
+) .cs-content{
+
+    max-inline-size:
+        min(
+            var(--cs-bubble-width,400px),
+            300px
+        );
+}
+
+
+/*//////////////////////////////////////////////////////////
+  HORIZONTALE HAUPTRANKE
+//////////////////////////////////////////////////////////*/
+
+.cs-chat:is(
+    .cs-chat--left-to-right,
+    .cs-chat--right-to-left
+) .cs-bubble::before{
+
+    /*
+        Vertikale Verlängerung deaktivieren.
+    */
+
+    bottom:auto;
+
+
+    /*
+        Die Ranke sitzt mittig im
+        44px hohen Pflanzenbereich.
+    */
+
+    top:
+        calc(
+            var(--vine-gutter) / 2
+            - var(--vine-stroke-width) / 2
+        );
+
+
+    /*
+        Die Linie reicht in beide Bubble-Gaps,
+        damit die einzelnen Rankensegmente
+        miteinander verbunden bleiben.
+    */
+
+    inset-inline-start:
+        calc(
+            var(--cs-bubble-gap,10px)
+            * -1
+        );
+
+    inset-inline-end:
+        calc(
+            var(--cs-bubble-gap,10px)
+            * -1
+        );
+
+    width:auto;
+
+    height:
+        var(--vine-stroke-width);
+
+    min-height:0;
+
+    background:
+        var(--vine-stem);
+
+    border-radius:999px;
+
+    transform:scaleX(0);
+
+    pointer-events:none;
+
+    animation:
+        vine-extension-grow-horizontal
+        700ms
+        300ms
+        cubic-bezier(.25,.75,.25,1)
+        forwards;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  SVG HAUPTRANKE HORIZONTAL AUS
+//////////////////////////////////////////////////////////*/
+
+/*
+    Die horizontale Linie kommt vollständig
+    über ::before.
+
+    Die Hauptlinie im festen SVG wird deshalb
+    horizontal ausgeblendet.
+*/
+
+.cs-chat:is(
+    .cs-chat--left-to-right,
+    .cs-chat--right-to-left
+) .vine-local-main{
+    display:none;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  HORIZONTALE BOTANIK
+//////////////////////////////////////////////////////////*/
+
+.cs-chat:is(
+    .cs-chat--left-to-right,
+    .cs-chat--right-to-left
+) .vine-decoration{
+
+    /*
+        Original SVG:
+        44px × 77px
+
+        Nach 90° Rotation liegt die Botanik
+        horizontal auf der Rankenachse.
+    */
+
+    --vine-horizontal-shift:
+        calc(
+            (
+                var(--vine-decoration-height)
+                - var(--vine-width)
+            )
+            / 2
+        );
+
+    bottom:auto;
+
+    top:
+        calc(
+            var(--vine-horizontal-shift)
+            * -1
+        );
+
+    transform-origin:center;
+
+    overflow:visible;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  LEFT TO RIGHT
+//////////////////////////////////////////////////////////*/
+
+.cs-chat.cs-chat--left-to-right .vine-decoration{
+
+    left:
+        var(--vine-horizontal-shift);
+
+    right:auto;
+
+    transform:
+        rotate(90deg);
+}
+
+
+/*
+    Chat:
+    links → rechts
+
+    Ranken-Reveal:
+    rechts → links
+*/
+
+.cs-chat.cs-chat--left-to-right .cs-bubble::before{
+    transform-origin:right center;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  RIGHT TO LEFT
+//////////////////////////////////////////////////////////*/
+
+.cs-chat.cs-chat--right-to-left .vine-decoration{
+
+    left:auto;
+
+    right:
+        var(--vine-horizontal-shift);
+
+    transform:
+        rotate(-90deg);
+}
+
+
+/*
+    Chat:
+    rechts → links
+
+    Ranken-Reveal:
+    links → rechts
+*/
+
+.cs-chat.cs-chat--right-to-left .cs-bubble::before{
+    transform-origin:left center;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  HORIZONTAL REVEAL — LEFT TO RIGHT
+//////////////////////////////////////////////////////////*/
+
+.cs-chat.cs-chat--left-to-right .cs-avatar{
+
+    transform:
+        translate3d(-20px,-7px,0)
+        rotate(-5deg)
+        scale(.72);
+
+    animation-name:
+        garden-avatar-horizontal-ltr;
+}
+
+
+.cs-chat.cs-chat--left-to-right .cs-user{
+
+    transform:
+        translate3d(16px,-6px,0)
+        rotate(2deg)
+        scale(.86);
+
+    transform-origin:left center;
+
+    animation-name:
+        garden-user-horizontal-ltr;
+}
+
+
+.cs-chat.cs-chat--left-to-right .cs-content{
+
+    transform:
+        translate3d(-16px,7px,0)
+        scale(.93);
+
+    transform-origin:left center;
+
+    animation-name:
+        garden-card-horizontal-ltr;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  HORIZONTAL REVEAL — RIGHT TO LEFT
+//////////////////////////////////////////////////////////*/
+
+.cs-chat.cs-chat--right-to-left .cs-avatar{
+
+    transform:
+        translate3d(20px,-7px,0)
+        rotate(5deg)
+        scale(.72);
+
+    animation-name:
+        garden-avatar-horizontal-rtl;
+}
+
+
+.cs-chat.cs-chat--right-to-left .cs-user{
+
+    transform:
+        translate3d(-16px,-6px,0)
+        rotate(-2deg)
+        scale(.86);
+
+    transform-origin:right center;
+
+    animation-name:
+        garden-user-horizontal-rtl;
+}
+
+
+.cs-chat.cs-chat--right-to-left .cs-content{
+
+    transform:
+        translate3d(16px,7px,0)
+        scale(.93);
+
+    transform-origin:right center;
+
+    animation-name:
+        garden-card-horizontal-rtl;
+}
+
+
+/*//////////////////////////////////////////////////////////
+  HORIZONTAL RANKE REVEAL
+//////////////////////////////////////////////////////////*/
+
+@keyframes vine-extension-grow-horizontal{
+
+    from{
+        transform:scaleX(0);
+    }
+
+    to{
+        transform:scaleX(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  LTR AVATAR
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-avatar-horizontal-ltr{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(-20px,-7px,0)
+            rotate(-5deg)
+            scale(.72);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            rotate(0deg)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  LTR USERNAME
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-user-horizontal-ltr{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(16px,-6px,0)
+            rotate(2deg)
+            scale(.86);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            rotate(0deg)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  LTR BUBBLE
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-card-horizontal-ltr{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(-16px,7px,0)
+            scale(.93);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  RTL AVATAR
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-avatar-horizontal-rtl{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(20px,-7px,0)
+            rotate(5deg)
+            scale(.72);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            rotate(0deg)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  RTL USERNAME
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-user-horizontal-rtl{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(-16px,-6px,0)
+            rotate(-2deg)
+            scale(.86);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            rotate(0deg)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  RTL BUBBLE
+//////////////////////////////////////////////////////////*/
+
+@keyframes garden-card-horizontal-rtl{
+
+    from{
+        opacity:0;
+
+        transform:
+            translate3d(16px,7px,0)
+            scale(.93);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translate3d(0,0,0)
+            scale(1);
+    }
+}
+
+
+/*//////////////////////////////////////////////////////////
+  HORIZONTAL FULL WIDTH SAFETY
+//////////////////////////////////////////////////////////*/
+
+.cs-chat.cs-full-width:is(
+    .cs-chat--left-to-right,
+    .cs-chat--right-to-left
+) .cs-bubble{
+
+    inline-size:auto;
+
+    max-inline-size:300px;
+}
+
+
+.cs-chat.cs-full-width:is(
+    .cs-chat--left-to-right,
+    .cs-chat--right-to-left
+) .cs-content{
+
+    inline-size:fit-content;
+
+    max-inline-size:
+        min(
+            var(--cs-bubble-width,400px),
+            300px
+        );
+}
+
+
+/*//////////////////////////////////////////////////////////
+  REDUCED MOTION — HORIZONTAL
+//////////////////////////////////////////////////////////*/
+
+@media(prefers-reduced-motion:reduce){
+
+    .cs-chat:is(
+        .cs-chat--left-to-right,
+        .cs-chat--right-to-left
+    ) .cs-bubble::before{
+
+        animation-duration:1ms!important;
+        animation-delay:0ms!important;
+    }
+}</style><link rel="stylesheet" href="/assets/stream/chat.css">
+<body><main id="stream-chat" class="cs-chat cs-chat--bottom-up" data-template="chat-garden" data-avatar="hidden"></main>
+<template id="bubble"><div class="cs-bubble" style="--cs-usercolor:{{usercolor}};">
+
+    
+
+    <svg class="vine-decoration vine-2" viewBox="0 0 80 140" aria-hidden="true">
+        <g transform="translate(80 0) scale(-1 1)">
+
+            <!-- ÄSTE -->
+            <g class="vine-branches">
+                <path d="M40 94C36 88 31 80 24 70"/>
+
+                <path d="M40 57C45 53 51 47 57 41"/>
+            </g>
+
+
+            <!-- BLATT UNTEN -->
+            <path class="vine-leaf leaf-a" d="                     M24 70                     C17 67 12 61 11 54                     C10 47 11 39 15 32                     C22 35 28 40 31 47                     C34 55 31 64 24 70                     Z                 "/>
+
+
+            <!-- BLATT OBEN -->
+            <path class="vine-leaf leaf-b" d="                     M57 41                     C53 36 53 29 56 22                     C59 16 63 10 69 5                     C75 11 78 18 78 25                     C78 33 73 39 66 42                     C62 43 59 43 57 41                     Z                 "/>
+
+
+            <!-- HAUPTRANKE -->
+            <path class="vine-local-main" d="                     M40 0                     C40 3 41 6 41 10                     C42 18 40 27 39 37                     C38 44 39 50 40 57                     C41 61 41 65 40 71                     C38 79 39 86 40 94                     C41 98 41 102 40 108                     C39 119 40 129 40 140                 "/>
+
+        </g>
+    </svg>
+
+
+    
+
+    <svg class="vine-decoration vine-flower" viewBox="0 0 80 140" aria-hidden="true">
+        <g transform="translate(80 0) scale(-1 1)">
+
+            <!-- ÄSTE -->
+            <g class="vine-branches">
+
+                <path d="M40 94C36 88 31 80 24 70"/>
+
+                <path d="M40 57C45 53 51 47 57 41"/>
+
+                <!-- BLUMENAST -->
+                <path d="M40 116C48 112 58 106 67 99"/>
+
+            </g>
+
+
+            <!-- BLATT UNTEN -->
+            <path class="vine-leaf leaf-a" d="                     M24 70                     C17 67 12 61 11 54                     C10 47 11 39 15 32                     C22 35 28 40 31 47                     C34 55 31 64 24 70                     Z                 "/>
+
+
+            <!-- BLATT OBEN -->
+            <path class="vine-leaf leaf-b" d="                     M57 41                     C53 36 53 29 56 22                     C59 16 63 10 69 5                     C75 11 78 18 78 25                     C78 33 73 39 66 42                     C62 43 59 43 57 41                     Z                 "/>
+
+
+            <!--//////////////BLÜTE//////////////-->
+
+            <g transform="                     translate(67 99)                     scale(1.6)                     translate(-58 -99)                 ">
+                <g class="vine-bloom">
+
+                    <path d="                             M58 99                             C54 96 53 91 55 88                             C57 85 60 87 61 90                             C62 93 60 97 58 99                             Z                         "/>
+
+                    <path d="                             M58 99                             C60 94 64 92 67 94                             C70 96 68 99 65 101                             C63 102 60 101 58 99                             Z                         "/>
+
+                    <path d="                             M58 99                             C63 100 65 104 63 107                             C61 110 58 108 56 105                             C55 103 56 101 58 99                             Z                         "/>
+
+                    <path d="                             M58 99                             C57 104 53 107 50 105                             C47 103 49 100 52 98                             C54 97 56 98 58 99                             Z                         "/>
+
+                    <path d="                             M58 99                             C53 100 49 98 49 95                             C49 91 53 91 56 93                             C58 94 59 97 58 99                             Z                         "/>
+
+                    <circle class="vine-bloom-center" cx="58" cy="99" r="2.7"/>
+
+                </g>
+            </g>
+
+
+            <!-- HAUPTRANKE -->
+            <path class="vine-local-main" d="                     M40 0                     C40 3 41 6 41 10                     C42 18 40 27 39 37                     C38 44 39 50 40 57                     C41 61 41 65 40 71                     C38 79 39 86 40 94                     C41 98 41 102 40 108                     C39 119 40 129 40 140                 "/>
+
+        </g>
+    </svg>
+
+
+    
+
+    <div class="cs-header">
+
+        <div class="cs-avatar">
+            {{avatar}}
+        </div>
+
+        <div class="cs-user">
+
+            <span class="cs-badges">
+                {{badges}}
+            </span>
+
+            <span class="cs-username">
+                <span class="cs-pronouns">{{pronouns}}</span>
+                {{username}}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    
+
+    <div class="cs-content">
+
+        <span class="cs-user--inline">
+
+            <span class="cs-badges cs-badges--inline">
+                {{badges}}
+            </span>
+
+            <span class="cs-username--inline" style="--cs-usercolor:{{usercolor}};">
+                <span class="cs-pronouns">{{pronouns}}</span>
+                {{username}}
+            </span>
+
+        </span>
+
+        <div class="cs-message">
+            {{message}}
+        </div>
+
+    </div>
+
+</div></template><script src="/assets/stream/chat.js" defer></script></body></html>

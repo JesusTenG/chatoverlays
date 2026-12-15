@@ -1,0 +1,5051 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.chatstyle.gg; base-uri 'none'; form-action 'none'">
+<title>CyberChat 2077</title><link rel="stylesheet" href="/assets/skins/shared/cad414f221929ba99d52.css"><link rel="stylesheet" href="/assets/skins/shared/238d0b760d93ce311d0c.css">
+<style>
+
+/*//////////////CHAT//////////////*/
+
+.cs-chat {
+    --cs-chat-padding: 5px;
+}
+
+
+/*//////////////CYBERPUNK VARIABLES//////////////*/
+
+.cs-bubble {
+    --cyber-cyan:
+        var(
+            --cs-bubble-border-color,
+            #00f5ff
+        );
+
+    --cyber-pink:
+        var(
+            --cs-message-border-color,
+            #ff00c8
+        );
+
+    --cyber-avatar:
+        var(
+            --cs-avatar-border-color,
+            var(--cyber-cyan)
+        );
+
+    --cyber-username:
+        var(
+            --cs-username-font-color,
+            #dfffff
+        );
+
+    --cyber-message:
+        var(
+            --cs-message-font-color,
+            #e5f5f7
+        );
+
+    --cyber-pronouns:
+        var(
+            --cs-pronouns-font-color,
+            var(--cyber-pink)
+        );
+
+    --cyber-tube-width:
+        var(
+            --cs-bubble-border-width,
+            2px
+        );
+
+    --cyber-base-delay:
+        var(
+            --cs-bubble-animation-delay,
+            0ms
+        );
+}
+
+
+/*//////////////BUBBLE//////////////*/
+
+.cs-bubble {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+
+    inline-size: fit-content;
+
+    min-inline-size:
+        min(
+            175px,
+            100%
+        );
+
+    max-inline-size:
+        var(
+            --cs-bubble-width,
+            285px
+        );
+
+    flex-shrink: 0;
+
+    padding-block-start:
+        var(
+            --cs-bubble-padding-top,
+            var(
+                --cs-bubble-padding,
+                9px
+            )
+        );
+
+    padding-inline-end:
+        var(
+            --cs-bubble-padding-right,
+            var(
+                --cs-bubble-padding,
+                11px
+            )
+        );
+
+    padding-block-end:
+        var(
+            --cs-bubble-padding-bottom,
+            var(
+                --cs-bubble-padding,
+                9px
+            )
+        );
+
+    padding-inline-start:
+        var(
+            --cs-bubble-padding-left,
+            var(
+                --cs-bubble-padding,
+                11px
+            )
+        );
+
+    background-color:
+        var(
+            --cs-bubble-background-color,
+            #070812
+        );
+
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+
+            transparent 0px,
+            transparent 3px,
+
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 13%,
+                transparent
+            ) 4px,
+
+            transparent 5px
+        ),
+
+        radial-gradient(
+            circle at 0% 0%,
+
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 13%,
+                transparent
+            ),
+
+            transparent 48%
+        ),
+
+        radial-gradient(
+            circle at 100% 100%,
+
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 14%,
+                transparent
+            ),
+
+            transparent 52%
+        ),
+
+        var(
+            --cs-bubble-background-gradient,
+            linear-gradient(
+                135deg,
+                #130819,
+                #070812 55%,
+                #100617
+            )
+        );
+
+    background-repeat:
+        repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat;
+
+    background-position:
+        0 0,
+        0 0,
+        0 0,
+        0 0;
+
+    border-width: 0;
+
+    border-start-start-radius:
+        var(
+            --cs-bubble-border-radius-top-left,
+            var(
+                --cs-bubble-border-radius,
+                0px
+            )
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-bubble-border-radius-top-right,
+            var(
+                --cs-bubble-border-radius,
+                0px
+            )
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-bubble-border-radius-bottom-right,
+            var(
+                --cs-bubble-border-radius,
+                0px
+            )
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-bubble-border-radius-bottom-left,
+            var(
+                --cs-bubble-border-radius,
+                0px
+            )
+        );
+
+    box-shadow:
+        var(
+            --cs-bubble-box-shadow-inset,
+        )
+        var(
+            --cs-bubble-box-shadow-offset-x,
+            0px
+        )
+        var(
+            --cs-bubble-box-shadow-offset-y,
+            0px
+        )
+        var(
+            --cs-bubble-box-shadow-blur-radius,
+            0px
+        )
+        var(
+            --cs-bubble-box-shadow-spread-radius,
+            0px
+        )
+        var(
+            --cs-bubble-box-shadow-color,
+            transparent
+        );
+
+    transform-origin:
+        left center;
+
+    animation-name:
+        var(
+            --cs-bubble-animation,
+            cyber-bubble-reveal
+        );
+
+    animation-duration:
+        var(
+            --cs-bubble-animation-duration,
+            500ms
+        );
+
+    animation-delay:
+        var(
+            --cs-bubble-animation-delay,
+            0ms
+        );
+
+    animation-timing-function:
+        var(
+            --cs-bubble-animation-timing-function,
+            cubic-bezier(.2, .8, .25, 1)
+        );
+
+    animation-fill-mode:
+        both;
+}
+
+
+/*//////////////CLEAN INNER SURFACE//////////////*/
+
+.cs-bubble:not(.cs-event) .cs-user,
+.cs-bubble:not(.cs-event) .cs-user--inline,
+.cs-bubble:not(.cs-event) .cs-content,
+.cs-bubble:not(.cs-event) .cs-message {
+    background:
+        transparent !important;
+
+    background-image:
+        none !important;
+
+    box-shadow:
+        none !important;
+
+    backdrop-filter:
+        none !important;
+
+    -webkit-backdrop-filter:
+        none !important;
+}
+
+
+/*//////////////REMOVE INNER PSEUDOS//////////////*/
+
+.cs-bubble:not(.cs-event) .cs-user::before,
+.cs-bubble:not(.cs-event) .cs-user::after,
+.cs-bubble:not(.cs-event) .cs-content::before,
+.cs-bubble:not(.cs-event) .cs-content::after,
+.cs-bubble:not(.cs-event) .cs-message::before,
+.cs-bubble:not(.cs-event) .cs-message::after {
+    content:
+        none !important;
+
+    display:
+        none !important;
+}
+
+
+/*//////////////NO INNER BUBBLE PANEL//////////////*/
+
+.cs-bubble:not(.cs-event)::before {
+    content: none;
+}
+
+
+/*//////////////BRAINDANCE SCAN//////////////*/
+
+.cs-bubble:not(.cs-event)::after {
+    content: "";
+
+    position: absolute;
+
+    inset-inline-start: 2px;
+    inset-inline-end: 2px;
+    inset-block-start: 2px;
+
+    block-size: 1px;
+
+    z-index: 8;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+
+            transparent 0%,
+
+            var(--cyber-cyan) 15%,
+
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 45%,
+                white 55%
+            ) 42%,
+
+            white 50%,
+
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 48%,
+                white 52%
+            ) 58%,
+
+            var(--cyber-pink) 85%,
+
+            transparent 100%
+        );
+
+    box-shadow:
+        0 0 1px white,
+
+        0 0 3px
+        color-mix(
+            in srgb,
+            var(--cyber-cyan) 50%,
+            transparent
+        ),
+
+        0 0 7px
+        color-mix(
+            in srgb,
+            var(--cyber-pink) 18%,
+            transparent
+        );
+
+    opacity: 0;
+
+    animation:
+        cyber-braindance-scan
+        720ms
+        cubic-bezier(.18, .68, .22, 1)
+        calc(
+            var(--cyber-base-delay) + 390ms
+        )
+        both;
+}
+
+
+/*//////////////REMOVE TECH DETAILS//////////////*/
+
+.cyber-tech {
+    display:
+        none !important;
+}
+
+
+/*//////////////NEON FRAME//////////////*/
+
+.cyber-frame {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+
+/*//////////////CYAN NEON TUBE//////////////*/
+
+.cyber-frame::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    border-block-start-width:
+        var(--cyber-tube-width);
+
+    border-inline-start-width:
+        var(--cyber-tube-width);
+
+    border-inline-end-width: 0;
+    border-block-end-width: 0;
+
+    border-style:
+        var(
+            --cs-bubble-border-style,
+            solid
+        );
+
+    border-block-start-color:
+        color-mix(
+            in srgb,
+            var(--cyber-cyan) 66%,
+            white 34%
+        );
+
+    border-inline-start-color:
+        color-mix(
+            in srgb,
+            var(--cyber-cyan) 66%,
+            white 34%
+        );
+
+    border-start-start-radius:
+        var(
+            --cs-bubble-border-radius-top-left,
+            var(
+                --cs-bubble-border-radius,
+                0px
+            )
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-bubble-border-radius-top-right,
+            var(
+                --cs-bubble-border-radius,
+                0px
+            )
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-bubble-border-radius-bottom-left,
+            var(
+                --cs-bubble-border-radius,
+                0px
+            )
+        );
+
+    filter:
+        drop-shadow(
+            0 0 1px
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 85%,
+                transparent
+            )
+        )
+
+        drop-shadow(
+            0 0 3px
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 48%,
+                transparent
+            )
+        )
+
+        drop-shadow(
+            0 0 8px
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 20%,
+                transparent
+            )
+        )
+
+        drop-shadow(
+            0 0 16px
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 7%,
+                transparent
+            )
+        );
+
+    animation:
+        cyber-tube-cyan-build
+        700ms
+        linear
+        calc(
+            var(--cyber-base-delay) + 100ms
+        )
+        both,
+
+        cyber-cyan-signal-failure
+        13s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 3.2s
+        )
+        infinite;
+}
+
+
+/*//////////////PINK NEON TUBE//////////////*/
+
+.cyber-frame::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    border-inline-end-width:
+        var(--cyber-tube-width);
+
+    border-block-end-width:
+        var(--cyber-tube-width);
+
+    border-inline-start-width: 0;
+    border-block-start-width: 0;
+
+    border-style:
+        var(
+            --cs-bubble-border-style,
+            solid
+        );
+
+    border-inline-end-color:
+        color-mix(
+            in srgb,
+            var(--cyber-pink) 66%,
+            white 34%
+        );
+
+    border-block-end-color:
+        color-mix(
+            in srgb,
+            var(--cyber-pink) 66%,
+            white 34%
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-bubble-border-radius-top-right,
+            var(
+                --cs-bubble-border-radius,
+                0px
+            )
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-bubble-border-radius-bottom-right,
+            var(
+                --cs-bubble-border-radius,
+                0px
+            )
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-bubble-border-radius-bottom-left,
+            var(
+                --cs-bubble-border-radius,
+                0px
+            )
+        );
+
+    filter:
+        drop-shadow(
+            0 0 1px
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 85%,
+                transparent
+            )
+        )
+
+        drop-shadow(
+            0 0 3px
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 48%,
+                transparent
+            )
+        )
+
+        drop-shadow(
+            0 0 8px
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 20%,
+                transparent
+            )
+        )
+
+        drop-shadow(
+            0 0 16px
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 7%,
+                transparent
+            )
+        );
+
+    animation:
+        cyber-tube-pink-build
+        700ms
+        linear
+        calc(
+            var(--cyber-base-delay) + 100ms
+        )
+        both,
+
+        cyber-pink-signal-failure
+        15s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 5.7s
+        )
+        infinite;
+}
+
+
+/*//////////////HEADER//////////////*/
+
+.cs-header {
+    position: relative;
+
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    min-inline-size: 0;
+
+    margin-block-end: 3px;
+}
+
+
+/*//////////////AVATAR//////////////*/
+
+.cs-avatar {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    overflow: visible;
+
+    animation:
+        cyber-avatar-shell-glitch-reveal
+        390ms
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 560ms
+        )
+        both;
+}
+
+
+/*//////////////AVATAR IMAGE//////////////*/
+
+.cs-avatar img {
+    position: relative;
+
+    z-index: 1;
+
+    display: block;
+
+    inline-size:
+        var(
+            --cs-avatar-size,
+            28px
+        );
+
+    block-size:
+        var(
+            --cs-avatar-size,
+            28px
+        );
+
+    object-fit: cover;
+
+    padding-block-start:
+        var(
+            --cs-avatar-padding-top,
+            var(
+                --cs-avatar-padding,
+                0px
+            )
+        );
+
+    padding-inline-end:
+        var(
+            --cs-avatar-padding-right,
+            var(
+                --cs-avatar-padding,
+                0px
+            )
+        );
+
+    padding-block-end:
+        var(
+            --cs-avatar-padding-bottom,
+            var(
+                --cs-avatar-padding,
+                0px
+            )
+        );
+
+    padding-inline-start:
+        var(
+            --cs-avatar-padding-left,
+            var(
+                --cs-avatar-padding,
+                0px
+            )
+        );
+
+    background-color:
+        var(
+            --cs-avatar-background-color,
+            transparent
+        );
+
+    background-image:
+        var(
+            --cs-avatar-background-gradient,
+            none
+        );
+
+    border-width:
+        var(
+            --cs-avatar-border-width,
+            1px
+        );
+
+    border-style:
+        var(
+            --cs-avatar-border-style,
+            solid
+        );
+
+    border-color:
+        var(
+            --cs-avatar-border-color,
+            var(--cyber-cyan)
+        );
+
+    border-start-start-radius:
+        var(
+            --cs-avatar-border-radius-top-left,
+            var(
+                --cs-avatar-border-radius,
+                0px
+            )
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-avatar-border-radius-top-right,
+            var(
+                --cs-avatar-border-radius,
+                0px
+            )
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-avatar-border-radius-bottom-right,
+            var(
+                --cs-avatar-border-radius,
+                0px
+            )
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-avatar-border-radius-bottom-left,
+            var(
+                --cs-avatar-border-radius,
+                0px
+            )
+        );
+
+    box-shadow:
+        var(
+            --cs-avatar-box-shadow-inset,
+        )
+        var(
+            --cs-avatar-box-shadow-offset-x,
+            0px
+        )
+        var(
+            --cs-avatar-box-shadow-offset-y,
+            0px
+        )
+        var(
+            --cs-avatar-box-shadow-blur-radius,
+            0px
+        )
+        var(
+            --cs-avatar-box-shadow-spread-radius,
+            0px
+        )
+        var(
+            --cs-avatar-box-shadow-color,
+            transparent
+        );
+
+    filter:
+        grayscale(1)
+        contrast(1.24)
+        brightness(1.12);
+
+    animation-name:
+        var(
+            --cs-avatar-animation,
+            cyber-avatar-glitch-reveal
+        ),
+        cyber-avatar-glitch;
+
+    animation-duration:
+        var(
+            --cs-avatar-animation-duration,
+            440ms
+        ),
+        11.5s;
+
+    animation-delay:
+        calc(
+            var(--cyber-base-delay) +
+            var(
+                --cs-avatar-animation-delay,
+                0ms
+            ) +
+            560ms
+        ),
+        calc(
+            var(--cyber-base-delay) + 2.2s
+        );
+
+    animation-timing-function:
+        steps(1, end),
+        steps(1, end);
+
+    animation-fill-mode:
+        both,
+        both;
+
+    animation-iteration-count:
+        1,
+        infinite;
+}
+
+
+/*//////////////AVATAR COLOR//////////////*/
+
+.cs-avatar::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 1px;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    border-start-start-radius:
+        var(
+            --cs-avatar-border-radius-top-left,
+            var(
+                --cs-avatar-border-radius,
+                0px
+            )
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-avatar-border-radius-top-right,
+            var(
+                --cs-avatar-border-radius,
+                0px
+            )
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-avatar-border-radius-bottom-right,
+            var(
+                --cs-avatar-border-radius,
+                0px
+            )
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-avatar-border-radius-bottom-left,
+            var(
+                --cs-avatar-border-radius,
+                0px
+            )
+        );
+
+    background:
+        linear-gradient(
+            135deg,
+
+            color-mix(
+                in srgb,
+                var(--cyber-avatar) 92%,
+                transparent
+            ) 0%,
+
+            color-mix(
+                in srgb,
+                var(--cyber-avatar) 52%,
+                transparent
+            ) 44%,
+
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 52%,
+                transparent
+            ) 56%,
+
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 90%,
+                transparent
+            ) 100%
+        );
+
+    mix-blend-mode: color;
+
+    opacity: .95;
+
+    animation:
+        cyber-avatar-overlay-glitch
+        11.5s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 2.2s
+        )
+        infinite;
+}
+
+
+/*//////////////AVATAR SCANLINES//////////////*/
+
+.cs-avatar::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 1px;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+
+            transparent 0px,
+            transparent 2px,
+
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 24%,
+                transparent
+            ) 3px,
+
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 10%,
+                transparent
+            ) 4px
+        );
+
+    opacity: .6;
+
+    animation:
+        cyber-avatar-scan-glitch
+        11.5s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 2.2s
+        )
+        infinite;
+}
+
+
+/*//////////////USER//////////////*/
+
+.cs-user {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    min-inline-size: 0;
+
+    gap: 4px;
+
+    padding-block-start:
+        var(
+            --cs-username-padding-top,
+            var(
+                --cs-username-padding,
+                0px
+            )
+        );
+
+    padding-inline-end:
+        var(
+            --cs-username-padding-right,
+            var(
+                --cs-username-padding,
+                2px
+            )
+        );
+
+    padding-block-end:
+        var(
+            --cs-username-padding-bottom,
+            var(
+                --cs-username-padding,
+                0px
+            )
+        );
+
+    padding-inline-start:
+        var(
+            --cs-username-padding-left,
+            var(
+                --cs-username-padding,
+                2px
+            )
+        );
+
+    background:
+        transparent !important;
+
+    border-width:
+        var(
+            --cs-username-border-width,
+            0px
+        );
+
+    border-style:
+        var(
+            --cs-username-border-style,
+            solid
+        );
+
+    border-color:
+        var(
+            --cs-username-border-color,
+            transparent
+        );
+
+    border-start-start-radius:
+        var(
+            --cs-username-border-radius-top-left,
+            var(
+                --cs-username-border-radius,
+                0px
+            )
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-username-border-radius-top-right,
+            var(
+                --cs-username-border-radius,
+                0px
+            )
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-username-border-radius-bottom-right,
+            var(
+                --cs-username-border-radius,
+                0px
+            )
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-username-border-radius-bottom-left,
+            var(
+                --cs-username-border-radius,
+                0px
+            )
+        );
+
+    animation-name:
+        var(
+            --cs-username-animation,
+            cyber-corrupted-user-reveal
+        );
+
+    animation-duration:
+        var(
+            --cs-username-animation-duration,
+            480ms
+        );
+
+    animation-delay:
+        calc(
+            var(--cyber-base-delay) +
+            var(
+                --cs-username-animation-delay,
+                0ms
+            ) +
+            850ms
+        );
+
+    animation-timing-function:
+        steps(1, end);
+
+    animation-fill-mode:
+        both;
+}
+
+
+/*//////////////INLINE USER//////////////*/
+
+.cs-user--inline {
+    align-items: baseline;
+
+    gap: 4px;
+
+    margin-inline-end: 4px;
+
+    background:
+        transparent !important;
+
+    animation:
+        cyber-corrupted-user-reveal
+        480ms
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 850ms
+        )
+        both;
+}
+
+/*//////////////USERNAME//////////////*/
+
+.cs-username,
+.cs-username--inline {
+    font-family:
+        var(
+            --cs-username-font-family,
+            "Space Mono"
+        ),
+        monospace;
+
+    font-size:
+        var(
+            --cs-username-font-size,
+            14px
+        );
+
+    font-weight:
+        var(
+            --cs-username-font-weight,
+            700
+        );
+
+    color:
+        var(
+            --cs-username-font-color,
+            #dfffff
+        );
+
+    letter-spacing: .045em;
+
+    white-space: nowrap;
+
+    -webkit-text-stroke:
+        var(
+            --cs-username-text-stroke-width,
+            0px
+        )
+        var(
+            --cs-username-text-stroke-color,
+            transparent
+        );
+
+    text-shadow:
+        var(
+            --cs-username-text-shadow-offset-x,
+            0px
+        )
+        var(
+            --cs-username-text-shadow-offset-y,
+            0px
+        )
+        var(
+            --cs-username-text-shadow-blur-radius,
+            2px
+        )
+        var(
+            --cs-username-text-shadow-color,
+            var(--cyber-cyan)
+        ),
+
+        0 0 6px
+        color-mix(
+            in srgb,
+            var(
+                --cs-username-text-shadow-color,
+                var(--cyber-cyan)
+            ) 45%,
+            transparent
+        );
+}
+
+/*//////////////PRONOUNS//////////////*/
+
+.cs-pronouns {
+    color:
+        var(
+            --cs-pronouns-font-color,
+            var(--cyber-pink)
+        );
+
+    background-color:
+        var(
+            --cs-pronouns-background-color,
+            transparent
+        );
+
+    text-shadow:
+        0 0 2px
+        currentColor,
+
+        0 0 5px
+        color-mix(
+            in srgb,
+            currentColor 45%,
+            transparent
+        );
+}
+
+
+/*//////////////BADGES//////////////*/
+
+.cs-badges,
+.cs-badges--inline {
+    align-items: center;
+
+    gap: 3px;
+
+    animation:
+        cyber-badges-glitch-reveal
+        420ms
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 700ms
+        )
+        both;
+}
+
+
+/*//////////////BADGE BASE//////////////*/
+
+.cs-badges img,
+.cs-badges--inline img {
+    inline-size:
+        calc(
+            var(
+                --cs-username-font-size,
+                14px
+            ) + 1px
+        );
+
+    block-size:
+        calc(
+            var(
+                --cs-username-font-size,
+                14px
+            ) + 1px
+        );
+
+    object-fit: contain;
+
+    border-radius: 1px;
+
+    filter:
+        grayscale(.72)
+        saturate(.42)
+        contrast(1.22)
+        brightness(1.12)
+
+        drop-shadow(
+            -1px 0 1px
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 82%,
+                transparent
+            )
+        )
+
+        drop-shadow(
+            1px 0 1px
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 72%,
+                transparent
+            )
+        )
+
+        drop-shadow(
+            0 0 3px
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 42%,
+                transparent
+            )
+        );
+}
+
+
+/*//////////////BADGE CYAN CHANNEL//////////////*/
+
+.cs-badges img:nth-child(odd),
+.cs-badges--inline img:nth-child(odd) {
+    filter:
+        grayscale(.78)
+        saturate(.35)
+        contrast(1.24)
+        brightness(1.14)
+
+        drop-shadow(
+            -1px 0 1px
+            var(--cyber-cyan)
+        )
+
+        drop-shadow(
+            1px 0 1px
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 52%,
+                transparent
+            )
+        )
+
+        drop-shadow(
+            0 0 4px
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 58%,
+                transparent
+            )
+        );
+}
+
+
+/*//////////////BADGE PINK CHANNEL//////////////*/
+
+.cs-badges img:nth-child(even),
+.cs-badges--inline img:nth-child(even) {
+    filter:
+        grayscale(.78)
+        saturate(.35)
+        contrast(1.24)
+        brightness(1.14)
+
+        drop-shadow(
+            1px 0 1px
+            var(--cyber-pink)
+        )
+
+        drop-shadow(
+            -1px 0 1px
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 52%,
+                transparent
+            )
+        )
+
+        drop-shadow(
+            0 0 4px
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 58%,
+                transparent
+            )
+        );
+}
+
+
+/*//////////////CONTENT//////////////*/
+
+.cs-content {
+    position: relative;
+
+    z-index: 3;
+
+    flex: 1;
+
+    min-inline-size: 0;
+
+    background:
+        transparent !important;
+}
+
+
+/*//////////////MESSAGE//////////////*/
+
+.cs-message {
+    position: relative;
+
+    min-inline-size: 0;
+
+    gap: 4px;
+
+    padding-block-start:
+        var(
+            --cs-message-padding-top,
+            var(
+                --cs-message-padding,
+                3px
+            )
+        );
+
+    padding-inline-end:
+        var(
+            --cs-message-padding-right,
+            var(
+                --cs-message-padding,
+                2px
+            )
+        );
+
+    padding-block-end:
+        var(
+            --cs-message-padding-bottom,
+            var(
+                --cs-message-padding,
+                3px
+            )
+        );
+
+    padding-inline-start:
+        var(
+            --cs-message-padding-left,
+            var(
+                --cs-message-padding,
+                2px
+            )
+        );
+
+    background:
+        transparent !important;
+
+    border-width:
+        var(
+            --cs-message-border-width,
+            0px
+        );
+
+    border-style:
+        var(
+            --cs-message-border-style,
+            solid
+        );
+
+    border-color:
+        var(
+            --cs-message-border-color,
+            transparent
+        );
+
+    border-start-start-radius:
+        var(
+            --cs-message-border-radius-top-left,
+            var(
+                --cs-message-border-radius,
+                0px
+            )
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-message-border-radius-top-right,
+            var(
+                --cs-message-border-radius,
+                0px
+            )
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-message-border-radius-bottom-right,
+            var(
+                --cs-message-border-radius,
+                0px
+            )
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-message-border-radius-bottom-left,
+            var(
+                --cs-message-border-radius,
+                0px
+            )
+        );
+
+    font-family:
+        var(
+            --cs-message-font-family,
+            "Space Mono"
+        ),
+        monospace;
+
+    font-size:
+        var(
+            --cs-message-font-size,
+            14px
+        );
+
+    font-weight:
+        var(
+            --cs-message-font-weight,
+            400
+        );
+
+    color:
+        var(
+            --cs-message-font-color,
+            #e5f5f7
+        );
+
+    line-height: 1.38;
+
+    word-break: break-word;
+
+    -webkit-text-stroke:
+        var(
+            --cs-message-text-stroke-width,
+            0px
+        )
+        var(
+            --cs-message-text-stroke-color,
+            transparent
+        );
+
+    text-shadow:
+        var(
+            --cs-message-text-shadow-offset-x,
+            0px
+        )
+        var(
+            --cs-message-text-shadow-offset-y,
+            0px
+        )
+        var(
+            --cs-message-text-shadow-blur-radius,
+            2px
+        )
+        var(
+            --cs-message-text-shadow-color,
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 40%,
+                transparent
+            )
+        );
+
+    animation-name:
+        var(
+            --cs-message-animation,
+            cyber-message-glitch-reveal
+        );
+
+    animation-duration:
+        var(
+            --cs-message-animation-duration,
+            520ms
+        );
+
+    animation-delay:
+        calc(
+            var(--cyber-base-delay) +
+            var(
+                --cs-message-animation-delay,
+                0ms
+            ) +
+            1050ms
+        );
+
+    animation-timing-function:
+        steps(1, end);
+
+    animation-fill-mode:
+        both;
+}
+
+
+/*//////////////EMOTES//////////////*/
+
+.cs-message .emote {
+    filter:
+        drop-shadow(
+            -1px 0 1px
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 45%,
+                transparent
+            )
+        )
+
+        drop-shadow(
+            1px 0 1px
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 42%,
+                transparent
+            )
+        );
+}
+
+
+/*//////////////THREAT DETECTION MOD//////////////*/
+
+.cs-bubble.cs-mod:not(
+    .cs-broadcaster,
+    .cs-event
+)
+.cs-header::after {
+    content:
+        "THREAT // DETECTED";
+
+    position: absolute;
+
+    inset-block-start: -5px;
+    inset-inline-end: 0;
+
+    pointer-events: none;
+
+    color:
+        var(--cyber-pink);
+
+    font-family:
+        var(
+            --cs-message-font-family,
+            "Inter"
+        ),
+        sans-serif;
+
+    font-size: 6px;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    letter-spacing: .12em;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 2px
+        var(--cyber-pink),
+
+        0 0 5px
+        var(--cyber-pink);
+
+    opacity: 0;
+
+    animation:
+        cyber-threat-detection
+        12s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 2.8s
+        )
+        infinite;
+}
+
+
+/*//////////////THREAT DETECTION BROADCASTER//////////////*/
+
+.cs-bubble.cs-broadcaster:not(.cs-event)
+.cs-header::after {
+    content:
+        "THREAT // CRITICAL";
+
+    position: absolute;
+
+    inset-block-start: -5px;
+    inset-inline-end: 0;
+
+    pointer-events: none;
+
+    color:
+        var(--cyber-pink);
+
+    font-family:
+        var(
+            --cs-message-font-family,
+            "Inter"
+        ),
+        sans-serif;
+
+    font-size: 6px;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    letter-spacing: .12em;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 2px
+        var(--cyber-pink),
+
+        0 0 6px
+        var(--cyber-pink);
+
+    opacity: 0;
+
+    animation:
+        cyber-threat-detection-critical
+        9s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 2.4s
+        )
+        infinite;
+}
+
+
+/*//////////////VIP//////////////*/
+
+.cs-bubble.cs-vip:not(.cs-event)
+.cs-username,
+
+.cs-bubble.cs-vip:not(.cs-event)
+.cs-username--inline {
+    animation:
+        cyber-vip-username-glitch
+        5.8s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 2s
+        )
+        infinite;
+}
+
+.cs-bubble.cs-vip:not(.cs-event)
+.cs-badges,
+
+.cs-bubble.cs-vip:not(.cs-event)
+.cs-badges--inline {
+    animation:
+        cyber-badges-glitch-reveal
+        420ms
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 700ms
+        )
+        both,
+
+        cyber-vip-badge-glitch
+        5.8s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 2s
+        )
+        infinite;
+}
+
+
+/*//////////////MODERATOR//////////////*/
+
+.cs-bubble.cs-mod:not(
+    .cs-broadcaster,
+    .cs-event
+)
+.cs-username,
+
+.cs-bubble.cs-mod:not(
+    .cs-broadcaster,
+    .cs-event
+)
+.cs-username--inline {
+    animation:
+        cyber-mod-username-glitch
+        5.4s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 2s
+        )
+        infinite;
+}
+
+.cs-bubble.cs-mod:not(
+    .cs-broadcaster,
+    .cs-event
+)
+.cs-badges,
+
+.cs-bubble.cs-mod:not(
+    .cs-broadcaster,
+    .cs-event
+)
+.cs-badges--inline {
+    animation:
+        cyber-badges-glitch-reveal
+        420ms
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 700ms
+        )
+        both,
+
+        cyber-mod-badge-glitch
+        5.4s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 2s
+        )
+        infinite;
+}
+
+
+/*//////////////BROADCASTER//////////////*/
+
+.cs-bubble.cs-broadcaster:not(.cs-event)
+.cs-username,
+
+.cs-bubble.cs-broadcaster:not(.cs-event)
+.cs-username--inline {
+    animation:
+        cyber-broadcaster-username-glitch
+        4.2s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 1.9s
+        )
+        infinite;
+}
+
+.cs-bubble.cs-broadcaster:not(.cs-event)
+.cs-badges,
+
+.cs-bubble.cs-broadcaster:not(.cs-event)
+.cs-badges--inline {
+    animation:
+        cyber-badges-glitch-reveal
+        420ms
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 700ms
+        )
+        both,
+
+        cyber-broadcaster-badge-glitch
+        4.2s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 1.9s
+        )
+        infinite;
+}
+
+
+/*//////////////EVENT BUBBLE//////////////*/
+
+.cs-bubble.cs-event {
+    min-inline-size: 270px;
+
+    max-inline-size:
+        var(
+            --cs-bubble-width,
+            285px
+        );
+
+    padding-block-start:
+        var(
+            --cs-bubble-padding-top,
+            var(
+                --cs-bubble-padding,
+                10px
+            )
+        );
+
+    padding-inline-end:
+        var(
+            --cs-bubble-padding-right,
+            var(
+                --cs-bubble-padding,
+                12px
+            )
+        );
+
+    padding-block-end:
+        var(
+            --cs-bubble-padding-bottom,
+            var(
+                --cs-bubble-padding,
+                10px
+            )
+        );
+
+    padding-inline-start:
+        var(
+            --cs-bubble-padding-left,
+            var(
+                --cs-bubble-padding,
+                12px
+            )
+        );
+
+    overflow: visible;
+
+    animation:
+        cyber-event-bubble-sequence
+        2.45s
+        cubic-bezier(.2, .8, .25, 1)
+        var(--cyber-base-delay)
+        both;
+}
+
+
+/*//////////////EVENT HIDDEN ELEMENTS//////////////*/
+
+.cs-bubble.cs-event .cs-avatar,
+.cs-bubble.cs-event .cs-badges,
+.cs-bubble.cs-event .cs-badges--inline,
+.cs-bubble.cs-event .cs-pronouns {
+    display:
+        none !important;
+}
+
+
+/*//////////////EVENT HEADER//////////////*/
+
+.cs-bubble.cs-event .cs-header {
+    justify-content: center;
+
+    margin-block-end: 3px;
+}
+
+
+/*//////////////EVENT USER//////////////*/
+
+.cs-bubble.cs-event .cs-user {
+    justify-content: center;
+
+    inline-size: 100%;
+
+    background:
+        transparent !important;
+
+    opacity: 0;
+
+    animation:
+        cyber-event-user-reveal
+        420ms
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 1.78s
+        )
+        both;
+}
+
+
+/*//////////////EVENT USERNAME//////////////*/
+
+.cs-bubble.cs-event .cs-username,
+.cs-bubble.cs-event .cs-username--inline {
+    font-size:
+        calc(
+            var(
+                --cs-username-font-size,
+                14px
+            ) * 1.12
+        );
+
+    text-align: center;
+
+    letter-spacing: .08em;
+
+    text-shadow:
+        -1px 0
+        var(--cyber-cyan),
+
+        1px 0
+        var(--cyber-pink),
+
+        0 0 6px
+        currentColor;
+}
+
+
+/*//////////////EVENT CONTENT//////////////*/
+
+.cs-bubble.cs-event .cs-content {
+    position: relative;
+
+    z-index: 5;
+
+    background:
+        transparent !important;
+
+    text-align: center;
+}
+
+
+/*//////////////EVENT MESSAGE//////////////*/
+
+.cs-bubble.cs-event .cs-message {
+    justify-content: center;
+
+    background:
+        transparent !important;
+
+    text-align: center;
+
+    opacity: 0;
+
+    animation:
+        cyber-event-message-reveal
+        440ms
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 2s
+        )
+        both;
+}
+
+
+/*//////////////EVENT LOADING BAR//////////////*/
+
+.cs-bubble.cs-event::before {
+    content: "";
+
+    position: absolute;
+
+    inset-block-start:
+        calc(
+            50% + 13px
+        );
+
+    inset-inline-start: 14px;
+
+    z-index: 9;
+
+    inline-size:
+        calc(
+            100% - 28px
+        );
+
+    block-size: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+
+            var(--cyber-cyan) 0%,
+
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 68%,
+                white 32%
+            ) 45%,
+
+            color-mix(
+                in srgb,
+                var(--cyber-pink) 68%,
+                white 32%
+            ) 72%,
+
+            var(--cyber-pink) 100%
+        );
+
+    box-shadow:
+        0 0 1px
+        white,
+
+        0 0 3px
+        color-mix(
+            in srgb,
+            var(--cyber-cyan) 48%,
+            transparent
+        ),
+
+        0 0 8px
+        color-mix(
+            in srgb,
+            var(--cyber-cyan) 17%,
+            transparent
+        ),
+
+        0 0 12px
+        color-mix(
+            in srgb,
+            var(--cyber-pink) 8%,
+            transparent
+        );
+
+    transform:
+        scaleX(0);
+
+    transform-origin:
+        left center;
+
+    pointer-events: none;
+
+    animation:
+        cyber-event-loading-bar
+        1.28s
+        cubic-bezier(.15, .7, .2, 1)
+        calc(
+            var(--cyber-base-delay) + 250ms
+        )
+        both;
+}
+
+
+/*//////////////EVENT STATUS//////////////*/
+
+.cs-bubble.cs-event::after {
+    content:
+        "EVENT://INCOMING   000%";
+
+    position: absolute;
+
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+
+    z-index: 8;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    inline-size:
+        calc(
+            100% - 28px
+        );
+
+    block-size: 20px;
+
+    color:
+        color-mix(
+            in srgb,
+            var(--cyber-cyan) 72%,
+            white 28%
+        );
+
+    background:
+        transparent;
+
+    font-family:
+        var(
+            --cs-message-font-family,
+            "Inter"
+        ),
+        sans-serif;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: .13em;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 3px
+        var(--cyber-cyan),
+
+        0 0 7px
+        color-mix(
+            in srgb,
+            var(--cyber-cyan) 45%,
+            transparent
+        );
+
+    pointer-events: none;
+
+    transform:
+        translate(
+            -50%,
+            -50%
+        );
+
+    animation:
+        cyber-event-status
+        1.58s
+        steps(1, end)
+        calc(
+            var(--cyber-base-delay) + 120ms
+        )
+        both;
+}
+
+
+/*//////////////EVENT CYAN TUBE//////////////*/
+
+.cs-bubble.cs-event
+.cyber-frame::before {
+    animation:
+        cyber-event-cyan-tube
+        820ms
+        linear
+        calc(
+            var(--cyber-base-delay) + 70ms
+        )
+        both;
+}
+
+
+/*//////////////EVENT PINK TUBE//////////////*/
+
+.cs-bubble.cs-event
+.cyber-frame::after {
+    animation:
+        cyber-event-pink-tube
+        820ms
+        linear
+        calc(
+            var(--cyber-base-delay) + 70ms
+        )
+        both;
+}
+
+
+/*//////////////BUBBLE REVEAL//////////////*/
+
+@keyframes cyber-bubble-reveal {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateX(-8px);
+    }
+
+    22% {
+        opacity: .28;
+
+        transform:
+            translateX(4px)
+            skewX(-1deg);
+    }
+
+    34% {
+        opacity: .72;
+
+        transform:
+            translateX(-3px)
+            skewX(1deg);
+    }
+
+    45% {
+        opacity: .38;
+
+        transform:
+            translateX(2px);
+    }
+
+    56% {
+        opacity: 1;
+
+        transform:
+            translateX(-1px);
+    }
+
+    72% {
+        transform:
+            translateX(1px);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateX(0)
+            skewX(0);
+    }
+}
+
+
+/*//////////////BRAINDANCE SCAN//////////////*/
+
+@keyframes cyber-braindance-scan {
+
+    0% {
+        opacity: 0;
+
+        inset-block-start: 2px;
+    }
+
+    8% {
+        opacity: .3;
+    }
+
+    18% {
+        opacity: 1;
+    }
+
+    55% {
+        opacity: .85;
+    }
+
+    82% {
+        opacity: .55;
+    }
+
+    96% {
+        opacity: .15;
+    }
+
+    100% {
+        opacity: 0;
+
+        inset-block-start:
+            calc(
+                100% - 3px
+            );
+    }
+}
+
+
+/*//////////////CYAN TUBE BUILD//////////////*/
+
+@keyframes cyber-tube-cyan-build {
+
+    0% {
+        opacity: 0;
+
+        clip-path:
+            polygon(
+                0 0,
+                0 0,
+                0 0,
+                0 0,
+                0 0,
+                0 0
+            );
+
+        filter:
+            drop-shadow(
+                0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 38%,
+                    transparent
+                )
+            );
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    10% {
+        opacity: .18;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    20% {
+        opacity: .55;
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    50% {
+        clip-path:
+            polygon(
+                0 0,
+                100% 0,
+                100% 8%,
+                0 8%,
+                0 8%,
+                0 0
+            );
+
+        filter:
+            drop-shadow(
+                0 0 2px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 42%,
+                    transparent
+                )
+            );
+    }
+
+    56% {
+        opacity: .35;
+    }
+
+    62% {
+        opacity: 1;
+    }
+
+    75% {
+        filter:
+            drop-shadow(
+                0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 72%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 3px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 34%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 7px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 12%,
+                    transparent
+                )
+            );
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            polygon(
+                0 0,
+                100% 0,
+                100% 8%,
+                8% 8%,
+                8% 100%,
+                0 100%
+            );
+
+        filter:
+            drop-shadow(
+                0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 85%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 3px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 48%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 8px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 20%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 16px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 7%,
+                    transparent
+                )
+            );
+    }
+}
+
+
+/*//////////////PINK TUBE BUILD//////////////*/
+
+@keyframes cyber-tube-pink-build {
+
+    0% {
+        opacity: 0;
+
+        clip-path:
+            polygon(
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                100% 100%
+            );
+
+        filter:
+            drop-shadow(
+                0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 38%,
+                    transparent
+                )
+            );
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    10% {
+        opacity: .18;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    20% {
+        opacity: .55;
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    50% {
+        clip-path:
+            polygon(
+                0 92%,
+                100% 92%,
+                100% 100%,
+                0 100%,
+                0 100%,
+                0 92%
+            );
+
+        filter:
+            drop-shadow(
+                0 0 2px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 42%,
+                    transparent
+                )
+            );
+    }
+
+    56% {
+        opacity: .35;
+    }
+
+    62% {
+        opacity: 1;
+    }
+
+    75% {
+        filter:
+            drop-shadow(
+                0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 72%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 3px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 34%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 7px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 12%,
+                    transparent
+                )
+            );
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            polygon(
+                92% 0,
+                100% 0,
+                100% 100%,
+                0 100%,
+                0 92%,
+                92% 92%
+            );
+
+        filter:
+            drop-shadow(
+                0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 85%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 3px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 48%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 8px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 20%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 16px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 7%,
+                    transparent
+                )
+            );
+    }
+}
+
+
+/*//////////////SIGNAL FAILURE CYAN//////////////*/
+
+@keyframes cyber-cyan-signal-failure {
+
+    0%,
+    72%,
+    78%,
+    100% {
+        opacity: 1;
+    }
+
+    73% {
+        opacity: .08;
+    }
+
+    74% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: .28;
+    }
+
+    76% {
+        opacity: 1;
+    }
+
+    77% {
+        opacity: .68;
+    }
+}
+
+
+/*//////////////SIGNAL FAILURE PINK//////////////*/
+
+@keyframes cyber-pink-signal-failure {
+
+    0%,
+    61%,
+    67%,
+    100% {
+        opacity: 1;
+    }
+
+    62% {
+        opacity: .12;
+    }
+
+    63% {
+        opacity: 1;
+    }
+
+    64% {
+        opacity: .32;
+    }
+
+    65% {
+        opacity: .9;
+    }
+
+    66% {
+        opacity: 1;
+    }
+}
+
+
+/*//////////////AVATAR SHELL GLITCH REVEAL//////////////*/
+
+@keyframes cyber-avatar-shell-glitch-reveal {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateX(-8px)
+            skewX(-8deg)
+            scaleX(.72);
+    }
+
+    16% {
+        opacity: .2;
+
+        transform:
+            translateX(6px)
+            skewX(5deg)
+            scaleX(1.08);
+    }
+
+    28% {
+        opacity: .9;
+
+        transform:
+            translateX(-4px)
+            skewX(-3deg);
+    }
+
+    39% {
+        opacity: .32;
+
+        transform:
+            translateX(5px)
+            scaleY(.84);
+    }
+
+    48% {
+        opacity: 1;
+
+        transform:
+            translateX(-2px)
+            scaleY(1.08);
+    }
+
+    62% {
+        transform:
+            translateX(2px)
+            skewX(2deg);
+    }
+
+    78% {
+        transform:
+            translateX(-1px);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate(0)
+            skewX(0)
+            scale(1);
+    }
+}
+
+
+/*//////////////AVATAR GLITCH REVEAL//////////////*/
+
+@keyframes cyber-avatar-glitch-reveal {
+
+    0% {
+        opacity: 0;
+
+        clip-path:
+            inset(
+                0
+                100%
+                0
+                0
+            );
+
+        transform:
+            translateX(-8px);
+
+        filter:
+            grayscale(1)
+            contrast(1.7)
+            brightness(1.55)
+
+            drop-shadow(
+                5px 0 0
+                var(--cyber-cyan)
+            )
+
+            drop-shadow(
+                -5px 0 0
+                var(--cyber-pink)
+            );
+    }
+
+    14% {
+        opacity: .35;
+
+        clip-path:
+            inset(
+                0
+                0
+                68%
+                0
+            );
+
+        transform:
+            translateX(5px);
+    }
+
+    25% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                32%
+                0
+                40%
+                0
+            );
+
+        transform:
+            translateX(-4px);
+
+        filter:
+            grayscale(1)
+            contrast(1.65)
+            brightness(1.45)
+
+            drop-shadow(
+                -5px 0 0
+                var(--cyber-cyan)
+            )
+
+            drop-shadow(
+                5px 0 0
+                var(--cyber-pink)
+            );
+    }
+
+    36% {
+        clip-path:
+            inset(
+                62%
+                0
+                0
+                0
+            );
+
+        transform:
+            translateX(4px)
+            skewX(5deg);
+    }
+
+    46% {
+        opacity: .45;
+
+        clip-path:
+            inset(
+                18%
+                0
+                45%
+                0
+            );
+
+        transform:
+            translateX(-2px);
+    }
+
+    58% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                0
+                0
+                0
+                0
+            );
+
+        transform:
+            translateX(2px);
+
+        filter:
+            grayscale(1)
+            contrast(1.4)
+            brightness(1.3)
+
+            drop-shadow(
+                2px 0 0
+                var(--cyber-cyan)
+            )
+
+            drop-shadow(
+                -2px 0 0
+                var(--cyber-pink)
+            );
+    }
+
+    72% {
+        transform:
+            translateX(-1px);
+
+        filter:
+            grayscale(1)
+            contrast(1.3)
+            brightness(1.2);
+    }
+
+    84% {
+        transform:
+            translateX(1px);
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            inset(0);
+
+        transform:
+            translateX(0)
+            skewX(0);
+
+        filter:
+            grayscale(1)
+            contrast(1.24)
+            brightness(1.12);
+    }
+}
+
+
+/*//////////////BADGES GLITCH REVEAL//////////////*/
+
+@keyframes cyber-badges-glitch-reveal {
+
+    0% {
+        opacity: 0;
+
+        clip-path:
+            inset(
+                0
+                100%
+                0
+                0
+            );
+
+        transform:
+            translateX(-7px)
+            skewX(-12deg)
+            scaleX(.72);
+    }
+
+    15% {
+        opacity: .4;
+
+        clip-path:
+            inset(
+                0
+                45%
+                45%
+                0
+            );
+
+        transform:
+            translateX(5px)
+            skewX(8deg);
+    }
+
+    27% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                48%
+                0
+                0
+                0
+            );
+
+        transform:
+            translateX(-4px)
+            scaleX(1.12);
+    }
+
+    39% {
+        opacity: .35;
+
+        clip-path:
+            inset(
+                20%
+                0
+                50%
+                0
+            );
+
+        transform:
+            translateX(3px);
+    }
+
+    51% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                0
+                0
+                35%
+                0
+            );
+
+        transform:
+            translateX(-2px)
+            skewX(-4deg);
+    }
+
+    64% {
+        clip-path:
+            inset(0);
+
+        transform:
+            translateX(2px)
+            scaleX(.96);
+    }
+
+    76% {
+        transform:
+            translateX(-1px)
+            scaleX(1.02);
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            inset(0);
+
+        transform:
+            translate(0)
+            skewX(0)
+            scale(1);
+    }
+}
+
+
+/*//////////////CORRUPTED USERNAME REVEAL//////////////*/
+
+@keyframes cyber-corrupted-user-reveal {
+
+    0% {
+        opacity: 0;
+
+        clip-path:
+            inset(
+                0
+                100%
+                0
+                0
+            );
+
+        transform:
+            translateX(-10px)
+            skewX(-5deg);
+
+        text-shadow:
+            6px 0
+            var(--cyber-cyan),
+
+            -6px 0
+            var(--cyber-pink);
+    }
+
+    12% {
+        opacity: .22;
+
+        clip-path:
+            inset(
+                0
+                42%
+                70%
+                0
+            );
+
+        transform:
+            translateX(6px);
+    }
+
+    23% {
+        opacity: .9;
+
+        clip-path:
+            inset(
+                30%
+                0
+                42%
+                0
+            );
+
+        transform:
+            translateX(-5px);
+
+        text-shadow:
+            -5px 0
+            var(--cyber-cyan),
+
+            5px 0
+            var(--cyber-pink);
+    }
+
+    34% {
+        opacity: .38;
+
+        clip-path:
+            inset(
+                65%
+                0
+                0
+                0
+            );
+
+        transform:
+            translateX(5px)
+            skewX(4deg);
+    }
+
+    45% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                0
+                0
+                55%
+                0
+            );
+
+        transform:
+            translateX(-3px);
+
+        text-shadow:
+            4px 0
+            var(--cyber-cyan),
+
+            -4px 0
+            var(--cyber-pink);
+    }
+
+    56% {
+        clip-path:
+            inset(
+                46%
+                0
+                25%
+                0
+            );
+
+        transform:
+            translateX(3px);
+    }
+
+    67% {
+        clip-path:
+            inset(
+                18%
+                0
+                0
+                0
+            );
+
+        transform:
+            translateX(-2px);
+    }
+
+    77% {
+        clip-path:
+            inset(0);
+
+        transform:
+            translateX(2px);
+
+        text-shadow:
+            -2px 0
+            var(--cyber-cyan),
+
+            2px 0
+            var(--cyber-pink);
+    }
+
+    88% {
+        transform:
+            translateX(-1px);
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            inset(0);
+
+        transform:
+            translateX(0)
+            skewX(0);
+    }
+}
+
+
+/*//////////////MESSAGE GLITCH REVEAL//////////////*/
+
+@keyframes cyber-message-glitch-reveal {
+
+    0% {
+        opacity: 0;
+
+        clip-path:
+            inset(
+                0
+                100%
+                0
+                0
+            );
+
+        transform:
+            translateX(10px)
+            skewX(4deg);
+
+        text-shadow:
+            -6px 0
+            var(--cyber-cyan),
+
+            6px 0
+            var(--cyber-pink);
+    }
+
+    10% {
+        opacity: .2;
+
+        clip-path:
+            inset(
+                0
+                55%
+                76%
+                0
+            );
+
+        transform:
+            translateX(-6px);
+    }
+
+    20% {
+        opacity: .9;
+
+        clip-path:
+            inset(
+                22%
+                0
+                52%
+                0
+            );
+
+        transform:
+            translateX(5px);
+
+        text-shadow:
+            5px 0
+            var(--cyber-cyan),
+
+            -5px 0
+            var(--cyber-pink);
+    }
+
+    31% {
+        opacity: .32;
+
+        clip-path:
+            inset(
+                64%
+                0
+                0
+                0
+            );
+
+        transform:
+            translateX(-4px)
+            skewX(-5deg);
+    }
+
+    42% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                0
+                0
+                58%
+                0
+            );
+
+        transform:
+            translateX(4px);
+
+        text-shadow:
+            -4px 0
+            var(--cyber-cyan),
+
+            4px 0
+            var(--cyber-pink);
+    }
+
+    53% {
+        clip-path:
+            inset(
+                42%
+                0
+                30%
+                0
+            );
+
+        transform:
+            translateX(-3px);
+    }
+
+    64% {
+        clip-path:
+            inset(
+                16%
+                0
+                0
+                0
+            );
+
+        transform:
+            translateX(2px);
+
+        text-shadow:
+            3px 0
+            var(--cyber-cyan),
+
+            -3px 0
+            var(--cyber-pink);
+    }
+
+    74% {
+        opacity: .75;
+
+        clip-path:
+            inset(0);
+
+        transform:
+            translateX(-2px);
+    }
+
+    84% {
+        opacity: 1;
+
+        transform:
+            translateX(1px);
+
+        text-shadow:
+            -1px 0
+            var(--cyber-cyan),
+
+            1px 0
+            var(--cyber-pink),
+
+            0 0 4px
+            color-mix(
+                in srgb,
+                var(--cyber-cyan) 35%,
+                transparent
+            );
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            inset(0);
+
+        transform:
+            translateX(0)
+            skewX(0);
+
+        text-shadow:
+            var(
+                --cs-message-text-shadow-offset-x,
+                0px
+            )
+            var(
+                --cs-message-text-shadow-offset-y,
+                0px
+            )
+            var(
+                --cs-message-text-shadow-blur-radius,
+                2px
+            )
+            var(
+                --cs-message-text-shadow-color,
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 40%,
+                    transparent
+                )
+            );
+    }
+}
+
+
+/*//////////////AVATAR GLITCH//////////////*/
+
+@keyframes cyber-avatar-glitch {
+
+    0%,
+    31%,
+    35%,
+    83%,
+    87%,
+    100% {
+        transform:
+            translate(0)
+            skewX(0);
+
+        filter:
+            grayscale(1)
+            contrast(1.24)
+            brightness(1.12);
+    }
+
+    32% {
+        transform:
+            translateX(-2px)
+            skewX(-4deg);
+
+        filter:
+            grayscale(1)
+            contrast(1.55)
+            brightness(1.4)
+
+            drop-shadow(
+                4px 0 0
+                var(--cyber-cyan)
+            )
+
+            drop-shadow(
+                -3px 0 0
+                var(--cyber-pink)
+            );
+    }
+
+    33% {
+        transform:
+            translateX(3px)
+            translateY(-1px);
+
+        filter:
+            grayscale(1)
+            contrast(1.5)
+            brightness(1.3)
+
+            drop-shadow(
+                -4px 0 0
+                var(--cyber-cyan)
+            )
+
+            drop-shadow(
+                4px 0 0
+                var(--cyber-pink)
+            );
+    }
+
+    34% {
+        transform:
+            translateX(-1px);
+    }
+
+    84% {
+        transform:
+            translateX(3px)
+            skewX(3deg);
+
+        filter:
+            grayscale(1)
+            contrast(1.55)
+            brightness(1.38)
+
+            drop-shadow(
+                -4px 0 0
+                var(--cyber-cyan)
+            )
+
+            drop-shadow(
+                4px 0 0
+                var(--cyber-pink)
+            );
+    }
+
+    85% {
+        transform:
+            translateX(-2px)
+            translateY(1px);
+
+        filter:
+            grayscale(1)
+            contrast(1.5)
+            brightness(1.35)
+
+            drop-shadow(
+                3px 0 0
+                var(--cyber-cyan)
+            )
+
+            drop-shadow(
+                -3px 0 0
+                var(--cyber-pink)
+            );
+    }
+
+    86% {
+        transform:
+            translateX(1px);
+    }
+}
+
+
+/*//////////////AVATAR OVERLAY GLITCH//////////////*/
+
+@keyframes cyber-avatar-overlay-glitch {
+
+    0%,
+    31%,
+    35%,
+    83%,
+    87%,
+    100% {
+        opacity: .95;
+
+        transform:
+            translateX(0);
+    }
+
+    32%,
+    84% {
+        opacity: 1;
+
+        transform:
+            translateX(3px);
+    }
+
+    33%,
+    85% {
+        opacity: .38;
+
+        transform:
+            translateX(-3px);
+    }
+
+    34%,
+    86% {
+        opacity: .95;
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+/*//////////////AVATAR SCAN GLITCH//////////////*/
+
+@keyframes cyber-avatar-scan-glitch {
+
+    0%,
+    31%,
+    35%,
+    83%,
+    87%,
+    100% {
+        opacity: .6;
+
+        background-position:
+            0 0;
+    }
+
+    32%,
+    84% {
+        opacity: 1;
+
+        background-position:
+            0 3px;
+    }
+
+    33%,
+    85% {
+        opacity: .3;
+
+        background-position:
+            0 -2px;
+    }
+
+    34%,
+    86% {
+        opacity: .6;
+
+        background-position:
+            0 0;
+    }
+}
+
+
+/*//////////////THREAT DETECTION//////////////*/
+
+@keyframes cyber-threat-detection {
+
+    0%,
+    73%,
+    80%,
+    100% {
+        opacity: 0;
+
+        transform:
+            translateX(0);
+    }
+
+    74% {
+        opacity: .35;
+
+        transform:
+            translateX(3px);
+    }
+
+    75% {
+        opacity: 1;
+
+        transform:
+            translateX(-2px);
+    }
+
+    76% {
+        opacity: .25;
+
+        transform:
+            translateX(2px);
+    }
+
+    77%,
+    78% {
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+
+    79% {
+        opacity: .15;
+    }
+}
+
+
+/*//////////////CRITICAL THREAT//////////////*/
+
+@keyframes cyber-threat-detection-critical {
+
+    0%,
+    65%,
+    74%,
+    100% {
+        opacity: 0;
+
+        transform:
+            translateX(0);
+    }
+
+    66% {
+        opacity: 1;
+
+        transform:
+            translateX(-3px);
+    }
+
+    67% {
+        opacity: .2;
+
+        transform:
+            translateX(3px);
+    }
+
+    68% {
+        opacity: 1;
+
+        transform:
+            translateX(-1px);
+    }
+
+    69% {
+        opacity: .35;
+    }
+
+    70%,
+    71% {
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+
+    72% {
+        opacity: .25;
+    }
+
+    73% {
+        opacity: 1;
+    }
+}
+
+
+/*//////////////VIP USERNAME GLITCH//////////////*/
+
+@keyframes cyber-vip-username-glitch {
+
+    0%,
+    79%,
+    85%,
+    100% {
+        transform:
+            translateX(0);
+
+        clip-path:
+            inset(0);
+    }
+
+    80% {
+        transform:
+            translateX(-2px);
+
+        clip-path:
+            inset(
+                0
+                0
+                52%
+                0
+            );
+
+        text-shadow:
+            4px 0
+            var(--cyber-cyan),
+
+            -4px 0
+            var(--cyber-pink),
+
+            0 0 7px
+            currentColor;
+    }
+
+    81% {
+        transform:
+            translateX(3px);
+
+        clip-path:
+            inset(
+                48%
+                0
+                0
+                0
+            );
+
+        text-shadow:
+            -3px 0
+            var(--cyber-cyan),
+
+            3px 0
+            var(--cyber-pink);
+    }
+
+    82% {
+        transform:
+            translateX(-1px);
+
+        clip-path:
+            inset(0);
+    }
+
+    83% {
+        transform:
+            translateX(2px);
+    }
+
+    84% {
+        transform:
+            translateX(0);
+    }
+}
+
+
+/*//////////////VIP BADGE GLITCH//////////////*/
+
+@keyframes cyber-vip-badge-glitch {
+
+    0%,
+    79%,
+    85%,
+    100% {
+        transform:
+            translate(0);
+    }
+
+    80% {
+        transform:
+            translateX(-2px)
+            skewX(-7deg);
+    }
+
+    81% {
+        transform:
+            translateX(3px)
+            translateY(-1px);
+    }
+
+    82% {
+        transform:
+            translateX(-1px);
+    }
+
+    83% {
+        transform:
+            translateX(2px);
+    }
+
+    84% {
+        transform:
+            translate(0);
+    }
+}
+
+
+/*//////////////MOD USERNAME GLITCH//////////////*/
+
+@keyframes cyber-mod-username-glitch {
+
+    0%,
+    68%,
+    74%,
+    100% {
+        transform:
+            translate(0);
+
+        clip-path:
+            inset(0);
+    }
+
+    69% {
+        transform:
+            translateX(2px)
+            translateY(-1px);
+
+        clip-path:
+            inset(
+                0
+                0
+                50%
+                0
+            );
+
+        text-shadow:
+            -4px 0
+            var(--cyber-cyan),
+
+            3px 0
+            var(--cyber-pink);
+    }
+
+    70% {
+        transform:
+            translateX(-3px);
+
+        clip-path:
+            inset(
+                50%
+                0
+                0
+                0
+            );
+
+        text-shadow:
+            3px 0
+            var(--cyber-cyan),
+
+            -4px 0
+            var(--cyber-pink);
+    }
+
+    71% {
+        transform:
+            translateX(1px);
+
+        clip-path:
+            inset(0);
+    }
+
+    72% {
+        transform:
+            translateX(-1px);
+    }
+
+    73% {
+        transform:
+            translate(0);
+    }
+}
+
+
+/*//////////////MOD BADGE GLITCH//////////////*/
+
+@keyframes cyber-mod-badge-glitch {
+
+    0%,
+    68%,
+    74%,
+    100% {
+        transform:
+            translate(0);
+    }
+
+    69% {
+        transform:
+            translateX(3px)
+            skewX(8deg);
+    }
+
+    70% {
+        transform:
+            translateX(-3px);
+    }
+
+    71% {
+        transform:
+            translateY(-1px);
+    }
+
+    72% {
+        transform:
+            translateX(1px);
+    }
+
+    73% {
+        transform:
+            translate(0);
+    }
+}
+
+
+/*//////////////BROADCASTER USERNAME GLITCH//////////////*/
+
+@keyframes cyber-broadcaster-username-glitch {
+
+    0%,
+    57%,
+    66%,
+    100% {
+        transform:
+            translate(0);
+
+        clip-path:
+            inset(0);
+    }
+
+    58% {
+        transform:
+            translateX(-3px);
+
+        clip-path:
+            inset(
+                0
+                0
+                48%
+                0
+            );
+
+        text-shadow:
+            5px 0
+            var(--cyber-cyan),
+
+            -5px 0
+            var(--cyber-pink);
+    }
+
+    59% {
+        transform:
+            translateX(4px)
+            skewX(-3deg);
+
+        clip-path:
+            inset(
+                52%
+                0
+                0
+                0
+            );
+
+        text-shadow:
+            -5px 0
+            var(--cyber-cyan),
+
+            5px 0
+            var(--cyber-pink);
+    }
+
+    60% {
+        transform:
+            translateX(-2px);
+
+        clip-path:
+            inset(0);
+    }
+
+    61% {
+        transform:
+            translateY(-1px);
+    }
+
+    62% {
+        transform:
+            translateX(3px);
+    }
+
+    63% {
+        transform:
+            translateX(-1px);
+    }
+
+    64% {
+        transform:
+            translateX(1px);
+    }
+
+    65% {
+        transform:
+            translate(0);
+    }
+}
+
+
+/*//////////////BROADCASTER BADGE GLITCH//////////////*/
+
+@keyframes cyber-broadcaster-badge-glitch {
+
+    0%,
+    57%,
+    66%,
+    100% {
+        transform:
+            translate(0);
+    }
+
+    58% {
+        transform:
+            translateX(-3px)
+            skewX(-10deg);
+    }
+
+    59% {
+        transform:
+            translateX(4px)
+            translateY(-1px);
+    }
+
+    60% {
+        transform:
+            translateX(-2px);
+    }
+
+    61% {
+        transform:
+            translateY(1px);
+    }
+
+    62% {
+        transform:
+            translateX(3px);
+    }
+
+    63% {
+        transform:
+            translateX(-1px);
+    }
+
+    64% {
+        transform:
+            translateX(1px);
+    }
+
+    65% {
+        transform:
+            translate(0);
+    }
+}
+
+
+/*//////////////EVENT BUBBLE SEQUENCE//////////////*/
+
+@keyframes cyber-event-bubble-sequence {
+
+    0% {
+        opacity: 0;
+
+        min-inline-size: 270px;
+
+        transform:
+            translateX(-8px);
+    }
+
+    9% {
+        opacity: 1;
+
+        min-inline-size: 270px;
+
+        transform:
+            translateX(1px);
+    }
+
+    15%,
+    57% {
+        opacity: 1;
+
+        min-inline-size: 270px;
+
+        transform:
+            translateX(0);
+    }
+
+    60% {
+        min-inline-size: 270px;
+
+        transform:
+            translateX(-3px);
+    }
+
+    62% {
+        min-inline-size: 270px;
+
+        transform:
+            translateX(3px);
+    }
+
+    64% {
+        min-inline-size: 270px;
+
+        transform:
+            translateX(-1px);
+    }
+
+    66% {
+        min-inline-size: 270px;
+
+        transform:
+            translateX(0);
+    }
+
+    69% {
+        min-inline-size: 270px;
+    }
+
+    74% {
+        min-inline-size: 248px;
+    }
+
+    78% {
+        min-inline-size: 224px;
+    }
+
+    82% {
+        min-inline-size: 205px;
+    }
+
+    86% {
+        min-inline-size: 192px;
+    }
+
+    100% {
+        opacity: 1;
+
+        min-inline-size: 192px;
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+/*//////////////EVENT LOADING BAR//////////////*/
+
+@keyframes cyber-event-loading-bar {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            scaleX(0);
+    }
+
+    8% {
+        opacity: 1;
+
+        transform:
+            scaleX(.04);
+    }
+
+    18% {
+        transform:
+            scaleX(.18);
+    }
+
+    27% {
+        transform:
+            scaleX(.29);
+    }
+
+    40% {
+        transform:
+            scaleX(.44);
+    }
+
+    48% {
+        transform:
+            scaleX(.58);
+    }
+
+    60% {
+        transform:
+            scaleX(.72);
+    }
+
+    68% {
+        transform:
+            scaleX(.84);
+    }
+
+    78% {
+        transform:
+            scaleX(.92);
+    }
+
+    88% {
+        transform:
+            scaleX(1);
+    }
+
+    94% {
+        opacity: 1;
+
+        transform:
+            scaleX(1);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            scaleX(1);
+    }
+}
+
+
+/*//////////////EVENT STATUS//////////////*/
+
+@keyframes cyber-event-status {
+
+    0% {
+        content:
+            "EVENT://INCOMING   000%";
+
+        opacity: 0;
+    }
+
+    7% {
+        content:
+            "EVENT://INCOMING   018%";
+
+        opacity: 1;
+    }
+
+    17% {
+        content:
+            "EVENT://INCOMING   027%";
+    }
+
+    28% {
+        content:
+            "BUFFER://LINK      043%";
+    }
+
+    39% {
+        content:
+            "BUFFER://LINK      058%";
+    }
+
+    50% {
+        content:
+            "SIGNAL://SYNC      071%";
+    }
+
+    61% {
+        content:
+            "SIGNAL://SYNC      084%";
+    }
+
+    72% {
+        content:
+            "SIGNAL://LOCK      092%";
+    }
+
+    83% {
+        content:
+            "SIGNAL://LOCK      100%";
+
+        opacity: 1;
+
+        transform:
+            translate(
+                -50%,
+                -50%
+            );
+    }
+
+    87% {
+        opacity: .25;
+
+        transform:
+            translate(
+                -52%,
+                -50%
+            );
+    }
+
+    90% {
+        opacity: 1;
+
+        transform:
+            translate(
+                -48%,
+                -50%
+            );
+    }
+
+    93% {
+        opacity: .35;
+
+        transform:
+            translate(
+                -51%,
+                -50%
+            );
+    }
+
+    96% {
+        opacity: 1;
+
+        transform:
+            translate(
+                -50%,
+                -50%
+            );
+    }
+
+    100% {
+        content:
+            "SIGNAL://LOCK      100%";
+
+        opacity: 0;
+
+        transform:
+            translate(
+                -50%,
+                -50%
+            );
+    }
+}
+
+
+/*//////////////EVENT CYAN TUBE//////////////*/
+
+@keyframes cyber-event-cyan-tube {
+
+    0% {
+        opacity: 0;
+
+        clip-path:
+            polygon(
+                0 0,
+                0 0,
+                0 0,
+                0 0,
+                0 0,
+                0 0
+            );
+
+        filter:
+            drop-shadow(
+                0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 38%,
+                    transparent
+                )
+            );
+    }
+
+    7% {
+        opacity: 1;
+    }
+
+    13% {
+        opacity: .25;
+    }
+
+    19% {
+        opacity: 1;
+    }
+
+    47% {
+        clip-path:
+            polygon(
+                0 0,
+                100% 0,
+                100% 8%,
+                0 8%,
+                0 8%,
+                0 0
+            );
+
+        filter:
+            drop-shadow(
+                0 0 2px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 42%,
+                    transparent
+                )
+            );
+    }
+
+    53% {
+        opacity: .4;
+    }
+
+    59% {
+        opacity: 1;
+    }
+
+    78% {
+        filter:
+            drop-shadow(
+                0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 72%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 3px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 34%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 7px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 12%,
+                    transparent
+                )
+            );
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            polygon(
+                0 0,
+                100% 0,
+                100% 8%,
+                8% 8%,
+                8% 100%,
+                0 100%
+            );
+
+        filter:
+            drop-shadow(
+                0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 85%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 3px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 48%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 8px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 20%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 16px
+                color-mix(
+                    in srgb,
+                    var(--cyber-cyan) 7%,
+                    transparent
+                )
+            );
+    }
+}
+
+
+/*//////////////EVENT PINK TUBE//////////////*/
+
+@keyframes cyber-event-pink-tube {
+
+    0% {
+        opacity: 0;
+
+        clip-path:
+            polygon(
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                100% 100%
+            );
+
+        filter:
+            drop-shadow(
+                0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 38%,
+                    transparent
+                )
+            );
+    }
+
+    7% {
+        opacity: 1;
+    }
+
+    13% {
+        opacity: .25;
+    }
+
+    19% {
+        opacity: 1;
+    }
+
+    47% {
+        clip-path:
+            polygon(
+                0 92%,
+                100% 92%,
+                100% 100%,
+                0 100%,
+                0 100%,
+                0 92%
+            );
+
+        filter:
+            drop-shadow(
+                0 0 2px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 42%,
+                    transparent
+                )
+            );
+    }
+
+    53% {
+        opacity: .4;
+    }
+
+    59% {
+        opacity: 1;
+    }
+
+    78% {
+        filter:
+            drop-shadow(
+                0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 72%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 3px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 34%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 7px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 12%,
+                    transparent
+                )
+            );
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            polygon(
+                92% 0,
+                100% 0,
+                100% 100%,
+                0 100%,
+                0 92%,
+                92% 92%
+            );
+
+        filter:
+            drop-shadow(
+                0 0 1px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 85%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 3px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 48%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 8px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 20%,
+                    transparent
+                )
+            )
+
+            drop-shadow(
+                0 0 16px
+                color-mix(
+                    in srgb,
+                    var(--cyber-pink) 7%,
+                    transparent
+                )
+            );
+    }
+}
+
+
+/*//////////////EVENT USER REVEAL//////////////*/
+
+@keyframes cyber-event-user-reveal {
+
+    0% {
+        opacity: 0;
+
+        clip-path:
+            inset(
+                0
+                100%
+                0
+                0
+            );
+
+        transform:
+            translateX(-6px)
+            skewX(-5deg);
+
+        text-shadow:
+            -5px 0
+            var(--cyber-cyan),
+
+            5px 0
+            var(--cyber-pink);
+    }
+
+    20% {
+        opacity: .4;
+
+        clip-path:
+            inset(
+                0
+                35%
+                55%
+                0
+            );
+
+        transform:
+            translateX(4px);
+    }
+
+    40% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                52%
+                0
+                0
+                0
+            );
+
+        transform:
+            translateX(-3px);
+    }
+
+    60% {
+        clip-path:
+            inset(
+                0
+                0
+                40%
+                0
+            );
+
+        transform:
+            translateX(2px);
+    }
+
+    78% {
+        clip-path:
+            inset(0);
+
+        transform:
+            translateX(-1px);
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            inset(0);
+
+        transform:
+            translateX(0)
+            skewX(0);
+    }
+}
+
+
+/*//////////////EVENT MESSAGE REVEAL//////////////*/
+
+@keyframes cyber-event-message-reveal {
+
+    0% {
+        opacity: 0;
+
+        clip-path:
+            inset(
+                0
+                100%
+                0
+                0
+            );
+
+        transform:
+            translateX(7px);
+
+        text-shadow:
+            -5px 0
+            var(--cyber-cyan),
+
+            5px 0
+            var(--cyber-pink);
+    }
+
+    20% {
+        opacity: .35;
+
+        clip-path:
+            inset(
+                0
+                45%
+                60%
+                0
+            );
+
+        transform:
+            translateX(-4px);
+    }
+
+    40% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                50%
+                0
+                0
+                0
+            );
+
+        transform:
+            translateX(3px);
+    }
+
+    60% {
+        clip-path:
+            inset(
+                0
+                0
+                35%
+                0
+            );
+
+        transform:
+            translateX(-2px);
+    }
+
+    78% {
+        clip-path:
+            inset(0);
+
+        transform:
+            translateX(1px);
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            inset(0);
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+/*//////////////REDUCED MOTION//////////////*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cs-bubble,
+    .cs-bubble::after,
+
+    .cyber-frame::before,
+    .cyber-frame::after,
+
+    .cs-avatar,
+    .cs-avatar img,
+    .cs-avatar::before,
+    .cs-avatar::after,
+
+    .cs-user,
+    .cs-user--inline,
+
+    .cs-header::after,
+
+    .cs-badges,
+    .cs-badges--inline,
+
+    .cs-username,
+    .cs-username--inline,
+
+    .cs-message,
+
+    .cs-bubble.cs-event::before,
+    .cs-bubble.cs-event::after {
+        animation-duration:
+            1ms !important;
+
+        animation-delay:
+            0ms !important;
+
+        animation-iteration-count:
+            1 !important;
+    }
+}
+</style><link rel="stylesheet" href="/assets/stream/chat.css">
+<body><main id="stream-chat" class="cs-chat cs-chat--bottom-up" data-template="cyberchat-2077" data-avatar="hidden"></main>
+<template id="bubble"><div class="cs-bubble" style="--cs-usercolor: {{usercolor}};">
+
+    <div class="cyber-frame"></div>
+
+    <div class="cyber-tech">
+        <span class="cyber-tech-line"></span>
+        <span class="cyber-tech-dot"></span>
+        <span class="cyber-tech-line cyber-tech-line--short"></span>
+    </div>
+
+    <div class="cs-header">
+
+        <div class="cs-avatar">
+            {{avatar}}
+        </div>
+
+        <div class="cs-user">
+
+            <span class="cs-badges">
+                {{badges}}
+            </span>
+
+            <span class="cs-username">
+                <span class="cs-pronouns">{{pronouns}}</span>
+                {{username}}
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="cs-content">
+
+        <span class="cs-user--inline">
+
+            <span class="cs-badges cs-badges--inline">
+                {{badges}}
+            </span>
+
+            <span class="cs-username--inline" style="--cs-usercolor: {{usercolor}};">
+                <span class="cs-pronouns">{{pronouns}}</span>
+                {{username}}
+            </span>
+
+        </span>
+
+        <div class="cs-message">
+            {{message}}
+        </div>
+
+    </div>
+
+</div></template><script src="/assets/stream/chat.js" defer></script></body></html>

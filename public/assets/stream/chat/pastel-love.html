@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.chatstyle.gg; base-uri 'none'; form-action 'none'">
+<title>Pastel Love</title><link rel="stylesheet" href="/assets/skins/shared/cad414f221929ba99d52.css"><link rel="stylesheet" href="/assets/skins/shared/238d0b760d93ce311d0c.css">
+<style>
+
+
+/*//////////////RESET//////////////////*/
+
+html,
+body{
+  margin:0;
+  padding:0;
+
+  inline-size:100%;
+  min-inline-size:0;
+
+  overflow:visible;
+  background:transparent;
+
+  font-family:Roboto,Arial,sans-serif;
+}
+
+.cs-bubble,
+.cs-bubble *,
+.cs-bubble::before,
+.cs-bubble::after{
+  box-sizing:border-box;
+}
+
+
+/*//////////////CHAT//////////////////*/
+
+.cs-chat{
+  --cs-chat-padding-right:14px;
+  --cs-chat-padding-left:14px;
+
+  min-inline-size:0;
+
+  box-sizing:border-box;
+}
+
+
+/*//////////////BUBBLE//////////////////*/
+
+.cs-bubble{
+  --bubble-default:#cbb8ee;
+  --heart-default:#9176ce;
+
+  --x1:5%;
+  --y1:8%;
+  --s1:22px;
+  --r1:-14deg;
+  --o1:.52;
+
+  --x2:20%;
+  --y2:64%;
+  --s2:14px;
+  --r2:12deg;
+  --o2:.42;
+
+  --x3:37%;
+  --y3:14%;
+  --s3:17px;
+  --r3:8deg;
+  --o3:.48;
+
+  --x4:51%;
+  --y4:66%;
+  --s4:26px;
+  --r4:-10deg;
+  --o4:.52;
+
+  --x5:68%;
+  --y5:8%;
+  --s5:14px;
+  --r5:16deg;
+  --o5:.43;
+
+  --x6:84%;
+  --y6:58%;
+  --s6:20px;
+  --r6:-8deg;
+  --o6:.55;
+
+  --x7:92%;
+  --y7:10%;
+  --s7:12px;
+  --r7:12deg;
+  --o7:.41;
+
+  --x8:10%;
+  --y8:42%;
+  --s8:13px;
+  --r8:-12deg;
+  --o8:.46;
+
+  --x9:57%;
+  --y9:35%;
+  --s9:12px;
+  --r9:15deg;
+  --o9:.4;
+
+  --x10:76%;
+  --y10:38%;
+  --s10:16px;
+  --r10:-6deg;
+  --o10:.47;
+
+  position:relative;
+  isolation:isolate;
+
+  display:flex;
+  flex-direction:column;
+
+  inline-size:fit-content;
+
+  min-inline-size:
+    min(
+      190px,
+      100%
+    );
+
+  max-inline-size:
+    min(
+      var(--cs-bubble-width,400px),
+      100%
+    );
+
+  margin:4px 0;
+
+  padding-block-start:
+    var(
+      --cs-bubble-padding-top,
+      var(--cs-bubble-padding,9px)
+    );
+
+  padding-inline-end:
+    var(
+      --cs-bubble-padding-right,
+      var(--cs-bubble-padding,17px)
+    );
+
+  padding-block-end:
+    var(
+      --cs-bubble-padding-bottom,
+      var(--cs-bubble-padding,10px)
+    );
+
+  padding-inline-start:
+    var(
+      --cs-bubble-padding-left,
+      var(--cs-bubble-padding,17px)
+    );
+
+  overflow:hidden;
+
+  background-color:var(--bubble-default);
+
+  border-width:
+    var(--cs-bubble-border-width,2px);
+
+  border-style:
+    var(--cs-bubble-border-style,solid);
+
+  border-color:
+    var(--cs-bubble-border-color,#fff);
+
+  border-start-start-radius:
+    var(
+      --cs-bubble-border-radius-top-left,
+      var(--cs-bubble-border-radius,18px)
+    );
+
+  border-start-end-radius:
+    var(
+      --cs-bubble-border-radius-top-right,
+      var(--cs-bubble-border-radius,18px)
+    );
+
+  border-end-end-radius:
+    var(
+      --cs-bubble-border-radius-bottom-right,
+      var(--cs-bubble-border-radius,18px)
+    );
+
+  border-end-start-radius:
+    var(
+      --cs-bubble-border-radius-bottom-left,
+      var(--cs-bubble-border-radius,7px)
+    );
+
+  box-shadow:
+    var(--cs-bubble-box-shadow-inset,)
+    var(--cs-bubble-box-shadow-offset-x,0px)
+    var(--cs-bubble-box-shadow-offset-y,0px)
+    var(--cs-bubble-box-shadow-blur-radius,0px)
+    var(--cs-bubble-box-shadow-spread-radius,0px)
+    var(--cs-bubble-box-shadow-color,transparent);
+
+  animation-name:
+    var(--cs-bubble-animation,bp-slide-in-up);
+
+  animation-duration:
+    var(--cs-bubble-animation-duration,750ms);
+
+  animation-delay:
+    var(--cs-bubble-animation-delay,0ms);
+
+  animation-timing-function:
+    var(--cs-bubble-animation-timing-function,ease-out);
+
+  animation-fill-mode:both;
+}
+
+
+/*//////////////CUSTOMIZER BACKGROUND//////////////////*/
+
+.cs-bubble::before{
+  content:"";
+
+  position:absolute;
+  z-index:0;
+
+  inset:0;
+
+  pointer-events:none;
+
+  background-color:
+    var(--cs-bubble-background-color,transparent);
+
+  background-image:
+    var(--cs-bubble-background-gradient,none);
+
+  background-repeat:no-repeat;
+}
+
+
+/*//////////////STABLE MESSAGE COLORS//////////////////*/
+
+.cs-chat > div:is(
+  [data-msg-id$="0"],
+  [data-msg-id$="3"],
+  [data-msg-id$="6"],
+  [data-msg-id$="9"]
+) .cs-bubble{
+  --bubble-default:#eeaac3;
+  --heart-default:#cf7197;
+}
+
+.cs-chat > div:is(
+  [data-msg-id$="1"],
+  [data-msg-id$="4"],
+  [data-msg-id$="7"]
+) .cs-bubble{
+  --bubble-default:#9edac8;
+  --heart-default:#62b69f;
+}
+
+.cs-chat > div:is(
+  [data-msg-id$="2"],
+  [data-msg-id$="5"],
+  [data-msg-id$="8"]
+) .cs-bubble{
+  --bubble-default:#c5b3eb;
+  --heart-default:#9176ce;
+}
+
+
+/*//////////////PATTERN//////////////////*/
+
+.cs-pattern{
+  position:absolute;
+  z-index:1;
+
+  inset:0;
+
+  overflow:hidden;
+
+  pointer-events:none;
+}
+
+.cs-heart{
+  position:absolute;
+
+  color:var(--heart-default);
+
+  opacity:var(--heart-opacity);
+
+  font-family:Arial,sans-serif;
+  font-size:var(--heart-size);
+  font-weight:900;
+  line-height:1;
+
+  transform:
+    rotate(var(--heart-rotation));
+
+  transform-origin:center;
+
+  pointer-events:none;
+}
+
+.cs-heart::after{
+  content:"❤";
+
+  position:absolute;
+  inset:0;
+
+  color:rgba(255,255,255,.16);
+
+  font:inherit;
+
+  transform:translateY(-1px);
+}
+
+
+/*//////////////HEART POSITIONS//////////////////*/
+
+.cs-heart--1{
+  left:var(--x1);
+  top:var(--y1);
+
+  --heart-size:var(--s1);
+  --heart-rotation:var(--r1);
+  --heart-opacity:var(--o1);
+}
+
+.cs-heart--2{
+  left:var(--x2);
+  top:var(--y2);
+
+  --heart-size:var(--s2);
+  --heart-rotation:var(--r2);
+  --heart-opacity:var(--o2);
+}
+
+.cs-heart--3{
+  left:var(--x3);
+  top:var(--y3);
+
+  --heart-size:var(--s3);
+  --heart-rotation:var(--r3);
+  --heart-opacity:var(--o3);
+}
+
+.cs-heart--4{
+  left:var(--x4);
+  top:var(--y4);
+
+  --heart-size:var(--s4);
+  --heart-rotation:var(--r4);
+  --heart-opacity:var(--o4);
+}
+
+.cs-heart--5{
+  left:var(--x5);
+  top:var(--y5);
+
+  --heart-size:var(--s5);
+  --heart-rotation:var(--r5);
+  --heart-opacity:var(--o5);
+}
+
+.cs-heart--6{
+  left:var(--x6);
+  top:var(--y6);
+
+  --heart-size:var(--s6);
+  --heart-rotation:var(--r6);
+  --heart-opacity:var(--o6);
+}
+
+.cs-heart--7{
+  left:var(--x7);
+  top:var(--y7);
+
+  --heart-size:var(--s7);
+  --heart-rotation:var(--r7);
+  --heart-opacity:var(--o7);
+}
+
+.cs-heart--8{
+  left:var(--x8);
+  top:var(--y8);
+
+  --heart-size:var(--s8);
+  --heart-rotation:var(--r8);
+  --heart-opacity:var(--o8);
+}
+
+.cs-heart--9{
+  left:var(--x9);
+  top:var(--y9);
+
+  --heart-size:var(--s9);
+  --heart-rotation:var(--r9);
+  --heart-opacity:var(--o9);
+}
+
+.cs-heart--10{
+  left:var(--x10);
+  top:var(--y10);
+
+  --heart-size:var(--s10);
+  --heart-rotation:var(--r10);
+  --heart-opacity:var(--o10);
+}
+
+
+/*//////////////PATTERN VARIATION 01//////////////////*/
+
+.cs-chat > div:is(
+  [data-msg-id$="0"],
+  [data-msg-id$="4"],
+  [data-msg-id$="8"]
+) .cs-bubble{
+  --x1:4%;
+  --y1:5%;
+  --s1:26px;
+  --r1:-14deg;
+
+  --x2:18%;
+  --y2:65%;
+  --s2:15px;
+
+  --x3:34%;
+  --y3:14%;
+  --s3:18px;
+
+  --x4:49%;
+  --y4:61%;
+  --s4:25px;
+
+  --x5:66%;
+  --y5:5%;
+  --s5:14px;
+
+  --x6:82%;
+  --y6:54%;
+  --s6:22px;
+
+  --x7:91%;
+  --y7:9%;
+  --s7:13px;
+
+  --x8:8%;
+  --y8:39%;
+
+  --x9:57%;
+  --y9:35%;
+
+  --x10:74%;
+  --y10:31%;
+}
+
+
+/*//////////////PATTERN VARIATION 02//////////////////*/
+
+.cs-chat > div:is(
+  [data-msg-id$="1"],
+  [data-msg-id$="5"],
+  [data-msg-id$="9"]
+) .cs-bubble{
+  --x1:8%;
+  --y1:58%;
+  --s1:21px;
+  --r1:13deg;
+
+  --x2:23%;
+  --y2:7%;
+  --s2:14px;
+
+  --x3:39%;
+  --y3:62%;
+  --s3:18px;
+
+  --x4:54%;
+  --y4:4%;
+  --s4:27px;
+
+  --x5:70%;
+  --y5:55%;
+  --s5:15px;
+
+  --x6:86%;
+  --y6:10%;
+  --s6:22px;
+
+  --x7:93%;
+  --y7:64%;
+  --s7:12px;
+
+  --x8:13%;
+  --y8:28%;
+
+  --x9:47%;
+  --y9:36%;
+
+  --x10:78%;
+  --y10:30%;
+}
+
+
+/*//////////////PATTERN VARIATION 03//////////////////*/
+
+.cs-chat > div:is(
+  [data-msg-id$="2"],
+  [data-msg-id$="6"]
+) .cs-bubble{
+  --x1:3%;
+  --y1:31%;
+  --s1:24px;
+  --r1:-10deg;
+
+  --x2:18%;
+  --y2:8%;
+  --s2:13px;
+
+  --x3:30%;
+  --y3:63%;
+  --s3:20px;
+
+  --x4:47%;
+  --y4:10%;
+  --s4:16px;
+
+  --x5:61%;
+  --y5:58%;
+  --s5:27px;
+
+  --x6:77%;
+  --y6:7%;
+  --s6:20px;
+
+  --x7:91%;
+  --y7:46%;
+  --s7:15px;
+
+  --x8:13%;
+  --y8:55%;
+
+  --x9:52%;
+  --y9:36%;
+
+  --x10:82%;
+  --y10:66%;
+}
+
+
+/*//////////////PATTERN VARIATION 04//////////////////*/
+
+.cs-chat > div:is(
+  [data-msg-id$="3"],
+  [data-msg-id$="7"]
+) .cs-bubble{
+  --x1:7%;
+  --y1:7%;
+  --s1:17px;
+  --r1:12deg;
+
+  --x2:15%;
+  --y2:62%;
+  --s2:26px;
+
+  --x3:34%;
+  --y3:6%;
+  --s3:14px;
+
+  --x4:43%;
+  --y4:55%;
+  --s4:20px;
+
+  --x5:59%;
+  --y5:15%;
+  --s5:25px;
+
+  --x6:74%;
+  --y6:62%;
+  --s6:15px;
+
+  --x7:90%;
+  --y7:7%;
+  --s7:22px;
+
+  --x8:24%;
+  --y8:33%;
+
+  --x9:67%;
+  --y9:39%;
+
+  --x10:91%;
+  --y10:58%;
+}
+
+
+/*//////////////CONTENT//////////////////*/
+
+.cs-avatar,
+.cs-user,
+.cs-content{
+  position:relative;
+  z-index:2;
+}
+
+.cs-content{
+  min-inline-size:0;
+  max-inline-size:100%;
+
+  padding:7px 10px 8px;
+
+  background:rgba(255,255,255,.91);
+
+  border:1px solid rgba(255,255,255,.96);
+
+  border-radius:11px;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(85,62,105,.055),
+    0 2px 6px rgba(56,39,67,.08);
+}
+
+
+/*//////////////AVATAR//////////////////*/
+
+.cs-avatar{
+  position:relative;
+  z-index:3;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  align-self:center;
+  justify-self:center;
+
+  flex-shrink:0;
+
+  padding:0;
+}
+
+.cs-avatar:empty{
+  display:none;
+}
+
+.cs-avatar img{
+  display:block;
+
+  inline-size:
+    var(--cs-avatar-size,42px);
+
+  block-size:
+    var(--cs-avatar-size,42px);
+
+  object-fit:cover;
+
+  padding-block-start:
+    var(
+      --cs-avatar-padding-top,
+      var(--cs-avatar-padding,0px)
+    );
+
+  padding-inline-end:
+    var(
+      --cs-avatar-padding-right,
+      var(--cs-avatar-padding,0px)
+    );
+
+  padding-block-end:
+    var(
+      --cs-avatar-padding-bottom,
+      var(--cs-avatar-padding,0px)
+    );
+
+  padding-inline-start:
+    var(
+      --cs-avatar-padding-left,
+      var(--cs-avatar-padding,0px)
+    );
+
+  background-color:
+    var(--cs-avatar-background-color,transparent);
+
+  background-image:
+    var(--cs-avatar-background-gradient,none);
+
+  background-repeat:no-repeat;
+
+  border-width:
+    var(--cs-avatar-border-width,2px);
+
+  border-style:
+    var(--cs-avatar-border-style,solid);
+
+  border-color:
+    var(
+      --cs-avatar-border-color,
+      rgba(255,255,255,.95)
+    );
+
+  border-start-start-radius:
+    var(
+      --cs-avatar-border-radius-top-left,
+      var(--cs-avatar-border-radius,12px)
+    );
+
+  border-start-end-radius:
+    var(
+      --cs-avatar-border-radius-top-right,
+      var(--cs-avatar-border-radius,12px)
+    );
+
+  border-end-end-radius:
+    var(
+      --cs-avatar-border-radius-bottom-right,
+      var(--cs-avatar-border-radius,12px)
+    );
+
+  border-end-start-radius:
+    var(
+      --cs-avatar-border-radius-bottom-left,
+      var(--cs-avatar-border-radius,12px)
+    );
+
+  box-shadow:
+    var(--cs-avatar-box-shadow-inset,)
+    var(--cs-avatar-box-shadow-offset-x,0px)
+    var(--cs-avatar-box-shadow-offset-y,2px)
+    var(--cs-avatar-box-shadow-blur-radius,5px)
+    var(--cs-avatar-box-shadow-spread-radius,0px)
+    var(--cs-avatar-box-shadow-color,rgba(49,34,58,.14));
+
+  overflow:hidden;
+}
+
+
+/*//////////////AVATAR DEFAULT LEFT//////////////////*/
+
+.cs-bubble:not(.cs-event):not(.cs-avatar-hidden):not(.cs-avatar-position-right):not(.cs-avatar-position-center),
+.cs-bubble.cs-avatar-position-left:not(.cs-avatar-hidden):not(.cs-event){
+  display:grid;
+
+  grid-template-columns:auto minmax(0,1fr);
+  grid-template-rows:auto auto;
+
+  column-gap:6px;
+  row-gap:0;
+}
+
+.cs-bubble:not(.cs-event):not(.cs-avatar-hidden):not(.cs-avatar-position-right):not(.cs-avatar-position-center) .cs-avatar,
+.cs-bubble.cs-avatar-position-left:not(.cs-avatar-hidden):not(.cs-event) .cs-avatar{
+  grid-column:1;
+  grid-row:1 / -1;
+
+  align-self:center;
+  justify-self:center;
+
+  margin-inline-start:-5px;
+}
+
+.cs-bubble:not(.cs-event):not(.cs-avatar-hidden):not(.cs-avatar-position-right):not(.cs-avatar-position-center) .cs-user,
+.cs-bubble:not(.cs-event):not(.cs-avatar-hidden):not(.cs-avatar-position-right):not(.cs-avatar-position-center) .cs-content,
+.cs-bubble.cs-avatar-position-left:not(.cs-avatar-hidden):not(.cs-event) .cs-user,
+.cs-bubble.cs-avatar-position-left:not(.cs-avatar-hidden):not(.cs-event) .cs-content{
+  grid-column:2;
+
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+
+
+/*//////////////AVATAR RIGHT//////////////////*/
+
+.cs-bubble.cs-avatar-position-right:not(.cs-avatar-hidden):not(.cs-event){
+  display:grid;
+
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto;
+
+  column-gap:6px;
+  row-gap:0;
+}
+
+.cs-bubble.cs-avatar-position-right:not(.cs-avatar-hidden):not(.cs-event) .cs-avatar{
+  grid-column:2;
+  grid-row:1 / -1;
+
+  align-self:center;
+  justify-self:center;
+
+  margin-inline-end:-5px;
+}
+
+.cs-bubble.cs-avatar-position-right:not(.cs-avatar-hidden):not(.cs-event) .cs-user,
+.cs-bubble.cs-avatar-position-right:not(.cs-avatar-hidden):not(.cs-event) .cs-content{
+  grid-column:1;
+
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+
+
+/*//////////////AVATAR CENTER//////////////////*/
+
+.cs-bubble.cs-avatar-position-center:not(.cs-avatar-hidden):not(.cs-event){
+  display:flex;
+  flex-direction:column;
+}
+
+.cs-bubble.cs-avatar-position-center:not(.cs-avatar-hidden):not(.cs-event) .cs-avatar{
+  align-self:center;
+
+  margin:4px 0;
+}
+
+
+/*//////////////AVATAR HIDDEN//////////////////*/
+
+.cs-bubble.cs-avatar-hidden .cs-avatar{
+  display:none !important;
+}
+
+
+/*//////////////USER//////////////////*/
+
+.cs-user{
+  min-inline-size:0;
+  max-inline-size:100%;
+
+  margin-block-end:4px;
+}
+
+
+/*//////////////USERNAME//////////////////*/
+
+.cs-username,
+.cs-username--inline{
+  max-inline-size:100%;
+
+  color:
+    var(--cs-username-font-color,#fff);
+
+  font-family:
+    var(--cs-username-font-family,Roboto),
+    Arial,
+    sans-serif;
+
+  font-size:
+    var(--cs-username-font-size,15px);
+
+  font-weight:
+    var(--cs-username-font-weight,700);
+
+  line-height:1.18;
+
+  letter-spacing:-.015em;
+
+  -webkit-text-stroke:
+    var(--cs-username-text-stroke-width,1.25px)
+    var(--cs-username-text-stroke-color,#372b42);
+
+  paint-order:stroke fill;
+
+  text-shadow:
+    0 1px 2px rgba(36,25,44,.28),
+    0 2px 5px rgba(36,25,44,.12);
+
+  overflow-wrap:anywhere;
+}
+
+
+/*//////////////PRONOUNS//////////////////*/
+
+.cs-pronouns,
+.cs-pronouns--inline{
+  color:
+    var(--cs-pronouns-font-color,#fff);
+
+  background-color:
+    var(--cs-pronouns-background-color,transparent);
+
+  font-size:.75em;
+  font-weight:600;
+
+  -webkit-text-stroke:
+    1px
+    var(--cs-username-text-stroke-color,#372b42);
+
+  paint-order:stroke fill;
+
+  text-shadow:
+    0 1px 2px rgba(36,25,44,.22);
+}
+
+
+/*//////////////BADGES//////////////////*/
+
+.cs-badges,
+.cs-badges--inline{
+  align-items:center;
+}
+
+.cs-badges img,
+.cs-badges--inline img{
+  inline-size:
+    calc(var(--cs-username-font-size,15px) + 2px);
+
+  block-size:
+    calc(var(--cs-username-font-size,15px) + 2px);
+
+  object-fit:cover;
+
+  border-radius:4px;
+}
+
+
+/*//////////////MESSAGE//////////////////*/
+
+.cs-message{
+  min-inline-size:0;
+  max-inline-size:100%;
+
+  color:#493a58;
+
+  font-family:
+    var(--cs-message-font-family,Roboto),
+    Arial,
+    sans-serif;
+
+  font-size:
+    var(--cs-message-font-size,13px);
+
+  font-weight:
+    var(--cs-message-font-weight,600);
+
+  line-height:1.38;
+
+  letter-spacing:.002em;
+
+  background:transparent;
+
+  border:0;
+
+  border-radius:0;
+
+  box-shadow:none;
+
+  -webkit-text-stroke:
+    .4px rgba(255,255,255,.92);
+
+  paint-order:stroke fill;
+
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.72),
+    0 1px 2px rgba(44,31,52,.12);
+
+  overflow-wrap:anywhere;
+}
+
+
+/*//////////////INLINE USER//////////////////*/
+
+.cs-bubble.cs-username-position-inline .cs-content{
+  display:block;
+
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+
+.cs-bubble.cs-username-position-inline .cs-user--inline{
+  margin-inline-end:4px;
+}
+
+.cs-bubble.cs-username-position-inline .cs-message{
+  color:#493a58;
+
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+
+
+/*//////////////EVENT BASE//////////////////*/
+
+.cs-bubble.cs-event{
+  --bubble-default:#d7c5f1;
+  --heart-default:#fff;
+
+  display:flex !important;
+  flex-direction:column;
+
+  min-inline-size:
+    min(
+      290px,
+      100%
+    );
+
+  max-inline-size:
+    min(
+      430px,
+      100%
+    );
+
+  padding:14px 16px 16px;
+
+  border-radius:21px;
+
+  overflow:hidden;
+
+  animation-name:
+    var(--cs-bubble-animation,bp-slide-in-up);
+
+  animation-duration:
+    var(--cs-bubble-animation-duration,750ms);
+
+  animation-delay:
+    var(--cs-bubble-animation-delay,0ms);
+
+  animation-timing-function:
+    var(--cs-bubble-animation-timing-function,ease-out);
+
+  animation-fill-mode:both;
+}
+
+
+/*//////////////EVENT TYPES//////////////////*/
+
+.cs-bubble:is(
+  .cs-event-sub,
+  .cs-event-resub,
+  .cs-event-subgift,
+  .cs-event-mystery-gift,
+  .cs-event-gift-upgrade,
+  .cs-event-reward-gift
+){
+  --bubble-default:#eeaac3;
+}
+
+.cs-bubble:is(
+  .cs-event-raid,
+  .cs-event-unraid
+){
+  --bubble-default:#c5b3eb;
+}
+
+.cs-bubble:is(
+  .cs-event-cheer,
+  .cs-event-bits-badge
+){
+  --bubble-default:#9edac8;
+}
+
+.cs-bubble:is(
+  .cs-event-highlight,
+  .cs-event-channel-points,
+  .cs-event-announcement
+){
+  --bubble-default:#d8b7ec;
+}
+
+
+/*//////////////EVENT INNER BORDER//////////////////*/
+
+.cs-bubble.cs-event::after{
+  content:"";
+
+  position:absolute;
+  z-index:1;
+
+  inset:5px;
+
+  border:1.5px solid rgba(255,255,255,.72);
+
+  border-radius:15px;
+
+  pointer-events:none;
+}
+
+
+/*//////////////EVENT STRUCTURE//////////////////*/
+
+.cs-bubble.cs-event .cs-avatar,
+.cs-bubble.cs-event .cs-badges,
+.cs-bubble.cs-event .cs-badges--inline,
+.cs-bubble.cs-event .cs-pronouns,
+.cs-bubble.cs-event .cs-pronouns--inline,
+.cs-bubble.cs-event .cs-user--inline{
+  display:none !important;
+}
+
+
+/*//////////////EVENT USER//////////////////*/
+
+.cs-bubble.cs-event .cs-user{
+  display:flex !important;
+
+  position:relative;
+  z-index:3;
+
+  justify-content:center;
+
+  width:100%;
+
+  margin:0 0 8px;
+
+  padding:0 10px;
+
+  background:transparent;
+
+  border:0;
+
+  box-shadow:none;
+}
+
+
+/*//////////////EVENT USERNAME//////////////////*/
+
+.cs-bubble.cs-event .cs-username{
+  display:block;
+
+  width:100%;
+
+  color:
+    var(--cs-username-font-color,#fff);
+
+  text-align:center;
+
+  font-size:
+    calc(var(--cs-username-font-size,15px) + 4px);
+
+  font-weight:800;
+
+  line-height:1.15;
+
+  letter-spacing:-.015em;
+
+  -webkit-text-stroke:
+    var(--cs-username-text-stroke-width,1.4px)
+    var(--cs-username-text-stroke-color,#35283f);
+
+  paint-order:stroke fill;
+
+  text-shadow:
+    0 1px 2px rgba(31,21,38,.35),
+    0 3px 7px rgba(31,21,38,.15);
+}
+
+
+/*//////////////EVENT CONTENT//////////////////*/
+
+.cs-bubble.cs-event .cs-content{
+  position:relative;
+  z-index:3;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+  justify-content:center;
+
+  width:100%;
+
+  min-inline-size:0;
+  max-inline-size:100%;
+
+  padding:11px 16px 12px;
+
+  background:rgba(255,255,255,.96);
+
+  border:1px solid rgba(255,255,255,1);
+
+  border-radius:13px;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(85,62,105,.08),
+    0 3px 8px rgba(56,39,67,.1);
+}
+
+
+/*//////////////EVENT MESSAGE//////////////////*/
+
+.cs-bubble.cs-event .cs-message{
+  display:flex !important;
+
+  justify-content:center;
+
+  width:100%;
+
+  min-inline-size:0;
+  max-inline-size:100%;
+
+  color:#493a58;
+
+  text-align:center;
+
+  font-size:
+    calc(var(--cs-message-font-size,13px) + 1px);
+
+  font-weight:700;
+
+  line-height:1.38;
+
+  letter-spacing:.005em;
+
+  background:transparent;
+
+  -webkit-text-stroke:
+    .45px rgba(255,255,255,.95);
+
+  paint-order:stroke fill;
+
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.8),
+    0 1px 2px rgba(44,31,52,.14);
+}
+
+
+/*//////////////EVENT HEART BASE//////////////////*/
+
+.cs-bubble.cs-event .cs-heart{
+  --heart-dx:30px;
+  --heart-dy:25px;
+
+  color:#fff;
+
+  opacity:
+    calc(var(--heart-opacity) + .12);
+
+  will-change:transform;
+
+  animation-name:cs-heart-drift;
+
+  animation-duration:7.8s;
+
+  animation-timing-function:
+    cubic-bezier(.45,.05,.55,.95);
+
+  animation-iteration-count:infinite;
+
+  animation-fill-mode:both;
+}
+
+
+/*//////////////EVENT HEART 01//////////////////*/
+
+.cs-bubble.cs-event .cs-heart:nth-child(1){
+  --heart-dx:34px;
+  --heart-dy:27px;
+
+  animation-duration:8.4s;
+  animation-delay:-1.2s;
+}
+
+
+/*//////////////EVENT HEART 02//////////////////*/
+
+.cs-bubble.cs-event .cs-heart:nth-child(2){
+  --heart-dx:-31px;
+  --heart-dy:30px;
+
+  animation-duration:9.1s;
+  animation-delay:-4.7s;
+}
+
+
+/*//////////////EVENT HEART 03//////////////////*/
+
+.cs-bubble.cs-event .cs-heart:nth-child(3){
+  --heart-dx:39px;
+  --heart-dy:22px;
+
+  animation-duration:8.8s;
+  animation-delay:-2.5s;
+}
+
+
+/*//////////////EVENT HEART 04//////////////////*/
+
+.cs-bubble.cs-event .cs-heart:nth-child(4){
+  --heart-dx:-36px;
+  --heart-dy:26px;
+
+  animation-duration:9.7s;
+  animation-delay:-6.1s;
+}
+
+
+/*//////////////EVENT HEART 05//////////////////*/
+
+.cs-bubble.cs-event .cs-heart:nth-child(5){
+  --heart-dx:27px;
+  --heart-dy:35px;
+
+  animation-duration:8.9s;
+  animation-delay:-3.8s;
+}
+
+
+/*//////////////EVENT HEART 06//////////////////*/
+
+.cs-bubble.cs-event .cs-heart:nth-child(6){
+  --heart-dx:-40px;
+  --heart-dy:24px;
+
+  animation-duration:10.1s;
+  animation-delay:-7.3s;
+}
+
+
+/*//////////////EVENT HEART 07//////////////////*/
+
+.cs-bubble.cs-event .cs-heart:nth-child(7){
+  --heart-dx:33px;
+  --heart-dy:31px;
+
+  animation-duration:9.4s;
+  animation-delay:-5.2s;
+}
+
+
+/*//////////////EVENT HEART 08//////////////////*/
+
+.cs-bubble.cs-event .cs-heart:nth-child(8){
+  --heart-dx:-29px;
+  --heart-dy:34px;
+
+  animation-duration:8.6s;
+  animation-delay:-1.8s;
+}
+
+
+/*//////////////EVENT HEART 09//////////////////*/
+
+.cs-bubble.cs-event .cs-heart:nth-child(9){
+  --heart-dx:37px;
+  --heart-dy:28px;
+
+  animation-duration:9.8s;
+  animation-delay:-6.8s;
+}
+
+
+/*//////////////EVENT HEART 10//////////////////*/
+
+.cs-bubble.cs-event .cs-heart:nth-child(10){
+  --heart-dx:-34px;
+  --heart-dy:29px;
+
+  animation-duration:8.7s;
+  animation-delay:-3.1s;
+}
+
+
+/*//////////////SMOOTH HEART MOTION//////////////////*/
+
+@keyframes cs-heart-drift{
+  0%{
+    transform:
+      translate3d(0,0,0)
+      rotate(var(--heart-rotation))
+      scale(1);
+  }
+
+  20%{
+    transform:
+      translate3d(
+        calc(var(--heart-dx) * .65),
+        calc(var(--heart-dy) * -.72),
+        0
+      )
+      rotate(
+        calc(var(--heart-rotation) + 7deg)
+      )
+      scale(1.05);
+  }
+
+  40%{
+    transform:
+      translate3d(
+        var(--heart-dx),
+        calc(var(--heart-dy) * .12),
+        0
+      )
+      rotate(
+        calc(var(--heart-rotation) + 13deg)
+      )
+      scale(.98);
+  }
+
+  60%{
+    transform:
+      translate3d(
+        calc(var(--heart-dx) * .18),
+        var(--heart-dy),
+        0
+      )
+      rotate(
+        calc(var(--heart-rotation) - 5deg)
+      )
+      scale(1.06);
+  }
+
+  80%{
+    transform:
+      translate3d(
+        calc(var(--heart-dx) * -.68),
+        calc(var(--heart-dy) * .32),
+        0
+      )
+      rotate(
+        calc(var(--heart-rotation) - 11deg)
+      )
+      scale(.96);
+  }
+
+  100%{
+    transform:
+      translate3d(0,0,0)
+      rotate(var(--heart-rotation))
+      scale(1);
+  }
+}
+
+
+/*//////////////REDUCED MOTION//////////////////*/
+
+@media (prefers-reduced-motion:reduce){
+  .cs-bubble.cs-event .cs-heart{
+    animation:none;
+  }
+}</style><link rel="stylesheet" href="/assets/stream/chat.css">
+<body><main id="stream-chat" class="cs-chat cs-chat--bottom-up" data-template="pastel-love" data-avatar="hidden"></main>
+<template id="bubble"><div class="cs-bubble" style="--cs-usercolor:{{usercolor}};">
+  <div class="cs-pattern">
+    <span class="cs-heart cs-heart--1">❤</span>
+    <span class="cs-heart cs-heart--2">❤</span>
+    <span class="cs-heart cs-heart--3">❤</span>
+    <span class="cs-heart cs-heart--4">❤</span>
+    <span class="cs-heart cs-heart--5">❤</span>
+    <span class="cs-heart cs-heart--6">❤</span>
+    <span class="cs-heart cs-heart--7">❤</span>
+    <span class="cs-heart cs-heart--8">❤</span>
+    <span class="cs-heart cs-heart--9">❤</span>
+    <span class="cs-heart cs-heart--10">❤</span>
+  </div>
+
+  <div class="cs-avatar">
+    {{avatar}}
+  </div>
+
+  <div class="cs-user">
+    <span class="cs-badges">
+      {{badges}}
+    </span>
+
+    <span class="cs-username" style="--cs-usercolor:{{usercolor}};">
+      {{username}}
+    </span>
+
+    <span class="cs-pronouns">
+      {{pronouns}}
+    </span>
+  </div>
+
+  <div class="cs-content">
+    <span class="cs-user--inline">
+      <span class="cs-badges cs-badges--inline">
+        {{badges}}
+      </span>
+
+      <span class="cs-username--inline" style="--cs-usercolor:{{usercolor}};">
+        {{username}}
+      </span>
+
+      <span class="cs-pronouns cs-pronouns--inline">
+        {{pronouns}}
+      </span>
+    </span>
+
+    <div class="cs-message">
+      {{message}}
+    </div>
+  </div>
+</div></template><script src="/assets/stream/chat.js" defer></script></body></html>

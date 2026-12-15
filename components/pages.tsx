@@ -16,6 +16,8 @@ import { getGuideBundle, getGuides, articlePath, guidesPath } from '@/lib/guides
 import { GuideExamples } from './guide-pages';
 import { DiscoverCard } from './discover-card';
 import { HeroBackdrop } from './hero-backdrop';
+import { StreamFeature } from './stream-feature';
+import { HomeStreamRotation } from './home-stream-rotation';
 import templateSearchCopy from '@/source/template-search-copy.json';
 
 const searchCopy: Record<string, Record<Locale, { heading: string; body: string }>> = templateSearchCopy;
@@ -48,6 +50,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <div className="hero-heading"><h1><span className="headline-line">{h.hero[0]}</span>{' '}<span className="headline-line accent">{h.hero[1]}</span></h1><p>{h.tagline}</p><div className="hero-actions"><ChatStyleButton href="https://chatstyle.gg/" label={h.platform}/><a className="button hero-discover" href="#templates"><GridIcon/>{h.discover}</a></div></div>
       <div className="hero-stage"><div className="hero-showcase">{getFeaturedTemplates(locale).map(template => <figure key={template.slug} className={`hero-tile tile-${template.slug}`} data-autoplay-preview><div className="card-window" aria-hidden="true"><i/><i/><i/></div><PreviewMedia template={template} mode="hero"/><figcaption><Link prefetch={false} href={localizePath(`/overlays/${template.slug}/`, locale)}>{template.name}</Link></figcaption></figure>)}</div></div>
     </div></section>
+    <HomeStreamRotation/>
     <section className="section gallery-section" id="templates"><div className="wrap"><h2 data-reveal>{h.gallery}</h2><Gallery items={catalog}/></div></section>
     <section className="how-section" id="so-gehts"><div className="wrap"><h2 data-reveal>{h.howTitle}</h2><ol className="steps">{h.steps.map(([title, text], index) => <li key={title} data-reveal><span className="step-number" aria-hidden="true">0{index + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol></div></section>
     <aside className="home-guides wrap"><div className="home-guides-card"><h2>{getGuideBundle(locale).ui.homeTitle}</h2><Link className="button button-outline" href={localizePath(guidesPath, locale)}>{getGuideBundle(locale).ui.homeLink}</Link></div></aside>
@@ -83,7 +86,8 @@ export function TemplatePage({ slug, locale }: { slug: string; locale: Locale })
   const recommendedGuides = [...new Set(guidePriority)].slice(0, 4)
     .map(guideSlug => guides.find(guide => guide.slug === guideSlug)!);
   return <div className="wrap detail-page" data-category={template.categorySlug}><Breadcrumbs name={template.name} category={category}/>
-    <section className="detail-hero"><PreviewMedia key={slug} template={template} mode="detail"/><div className="detail-copy"><h1 data-reveal>{template.name}</h1><p className="lead">{template.description}</p>{slug === 'sleeping-cats' && <section className="cat-colors" aria-labelledby="cat-colors-title"><h2 id="cat-colors-title">{sleepingCats.line}</h2><p>{sleepingCats.body}</p><a className="button button-outline" href="#skins">{sleepingCats.link}</a></section>}<ChatStyleButton href={template.shopUrl}/><p className="shop-note">{template.free ? ui.free : ui.price}</p><div className="design-note"><h2>{copy.heading}</h2><p>{copy.body}</p></div></div></section>
+    <section className="detail-hero">{slug === 'skate-check' ? <div className="detail-preview skate-detail-preview"><iframe src={`/assets/stream/chat/skate-check.html?lang=${locale}&mode=detail`} title={`${template.name} – ${ui.overlay}`} loading="lazy"/></div> : <PreviewMedia key={slug} template={template} mode="detail"/>}<div className="detail-copy"><h1 data-reveal>{template.name}</h1><p className="lead">{template.description}</p>{slug === 'sleeping-cats' && <section className="cat-colors" aria-labelledby="cat-colors-title"><h2 id="cat-colors-title">{sleepingCats.line}</h2><p>{sleepingCats.body}</p><a className="button button-outline" href="#skins">{sleepingCats.link}</a></section>}<ChatStyleButton href={template.shopUrl}/><p className="shop-note">{template.free ? ui.free : ui.price}</p><div className="design-note"><h2>{copy.heading}</h2><p>{copy.body}</p></div></div></section>
+    <StreamFeature slug={slug} name={template.name} locale={locale}/>
     {skins.length > 0 && <SkinGallery key={slug} skins={skins.map(skin => ({ ...skin, document: skinDocument(skin.preview, locale) }))} templateName={template.name}/>}
     <section className="template-setup" aria-labelledby="template-setup-title">
       <h2 id="template-setup-title">{setup.heading.replace('{name}', () => template.name)}</h2>

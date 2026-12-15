@@ -1,0 +1,64 @@
+@font-face { font-family: "Indie Flower"; src: url("../skins/shared/d2133cfb8c07f1ecafd8.woff2"); }
+@font-face { font-family: Inter; src: url("../skins/shared/677b9d983d6d18bcb5d9.woff2"); }
+@font-face { font-family: Inter; font-weight: 700; src: url("../skins/shared/4f6e38c96abe28ed90f9.woff2"); }
+@font-face { font-family: "Noto Serif"; font-weight: 500; src: url("../skins/shared/b71981b5073e4e7fe155.woff2"); }
+@font-face { font-family: Pacifico; src: url("./pacifico.woff2"); }
+
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+body { display: block; }
+#stream-chat {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  box-sizing: border-box;
+  padding: 14px 14px 17px;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 7px;
+  overflow: hidden;
+  zoom: tan(atan2(100vw, 1580px));
+  mask-image: linear-gradient(to bottom, transparent 38%, rgb(0 0 0 / 8%) 42%, black 45%);
+}
+#stream-chat .cs-bubble { flex-shrink: 0; max-width: 100%; }
+#stream-chat[data-template="skate-check"] .cs-bubble {
+  width: min(34rem, calc(100% - 2rem));
+  min-width: 0;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  gap: .45rem;
+  padding: .55rem;
+}
+#stream-chat[data-template="skate-check"] .cs-bubble.cs-event {
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+}
+html[data-preview-mode="detail"] #stream-chat {
+  width: 100%;
+  padding: 24px;
+  align-items: center;
+  justify-content: center;
+  zoom: min(1, tan(atan2(100vw, 450px)));
+  mask-image: none;
+}
+html[data-preview-mode="detail"] #stream-chat .cs-bubble:nth-last-child(n+5) { display: none; }
+html[data-preview-mode="detail"] #stream-chat .cs-bubble,
+html[data-preview-mode="detail"] #stream-chat .cs-bubble * { animation: none !important; opacity: 1 !important; }
+html[data-preview-mode="detail"],
+html[data-preview-mode="detail"] body { background: #fff8e9; }
+#stream-chat[data-template="whatschat-lofi"] {
+  inset-block-start: 40%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 53px 29px 14px 13px;
+  align-items: stretch;
+  gap: 13px;
+  mask-image: none;
+}
+#stream-chat .stream-settled,
+#stream-chat .stream-settled *,
+#stream-chat .stream-settled ::before,
+#stream-chat .stream-settled ::after { animation-delay: -65s; }
+@media (prefers-reduced-motion: reduce) {
+  #stream-chat *, #stream-chat ::before, #stream-chat ::after { animation-duration: .001s !important; animation-delay: 0s !important; }
+}

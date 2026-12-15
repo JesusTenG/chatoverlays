@@ -54,6 +54,7 @@
     "more": "More templates",
     "details": "View details",
     "overlay": "chat overlay",
+    "streamZoomHint": "Hover to zoom",
     "pause": "Pause",
     "play": "Play",
     "pausePreviews": "Pause previews",
@@ -77,6 +78,10 @@
     "guides": "Guides"
   },
   "home": {
+    "streamFeature": "See chat designs on stream",
+    "streamFeatureLink": "Explore {name}",
+    "streamDetail": "{name} on stream",
+    "streamOfficialPreview": "See {name} in action",
     "hero": [
       "Chat with",
       "character"

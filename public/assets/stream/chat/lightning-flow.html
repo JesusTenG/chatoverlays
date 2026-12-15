@@ -1,0 +1,1701 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.chatstyle.gg; base-uri 'none'; form-action 'none'">
+<title>Lightning Flow</title><link rel="stylesheet" href="/assets/skins/shared/cad414f221929ba99d52.css"><link rel="stylesheet" href="/assets/skins/shared/238d0b760d93ce311d0c.css">
+<style>
+
+
+/*//////////////PROPERTY//////////////*/
+
+@property --circuit-trace {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+
+/*//////////////CHAT//////////////*/
+
+.cs-chat {
+    gap:
+        var(
+            --cs-bubble-gap,
+            3px
+        );
+
+    padding-block-start:
+        var(
+            --cs-chat-padding-top,
+            var(--cs-chat-padding, 6px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-chat-padding-right,
+            var(--cs-chat-padding, 10px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-chat-padding-bottom,
+            var(--cs-chat-padding, 6px)
+        );
+
+    padding-inline-start:
+        var(
+            --cs-chat-padding-left,
+            var(--cs-chat-padding, 10px)
+        );
+}
+
+
+/*//////////////BUBBLE//////////////*/
+
+.cs-bubble {
+    --circuit-accent:
+        var(
+            --cs-bubble-border-color,
+            #63f5d2
+        );
+
+    --circuit-border-width:
+        var(
+            --cs-bubble-border-width,
+            1px
+        );
+
+    --circuit-link: 22px;
+
+    --circuit-avatar-gap: 5px;
+
+    --circuit-avatar-box:
+        calc(
+            var(--cs-avatar-size, 24px)
+            + var(
+                --cs-avatar-padding-left,
+                var(--cs-avatar-padding, 0px)
+            )
+            + var(
+                --cs-avatar-padding-right,
+                var(--cs-avatar-padding, 0px)
+            )
+            + var(--cs-avatar-border-width, 1px)
+            + var(--cs-avatar-border-width, 1px)
+        );
+
+    --circuit-event-track:
+        calc(
+            var(--circuit-avatar-box)
+            + var(--circuit-avatar-gap)
+            + var(--circuit-link)
+        );
+
+    --circuit-rail-delay: 60ms;
+    --circuit-rail-duration: 260ms;
+
+    --circuit-pulse-delay: 280ms;
+    --circuit-pulse-duration: 340ms;
+
+    --circuit-border-delay: 600ms;
+    --circuit-border-duration: 520ms;
+
+    --circuit-surface-delay: 1120ms;
+    --circuit-surface-duration: 180ms;
+
+    --circuit-user-delay: 1200ms;
+    --circuit-message-delay: 1250ms;
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        auto
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    column-gap:
+        calc(
+            var(--circuit-link)
+            + var(--circuit-avatar-gap)
+        );
+
+    max-inline-size:
+        var(
+            --cs-bubble-width,
+            640px
+        );
+
+    padding: 0;
+
+    background: transparent;
+
+    border: 0;
+
+    box-shadow: none;
+
+    line-height: 1.3;
+
+    animation-name: none;
+}
+
+
+/*//////////////HEADER//////////////*/
+
+.cs-header {
+    position: relative;
+
+    z-index: 7;
+
+    grid-column: 1;
+    grid-row: 1;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-inline-size: 0;
+}
+
+
+/*//////////////HEADER USER//////////////*/
+
+.cs-header .cs-user {
+    display: none;
+}
+
+
+/*//////////////AVATAR//////////////*/
+
+.cs-avatar {
+    position: relative;
+
+    z-index: 7;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    will-change:
+        transform,
+        opacity;
+
+    animation-name:
+        circuit-avatar-enter;
+
+    animation-duration:
+        var(
+            --cs-avatar-animation-duration,
+            320ms
+        );
+
+    animation-delay:
+        var(
+            --cs-avatar-animation-delay,
+            0ms
+        );
+
+    animation-timing-function:
+        var(
+            --cs-avatar-animation-timing-function,
+            cubic-bezier(.22, 1, .36, 1)
+        );
+
+    animation-fill-mode: both;
+}
+
+
+/*//////////////AVATAR IMAGE//////////////*/
+
+.cs-avatar img {
+    box-sizing: content-box;
+
+    inline-size:
+        var(
+            --cs-avatar-size,
+            24px
+        );
+
+    block-size:
+        var(
+            --cs-avatar-size,
+            24px
+        );
+
+    object-fit: cover;
+
+    padding-block-start:
+        var(
+            --cs-avatar-padding-top,
+            var(--cs-avatar-padding, 0px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-avatar-padding-right,
+            var(--cs-avatar-padding, 0px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-avatar-padding-bottom,
+            var(--cs-avatar-padding, 0px)
+        );
+
+    padding-inline-start:
+        var(
+            --cs-avatar-padding-left,
+            var(--cs-avatar-padding, 0px)
+        );
+
+    background-color:
+        var(
+            --cs-avatar-background-color,
+            #080b0d
+        );
+
+    background-image:
+        var(
+            --cs-avatar-background-gradient,
+            none
+        );
+
+    background-repeat: no-repeat;
+
+    border-width:
+        var(
+            --cs-avatar-border-width,
+            1px
+        );
+
+    border-style:
+        var(
+            --cs-avatar-border-style,
+            solid
+        );
+
+    border-color:
+        var(--circuit-accent);
+
+    border-start-start-radius:
+        var(
+            --cs-avatar-border-radius-top-left,
+            var(--cs-avatar-border-radius, 3px)
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-avatar-border-radius-top-right,
+            var(--cs-avatar-border-radius, 3px)
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-avatar-border-radius-bottom-right,
+            var(--cs-avatar-border-radius, 3px)
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-avatar-border-radius-bottom-left,
+            var(--cs-avatar-border-radius, 3px)
+        );
+
+    box-shadow:
+        var(
+            --cs-avatar-box-shadow-inset,
+        )
+        var(
+            --cs-avatar-box-shadow-offset-x,
+            0px
+        )
+        var(
+            --cs-avatar-box-shadow-offset-y,
+            0px
+        )
+        var(
+            --cs-avatar-box-shadow-blur-radius,
+            0px
+        )
+        var(
+            --cs-avatar-box-shadow-spread-radius,
+            0px
+        )
+        var(
+            --cs-avatar-box-shadow-color,
+            transparent
+        ),
+        0 0 5px
+        color-mix(
+            in srgb,
+            var(--circuit-accent) 72%,
+            transparent
+        ),
+        0 0 12px
+        color-mix(
+            in srgb,
+            var(--circuit-accent) 28%,
+            transparent
+        );
+
+    filter:
+        drop-shadow(
+            0 0 2px
+            color-mix(
+                in srgb,
+                var(--circuit-accent) 42%,
+                transparent
+            )
+        );
+}
+
+
+/*//////////////RAIL//////////////*/
+
+.cs-header::after {
+    content: "";
+
+    position: absolute;
+
+    z-index: 2;
+
+    left:
+        calc(
+            100%
+            + var(--circuit-avatar-gap)
+        );
+
+    top: 50%;
+
+    inline-size:
+        var(--circuit-link);
+
+    block-size: 1px;
+
+    background:
+        var(--circuit-accent);
+
+    box-shadow:
+        0 0 4px
+        color-mix(
+            in srgb,
+            var(--circuit-accent) 45%,
+            transparent
+        );
+
+    transform:
+        translateY(-50%)
+        scaleX(0);
+
+    transform-origin:
+        left center;
+
+    will-change: transform;
+
+    animation:
+        circuit-rail-draw
+        var(--circuit-rail-duration)
+        cubic-bezier(.22, 1, .36, 1)
+        var(--circuit-rail-delay)
+        both;
+}
+
+
+/*//////////////PULSE//////////////*/
+
+.cs-header::before {
+    content: "";
+
+    position: absolute;
+
+    z-index: 8;
+
+    left:
+        calc(
+            100%
+            + var(--circuit-avatar-gap)
+            - 3px
+        );
+
+    top: 50%;
+
+    inline-size: 6px;
+
+    block-size: 6px;
+
+    border-radius: 50%;
+
+    background:
+        var(--circuit-accent);
+
+    box-shadow:
+        0 0 4px
+        var(--circuit-accent),
+        0 0 9px
+        color-mix(
+            in srgb,
+            var(--circuit-accent) 82%,
+            transparent
+        ),
+        0 0 16px
+        color-mix(
+            in srgb,
+            var(--circuit-accent) 38%,
+            transparent
+        );
+
+    opacity: 0;
+
+    transform:
+        translateY(-50%);
+
+    will-change:
+        transform,
+        opacity;
+
+    animation:
+        circuit-pulse
+        var(--circuit-pulse-duration)
+        cubic-bezier(.4, 0, .2, 1)
+        var(--circuit-pulse-delay)
+        both;
+}
+
+
+/*//////////////CONTENT//////////////*/
+
+.cs-content {
+    position: relative;
+
+    z-index: 3;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    display: block;
+
+    min-inline-size: 0;
+
+    isolation: isolate;
+
+    text-align: center;
+
+    padding-block-start:
+        var(
+            --cs-bubble-padding-top,
+            var(--cs-bubble-padding, 4px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-bubble-padding-right,
+            var(--cs-bubble-padding, 10px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-bubble-padding-bottom,
+            var(--cs-bubble-padding, 4px)
+        );
+
+    padding-inline-start:
+        var(
+            --cs-bubble-padding-left,
+            var(--cs-bubble-padding, 10px)
+        );
+
+    background-color:
+        var(
+            --cs-bubble-background-color,
+            #080b0c
+        );
+
+    background-image:
+        var(
+            --cs-bubble-background-gradient,
+            linear-gradient(
+                180deg,
+                rgb(255 255 255 / 2%),
+                transparent
+            )
+        );
+
+    background-repeat: no-repeat;
+
+    border-width:
+        var(--circuit-border-width);
+
+    border-style:
+        var(
+            --cs-bubble-border-style,
+            solid
+        );
+
+    border-color: transparent;
+
+    border-start-start-radius:
+        var(
+            --cs-bubble-border-radius-top-left,
+            var(--cs-bubble-border-radius, 3px)
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-bubble-border-radius-top-right,
+            var(--cs-bubble-border-radius, 3px)
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-bubble-border-radius-bottom-right,
+            var(--cs-bubble-border-radius, 3px)
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-bubble-border-radius-bottom-left,
+            var(--cs-bubble-border-radius, 3px)
+        );
+
+    box-shadow:
+        var(
+            --cs-bubble-box-shadow-inset,
+        )
+        var(
+            --cs-bubble-box-shadow-offset-x,
+            0px
+        )
+        var(
+            --cs-bubble-box-shadow-offset-y,
+            0px
+        )
+        var(
+            --cs-bubble-box-shadow-blur-radius,
+            0px
+        )
+        var(
+            --cs-bubble-box-shadow-spread-radius,
+            0px
+        )
+        var(
+            --cs-bubble-box-shadow-color,
+            transparent
+        ),
+        inset 0 0 8px
+        color-mix(
+            in srgb,
+            var(--circuit-accent) 5%,
+            transparent
+        );
+
+    animation:
+        circuit-surface-reveal
+        var(--circuit-surface-duration)
+        cubic-bezier(.22, 1, .36, 1)
+        var(--circuit-surface-delay)
+        both;
+}
+
+
+/*//////////////BORDER TRACE//////////////*/
+
+.cs-content::before,
+.cs-content::after {
+    content: "";
+
+    position: absolute;
+
+    inset:
+        calc(
+            0px - var(--circuit-border-width)
+        );
+
+    pointer-events: none;
+
+    padding:
+        var(--circuit-border-width);
+
+    border-radius: inherit;
+
+    --circuit-trace: 0deg;
+
+    background:
+        conic-gradient(
+            from 270deg,
+
+            var(--circuit-accent)
+                0deg
+                var(--circuit-trace),
+
+            transparent
+                var(--circuit-trace)
+                calc(
+                    360deg
+                    - var(--circuit-trace)
+                ),
+
+            var(--circuit-accent)
+                calc(
+                    360deg
+                    - var(--circuit-trace)
+                )
+                360deg
+        );
+
+    -webkit-mask:
+        linear-gradient(#000 0 0)
+        content-box,
+        linear-gradient(#000 0 0);
+
+    -webkit-mask-composite:
+        xor;
+
+    mask:
+        linear-gradient(#000 0 0)
+        content-box,
+        linear-gradient(#000 0 0);
+
+    mask-composite:
+        exclude;
+
+    animation:
+        circuit-border-trace
+        var(--circuit-border-duration)
+        cubic-bezier(.42, 0, .18, 1)
+        var(--circuit-border-delay)
+        both;
+}
+
+
+/*//////////////BORDER LINE//////////////*/
+
+.cs-content::before {
+    z-index: 6;
+}
+
+
+/*//////////////BORDER GLOW//////////////*/
+
+.cs-content::after {
+    z-index: 5;
+
+    opacity: .72;
+
+    filter:
+        blur(3px);
+
+    transform:
+        scale(1.004);
+
+    transform-origin: center;
+}
+
+
+/*//////////////INLINE USER//////////////*/
+
+.cs-user--inline {
+    position: relative;
+
+    z-index: 7;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    margin-inline-end: 6px;
+
+    padding-block-start:
+        var(
+            --cs-username-padding-top,
+            var(--cs-username-padding, 0px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-username-padding-right,
+            var(--cs-username-padding, 0px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-username-padding-bottom,
+            var(--cs-username-padding, 0px)
+        );
+
+    padding-inline-start:
+        var(
+            --cs-username-padding-left,
+            var(--cs-username-padding, 0px)
+        );
+
+    background-color:
+        var(
+            --cs-username-background-color,
+            transparent
+        );
+
+    background-image:
+        var(
+            --cs-username-background-gradient,
+            none
+        );
+
+    border-width:
+        var(
+            --cs-username-border-width,
+            0px
+        );
+
+    border-style:
+        var(
+            --cs-username-border-style,
+            solid
+        );
+
+    border-color:
+        var(
+            --cs-username-border-color,
+            transparent
+        );
+
+    border-start-start-radius:
+        var(
+            --cs-username-border-radius-top-left,
+            var(--cs-username-border-radius, 0px)
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-username-border-radius-top-right,
+            var(--cs-username-border-radius, 0px)
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-username-border-radius-bottom-right,
+            var(--cs-username-border-radius, 0px)
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-username-border-radius-bottom-left,
+            var(--cs-username-border-radius, 0px)
+        );
+
+    line-height: 1;
+
+    vertical-align: middle;
+
+    opacity: 0;
+
+    will-change:
+        opacity,
+        transform;
+
+    animation:
+        circuit-user-reveal
+        240ms
+        cubic-bezier(.22, 1, .36, 1)
+        var(--circuit-user-delay)
+        both;
+}
+
+
+/*//////////////BADGES//////////////*/
+
+.cs-badges--inline {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 3px;
+
+    margin-inline-end: 1px;
+
+    vertical-align: middle;
+}
+
+.cs-badges--inline img {
+    inline-size:
+        calc(
+            var(
+                --cs-username-font-size,
+                13px
+            ) + 1px
+        );
+
+    block-size:
+        calc(
+            var(
+                --cs-username-font-size,
+                13px
+            ) + 1px
+        );
+
+    border-radius: 2px;
+}
+
+
+/*//////////////USERNAME//////////////*/
+
+.cs-username,
+.cs-username--inline {
+    position: relative;
+
+    z-index: 7;
+
+    font-family:
+        var(
+            --cs-username-font-family,
+            "Space Grotesk"
+        ),
+        sans-serif;
+
+    font-size:
+        var(
+            --cs-username-font-size,
+            13px
+        );
+
+    font-weight:
+        var(
+            --cs-username-font-weight,
+            650
+        );
+
+    color:
+        var(
+            --cs-username-font-color,
+            var(
+                --cs-bubble-border-color,
+                #63f5d2
+            )
+        );
+
+    -webkit-text-stroke:
+        var(
+            --cs-username-text-stroke-width,
+            0px
+        )
+        var(
+            --cs-username-text-stroke-color,
+            #000000
+        );
+
+    text-shadow:
+        var(
+            --cs-username-text-shadow-offset-x,
+            0px
+        )
+        var(
+            --cs-username-text-shadow-offset-y,
+            0px
+        )
+        var(
+            --cs-username-text-shadow-blur-radius,
+            0px
+        )
+        var(
+            --cs-username-text-shadow-color,
+            transparent
+        );
+
+    white-space: nowrap;
+
+    vertical-align: middle;
+}
+
+
+/*//////////////PRONOUNS//////////////*/
+
+.cs-pronouns {
+    margin-inline-end: 3px;
+
+    color:
+        var(
+            --cs-pronouns-font-color,
+            #788583
+        );
+
+    background-color:
+        var(
+            --cs-pronouns-background-color,
+            transparent
+        );
+}
+
+
+/*//////////////MESSAGE//////////////*/
+
+.cs-message {
+    position: relative;
+
+    z-index: 7;
+
+    display: inline;
+
+    padding-block-start:
+        var(
+            --cs-message-padding-top,
+            var(--cs-message-padding, 0px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-message-padding-right,
+            var(--cs-message-padding, 0px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-message-padding-bottom,
+            var(--cs-message-padding, 0px)
+        );
+
+    padding-inline-start:
+        var(
+            --cs-message-padding-left,
+            var(--cs-message-padding, 0px)
+        );
+
+    background-color:
+        var(
+            --cs-message-background-color,
+            transparent
+        );
+
+    background-image:
+        var(
+            --cs-message-background-gradient,
+            none
+        );
+
+    background-repeat: no-repeat;
+
+    border-width:
+        var(
+            --cs-message-border-width,
+            0px
+        );
+
+    border-style:
+        var(
+            --cs-message-border-style,
+            solid
+        );
+
+    border-color:
+        var(
+            --cs-message-border-color,
+            transparent
+        );
+
+    border-start-start-radius:
+        var(
+            --cs-message-border-radius-top-left,
+            var(--cs-message-border-radius, 0px)
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-message-border-radius-top-right,
+            var(--cs-message-border-radius, 0px)
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-message-border-radius-bottom-right,
+            var(--cs-message-border-radius, 0px)
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-message-border-radius-bottom-left,
+            var(--cs-message-border-radius, 0px)
+        );
+
+    font-family:
+        var(
+            --cs-message-font-family,
+            "Inter"
+        ),
+        sans-serif;
+
+    font-size:
+        var(
+            --cs-message-font-size,
+            12px
+        );
+
+    font-weight:
+        var(
+            --cs-message-font-weight,
+            400
+        );
+
+    color:
+        var(
+            --cs-message-font-color,
+            #c8d1d0
+        );
+
+    line-height: 1.35;
+
+    text-align: center;
+
+    -webkit-text-stroke:
+        var(
+            --cs-message-text-stroke-width,
+            0px
+        )
+        var(
+            --cs-message-text-stroke-color,
+            #000000
+        );
+
+    text-shadow:
+        var(
+            --cs-message-text-shadow-offset-x,
+            0px
+        )
+        var(
+            --cs-message-text-shadow-offset-y,
+            0px
+        )
+        var(
+            --cs-message-text-shadow-blur-radius,
+            0px
+        )
+        var(
+            --cs-message-text-shadow-color,
+            transparent
+        );
+
+    word-break: break-word;
+
+    vertical-align: middle;
+
+    opacity: 0;
+
+    will-change:
+        opacity,
+        transform;
+
+    animation:
+        circuit-message-reveal
+        280ms
+        cubic-bezier(.22, 1, .36, 1)
+        var(--circuit-message-delay)
+        both;
+}
+
+
+/*//////////////EMOTES//////////////*/
+
+.cs-message .emote {
+    max-block-size: 20px;
+
+    margin-inline: 2px;
+
+    vertical-align: middle;
+}
+
+.cs-message img {
+    max-inline-size: 100%;
+}
+
+
+/*//////////////BADGES HIDDEN//////////////*/
+
+.cs-bubble.cs-badges-hidden .cs-badges,
+.cs-bubble.cs-badges-hidden .cs-badges--inline {
+    display: none;
+}
+
+
+/*//////////////RTL BUBBLE//////////////*/
+
+.cs-bubble.cs-direction-rtl {
+    direction: ltr;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto;
+}
+
+
+/*//////////////RTL HEADER//////////////*/
+
+.cs-bubble.cs-direction-rtl .cs-header {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+
+/*//////////////RTL CONTENT//////////////*/
+
+.cs-bubble.cs-direction-rtl .cs-content {
+    grid-column: 1;
+    grid-row: 1;
+
+    direction: rtl;
+}
+
+
+/*//////////////RTL RAIL//////////////*/
+
+.cs-bubble.cs-direction-rtl .cs-header::after {
+    left: auto;
+
+    right:
+        calc(
+            100%
+            + var(--circuit-avatar-gap)
+        );
+
+    transform-origin:
+        right center;
+}
+
+
+/*//////////////RTL PULSE//////////////*/
+
+.cs-bubble.cs-direction-rtl .cs-header::before {
+    left: auto;
+
+    right:
+        calc(
+            100%
+            + var(--circuit-avatar-gap)
+            - 3px
+        );
+
+    animation-name:
+        circuit-pulse-rtl;
+}
+
+
+/*//////////////RTL BORDER TRACE//////////////*/
+
+.cs-bubble.cs-direction-rtl .cs-content::before,
+.cs-bubble.cs-direction-rtl .cs-content::after {
+    background:
+        conic-gradient(
+            from 90deg,
+
+            var(--circuit-accent)
+                0deg
+                var(--circuit-trace),
+
+            transparent
+                var(--circuit-trace)
+                calc(
+                    360deg
+                    - var(--circuit-trace)
+                ),
+
+            var(--circuit-accent)
+                calc(
+                    360deg
+                    - var(--circuit-trace)
+                )
+                360deg
+        );
+}
+
+
+/*//////////////RTL AVATAR//////////////*/
+
+.cs-bubble.cs-direction-rtl .cs-avatar {
+    animation-name:
+        circuit-avatar-enter-rtl;
+}
+
+
+/*//////////////RTL INLINE//////////////*/
+
+.cs-bubble.cs-direction-rtl .cs-user--inline {
+    direction: rtl;
+}
+
+.cs-bubble.cs-direction-rtl .cs-username--inline {
+    direction: rtl;
+
+    text-align: center;
+}
+
+.cs-bubble.cs-direction-rtl .cs-message {
+    direction: rtl;
+
+    text-align: center;
+}
+
+
+/*//////////////AVATAR HIDDEN//////////////*/
+
+.cs-bubble.cs-avatar-hidden,
+.cs-bubble:has(.cs-avatar:empty) {
+    --circuit-border-delay: 80ms;
+    --circuit-surface-delay: 600ms;
+    --circuit-user-delay: 680ms;
+    --circuit-message-delay: 730ms;
+
+    grid-template-columns:
+        minmax(0, 1fr);
+
+    column-gap: 0;
+}
+
+.cs-bubble.cs-avatar-hidden .cs-header,
+.cs-bubble:has(.cs-avatar:empty) .cs-header {
+    display: none;
+}
+
+.cs-bubble.cs-avatar-hidden .cs-content,
+.cs-bubble:has(.cs-avatar:empty) .cs-content {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+
+/*//////////////EVENTS//////////////*/
+
+.cs-bubble.cs-event {
+    --circuit-border-delay: 80ms;
+    --circuit-surface-delay: 600ms;
+    --circuit-user-delay: 680ms;
+    --circuit-message-delay: 730ms;
+
+    grid-template-columns:
+        var(--circuit-event-track)
+        minmax(0, 1fr);
+
+    column-gap: 0;
+}
+
+.cs-bubble.cs-event .cs-header {
+    display: none;
+}
+
+.cs-bubble.cs-event .cs-content {
+    grid-column: 2;
+    grid-row: 1;
+
+    text-align: center;
+
+    padding-block-start:
+        var(
+            --cs-bubble-padding-top,
+            var(--cs-bubble-padding, 5px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-bubble-padding-bottom,
+            var(--cs-bubble-padding, 5px)
+        );
+}
+
+.cs-bubble.cs-event .cs-user--inline {
+    justify-content: center;
+}
+
+.cs-bubble.cs-event .cs-username--inline {
+    text-align: center;
+}
+
+.cs-bubble.cs-event .cs-message {
+    text-align: center;
+}
+
+
+/*//////////////EVENTS RTL//////////////*/
+
+.cs-bubble.cs-event.cs-direction-rtl {
+    direction: ltr;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        var(--circuit-event-track);
+}
+
+.cs-bubble.cs-event.cs-direction-rtl .cs-content {
+    grid-column: 1;
+    grid-row: 1;
+
+    direction: rtl;
+}
+
+
+/*//////////////FULL WIDTH//////////////*/
+
+.cs-chat.cs-full-width .cs-bubble {
+    inline-size: 100%;
+
+    max-inline-size: none;
+}
+
+
+/*//////////////AVATAR REVEAL//////////////*/
+
+@keyframes circuit-avatar-enter {
+    0% {
+        opacity: 0;
+
+        transform:
+            translateX(-7px)
+            scale(.96);
+    }
+
+    68% {
+        opacity: 1;
+
+        transform:
+            translateX(1px)
+            scale(1);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateX(0)
+            scale(1);
+    }
+}
+
+
+/*//////////////RTL AVATAR REVEAL//////////////*/
+
+@keyframes circuit-avatar-enter-rtl {
+    0% {
+        opacity: 0;
+
+        transform:
+            translateX(7px)
+            scale(.96);
+    }
+
+    68% {
+        opacity: 1;
+
+        transform:
+            translateX(-1px)
+            scale(1);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateX(0)
+            scale(1);
+    }
+}
+
+
+/*//////////////RAIL DRAW//////////////*/
+
+@keyframes circuit-rail-draw {
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(-50%)
+            scaleX(0);
+    }
+
+    18% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(-50%)
+            scaleX(1);
+    }
+}
+
+
+/*//////////////PULSE//////////////*/
+
+@keyframes circuit-pulse {
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(-50%)
+            translateX(0)
+            scale(.65);
+    }
+
+    10% {
+        opacity: 1;
+
+        transform:
+            translateY(-50%)
+            translateX(0)
+            scale(1);
+    }
+
+    84% {
+        opacity: 1;
+
+        transform:
+            translateY(-50%)
+            translateX(
+                calc(
+                    var(--circuit-link)
+                    - 1px
+                )
+            )
+            scale(1);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translateY(-50%)
+            translateX(
+                var(--circuit-link)
+            )
+            scale(.55);
+    }
+}
+
+
+/*//////////////RTL PULSE//////////////*/
+
+@keyframes circuit-pulse-rtl {
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(-50%)
+            translateX(0)
+            scale(.65);
+    }
+
+    10% {
+        opacity: 1;
+
+        transform:
+            translateY(-50%)
+            translateX(0)
+            scale(1);
+    }
+
+    84% {
+        opacity: 1;
+
+        transform:
+            translateY(-50%)
+            translateX(
+                calc(
+                    0px
+                    - var(--circuit-link)
+                    + 1px
+                )
+            )
+            scale(1);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translateY(-50%)
+            translateX(
+                calc(
+                    0px
+                    - var(--circuit-link)
+                )
+            )
+            scale(.55);
+    }
+}
+
+
+/*//////////////BORDER TRACE//////////////*/
+
+@keyframes circuit-border-trace {
+    0% {
+        --circuit-trace: 0deg;
+    }
+
+    100% {
+        --circuit-trace: 180deg;
+    }
+}
+
+
+/*//////////////SURFACE REVEAL//////////////*/
+
+@keyframes circuit-surface-reveal {
+    0% {
+        background-color:
+            transparent;
+
+        background-image:
+            none;
+
+        box-shadow:
+            none;
+    }
+
+    20% {
+        background-image:
+            var(
+                --cs-bubble-background-gradient,
+                linear-gradient(
+                    180deg,
+                    rgb(255 255 255 / 2%),
+                    transparent
+                )
+            );
+    }
+
+    100% {
+        background-color:
+            var(
+                --cs-bubble-background-color,
+                #080b0c
+            );
+
+        background-image:
+            var(
+                --cs-bubble-background-gradient,
+                linear-gradient(
+                    180deg,
+                    rgb(255 255 255 / 2%),
+                    transparent
+                )
+            );
+
+        box-shadow:
+            var(
+                --cs-bubble-box-shadow-inset,
+            )
+            var(
+                --cs-bubble-box-shadow-offset-x,
+                0px
+            )
+            var(
+                --cs-bubble-box-shadow-offset-y,
+                0px
+            )
+            var(
+                --cs-bubble-box-shadow-blur-radius,
+                0px
+            )
+            var(
+                --cs-bubble-box-shadow-spread-radius,
+                0px
+            )
+            var(
+                --cs-bubble-box-shadow-color,
+                transparent
+            ),
+            inset 0 0 8px
+            color-mix(
+                in srgb,
+                var(--circuit-accent) 5%,
+                transparent
+            );
+    }
+}
+
+
+/*//////////////USER REVEAL//////////////*/
+
+@keyframes circuit-user-reveal {
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(2px);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/*//////////////MESSAGE REVEAL//////////////*/
+
+@keyframes circuit-message-reveal {
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(2px);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/*//////////////REDUCED MOTION//////////////*/
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-avatar,
+    .cs-header::before,
+    .cs-header::after,
+    .cs-content,
+    .cs-content::before,
+    .cs-content::after,
+    .cs-user--inline,
+    .cs-message {
+        animation-duration: 1ms;
+        animation-delay: 0ms;
+    }
+}</style><link rel="stylesheet" href="/assets/stream/chat.css">
+<body><main id="stream-chat" class="cs-chat cs-chat--bottom-up" data-template="lightning-flow" data-avatar="hidden"></main>
+<template id="bubble"><div class="cs-bubble" style="--cs-usercolor: {{usercolor}};">
+    <div class="cs-header">
+        <div class="cs-avatar">{{avatar}}</div>
+
+        <div class="cs-user">
+            <span class="cs-badges">{{badges}}</span>
+
+            <span class="cs-username">
+                <span class="cs-pronouns">{{pronouns}}</span>
+                {{username}}
+            </span>
+        </div>
+    </div>
+
+    <div class="cs-content">
+        <span class="cs-user--inline">
+            <span class="cs-badges cs-badges--inline">
+                {{badges}}
+            </span>
+
+            <span class="cs-username--inline" style="--cs-usercolor: {{usercolor}};">
+                <span class="cs-pronouns">{{pronouns}}</span>
+                {{username}}
+            </span>
+        </span>
+
+        <div class="cs-message">{{message}}</div>
+    </div>
+</div></template><script src="/assets/stream/chat.js" defer></script></body></html>

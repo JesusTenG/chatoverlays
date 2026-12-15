@@ -1,0 +1,4691 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.chatstyle.gg; base-uri 'none'; form-action 'none'">
+<title>PacChat Ghosts</title><link rel="stylesheet" href="/assets/skins/shared/cad414f221929ba99d52.css"><link rel="stylesheet" href="/assets/skins/shared/238d0b760d93ce311d0c.css">
+<style>
+
+
+/*//////////////DOCUMENT//////////////*/
+
+html,
+body{
+  margin:0;
+  padding:0;
+
+  overflow:visible;
+
+  background:transparent;
+}
+
+
+/*//////////////CHAT//////////////*/
+
+.cs-chat{
+  box-sizing:border-box;
+
+  padding-block-start:
+    var(
+      --cs-chat-padding-top,
+      var(--cs-chat-padding,5px)
+    );
+
+  padding-inline-end:
+    var(
+      --cs-chat-padding-right,
+      var(--cs-chat-padding,5px)
+    );
+
+  padding-block-end:
+    var(
+      --cs-chat-padding-bottom,
+      var(--cs-chat-padding,5px)
+    );
+
+  padding-inline-start:
+    var(
+      --cs-chat-padding-left,
+      var(--cs-chat-padding,5px)
+    );
+}
+
+
+/*//////////////BASE//////////////*/
+
+.cs-bubble,
+.cs-bubble *,
+.cs-bubble::before,
+.cs-bubble::after{
+  box-sizing:border-box;
+}
+
+.cs-bubble{
+  --a:
+    var(
+      --cs-usercolor,
+      #ff4040
+    );
+
+  --bg:#070913;
+  --text:#f7f8ff;
+
+
+  /* Character */
+
+  --ghost-size:70px;
+  --ghost-half:35px;
+
+  --character-inset:8px;
+  --character-column:88px;
+
+
+  /* Pixel Shape */
+
+  --pixel-shell:polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+
+    calc(100% - 8px) 4px,
+    calc(100% - 4px) 4px,
+
+    calc(100% - 4px) 8px,
+    100% 8px,
+
+    100% calc(100% - 8px),
+
+    calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px),
+
+    calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 8px) 100%,
+
+    8px 100%,
+
+    8px calc(100% - 4px),
+    4px calc(100% - 4px),
+
+    4px calc(100% - 8px),
+    0 calc(100% - 8px),
+
+    0 8px,
+
+    4px 8px,
+    4px 4px,
+
+    8px 4px
+  );
+
+
+  /* Bubble */
+
+  --cs-bubble-width:460px;
+
+  --cs-bubble-background-color:#070913;
+
+  --cs-bubble-background-gradient:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,.025),
+      transparent 45%
+    );
+
+  --cs-bubble-border-width:2px;
+
+  --cs-bubble-border-color:
+    var(--a);
+
+  --cs-bubble-animation:none;
+
+
+  /* Username */
+
+  --cs-username-font-family:
+    "Press Start 2P",
+    monospace;
+
+  --cs-username-font-size:12px;
+  --cs-username-font-weight:900;
+
+  --cs-username-font-color:
+    var(--a);
+
+  --cs-username-text-shadow-offset-x:1px;
+  --cs-username-text-shadow-offset-y:1px;
+  --cs-username-text-shadow-blur-radius:0px;
+  --cs-username-text-shadow-color:#000;
+
+  --cs-username-background-color:
+    transparent;
+
+  --cs-username-background-gradient:none;
+
+  --cs-username-border-width:0px;
+  --cs-username-border-color:transparent;
+
+  --cs-username-animation:
+    csUsernameGlitch;
+
+  --cs-username-animation-duration:
+    420ms;
+
+  --cs-username-animation-delay:
+    280ms;
+
+  --cs-username-animation-timing-function:
+    steps(1,end);
+
+
+  /* Message */
+
+  --cs-message-font-family:
+    "Press Start 2P",
+    monospace;
+
+  --cs-message-font-size:9px;
+  --cs-message-font-weight:700;
+
+  --cs-message-font-color:
+    var(--text);
+
+  --cs-message-background-color:
+    transparent;
+
+  --cs-message-background-gradient:none;
+
+  --cs-message-border-width:0px;
+  --cs-message-border-color:transparent;
+
+  --cs-message-animation:
+    csMessageGlitch;
+
+  --cs-message-animation-duration:
+    480ms;
+
+  --cs-message-animation-delay:
+    450ms;
+
+  --cs-message-animation-timing-function:
+    steps(1,end);
+
+
+  /* Derived */
+
+  --shell-accent:
+    var(
+      --cs-bubble-border-color,
+      var(--a)
+    );
+
+  --panel-bg:
+    var(
+      --cs-bubble-background-color,
+      var(--bg)
+    );
+
+
+  /* Ghost */
+
+  --ghost-fill:
+    var(--a);
+
+  --ghost-outline:
+    color-mix(
+      in srgb,
+      var(--a) 28%,
+      #05070d 72%
+    );
+
+  --ghost-outline-width:1.5px;
+
+  --ghost-eye:#dfdfdf;
+  --ghost-pupil:#1b1bdf;
+
+
+  /* Layout */
+
+  position:relative;
+
+  inline-size:fit-content;
+
+  min-inline-size:
+    min(
+      190px,
+      calc(100% - 8px)
+    );
+
+  max-inline-size:
+    min(
+      var(--cs-bubble-width,460px),
+      calc(100% - 8px)
+    );
+
+  min-block-size:86px;
+
+  margin:
+    2px
+    4px;
+
+  padding-block-start:calc(
+    11px +
+    var(
+      --cs-bubble-padding-top,
+      var(--cs-bubble-padding,0px)
+    )
+  );
+
+  padding-inline-end:calc(
+    14px +
+    var(
+      --cs-bubble-padding-right,
+      var(--cs-bubble-padding,0px)
+    )
+  );
+
+  padding-block-end:calc(
+    11px +
+    var(
+      --cs-bubble-padding-bottom,
+      var(--cs-bubble-padding,0px)
+    )
+  );
+
+  padding-inline-start:calc(
+    var(--character-column) +
+    var(
+      --cs-bubble-padding-left,
+      var(--cs-bubble-padding,0px)
+    )
+  );
+
+  background:transparent;
+
+  border:0;
+
+  box-shadow:none;
+
+  overflow:visible;
+
+  isolation:isolate;
+}
+
+
+/*//////////////PIXEL BORDER//////////////*/
+
+.cs-bubble::before{
+  content:"";
+
+  position:absolute;
+  z-index:0;
+
+  inset:0;
+
+  background:
+    var(
+      --cs-bubble-border-color,
+      var(--a)
+    );
+
+  clip-path:
+    var(--pixel-shell);
+
+  pointer-events:none;
+
+  animation:
+    csBorderGlitch
+    500ms
+    steps(1,end)
+    both;
+}
+
+
+/*//////////////PIXEL PANEL//////////////*/
+
+.cs-bubble::after{
+  content:"";
+
+  position:absolute;
+  z-index:1;
+
+  inset:
+    var(
+      --cs-bubble-border-width,
+      2px
+    );
+
+  background-color:
+    var(
+      --cs-bubble-background-color,
+      var(--bg)
+    );
+
+  background-image:
+    var(
+      --cs-bubble-background-gradient,
+      none
+    );
+
+  background-repeat:no-repeat;
+
+  clip-path:
+    var(--pixel-shell);
+
+  pointer-events:none;
+
+  animation:
+    csPanelGlitch
+    440ms
+    steps(1,end)
+    50ms
+    both;
+}
+
+
+/*//////////////FONT FALLBACK//////////////*/
+
+.cs-bubble:is(
+  [style*="--cs-username-font-family: 'Inter'"],
+  [style*="--cs-username-font-family:'Inter'"],
+  [style*='--cs-username-font-family: "Inter"'],
+  [style*='--cs-username-font-family:"Inter"'],
+  [style*="--cs-username-font-family: Inter"],
+  [style*="--cs-username-font-family:Inter"]
+){
+  --cs-username-font-family:
+    "Press Start 2P",
+    monospace !important;
+}
+
+.cs-bubble:is(
+  [style*="--cs-message-font-family: 'Inter'"],
+  [style*="--cs-message-font-family:'Inter'"],
+  [style*='--cs-message-font-family: "Inter"'],
+  [style*='--cs-message-font-family:"Inter"'],
+  [style*="--cs-message-font-family: Inter"],
+  [style*="--cs-message-font-family:Inter"]
+){
+  --cs-message-font-family:
+    "Press Start 2P",
+    monospace !important;
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  GHOST CUSTOMIZER
+//////////////////////////////////////////////////////////////*/
+
+
+/*//////////////AVATAR BACKGROUND -> GHOST FILL//////////////*/
+
+.cs-bubble[
+  style*="--cs-avatar-background-color"
+]:not(
+  [style*="--cs-avatar-background-color: transparent"]
+):not(
+  [style*="--cs-avatar-background-color:transparent"]
+):not(
+  [style*="--cs-avatar-background-color: #00000000"]
+):not(
+  [style*="--cs-avatar-background-color:#00000000"]
+):not(
+  [style*="--cs-avatar-background-color: rgba(0, 0, 0, 0)"]
+):not(
+  [style*="--cs-avatar-background-color:rgba(0, 0, 0, 0)"]
+):not(
+  [style*="--cs-avatar-background-color: rgba(0,0,0,0)"]
+):not(
+  [style*="--cs-avatar-background-color:rgba(0,0,0,0)"]
+){
+  --ghost-fill:
+    var(--cs-avatar-background-color);
+}
+
+
+/*//////////////AVATAR BORDER -> GHOST OUTLINE//////////////*/
+
+.cs-bubble[
+  style*="--cs-avatar-border-color"
+]:not(
+  [style*="--cs-avatar-border-color: transparent"]
+):not(
+  [style*="--cs-avatar-border-color:transparent"]
+):not(
+  [style*="--cs-avatar-border-color: #00000000"]
+):not(
+  [style*="--cs-avatar-border-color:#00000000"]
+):not(
+  [style*="--cs-avatar-border-color: rgba(0, 0, 0, 0)"]
+):not(
+  [style*="--cs-avatar-border-color:rgba(0, 0, 0, 0)"]
+):not(
+  [style*="--cs-avatar-border-color: rgba(0,0,0,0)"]
+):not(
+  [style*="--cs-avatar-border-color:rgba(0,0,0,0)"]
+){
+  --ghost-outline:
+    var(--cs-avatar-border-color);
+}
+
+
+/*//////////////AVATAR BORDER WIDTH//////////////*/
+
+.cs-bubble[
+  style*="--cs-avatar-border-width"
+]:not(
+  [style*="--cs-avatar-border-width: 0px"]
+):not(
+  [style*="--cs-avatar-border-width:0px"]
+){
+  --ghost-outline-width:
+    var(--cs-avatar-border-width);
+}
+
+
+/*//////////////NATIVE AVATAR//////////////*/
+
+.cs-avatar{
+  display:none;
+}
+
+
+/*//////////////CHARACTER//////////////*/
+
+.cs-character{
+  position:absolute;
+  z-index:5;
+
+  inset-inline-start:
+    var(--character-inset);
+
+  inset-block-start:50%;
+
+  inline-size:
+    var(--ghost-size);
+
+  block-size:
+    var(--ghost-size);
+
+  display:grid;
+
+  place-items:center;
+
+  translate:
+    0
+    -50%;
+
+  overflow:visible;
+
+  pointer-events:none;
+
+  animation:
+    csGhostGlitch
+    460ms
+    steps(1,end)
+    100ms
+    both;
+}
+
+
+/*//////////////GHOST//////////////*/
+
+.cs-ghost{
+  display:block;
+
+  inline-size:
+    var(--ghost-size);
+
+  block-size:
+    var(--ghost-size);
+
+  overflow:visible;
+
+  shape-rendering:crispEdges;
+
+  transform:
+    scaleX(1);
+
+  transform-origin:
+    center center;
+}
+
+
+/*//////////////GHOST BODY//////////////*/
+
+.cs-ghost-body{
+  fill:
+    var(--ghost-fill);
+
+  stroke:
+    var(--ghost-outline);
+
+  stroke-width:
+    var(--ghost-outline-width);
+
+  stroke-linecap:square;
+  stroke-linejoin:miter;
+
+  vector-effect:
+    non-scaling-stroke;
+
+  paint-order:
+    stroke
+    fill;
+}
+
+.cs-ghost-eye{
+  fill:
+    var(--ghost-eye);
+}
+
+.cs-ghost-pupil{
+  fill:
+    var(--ghost-pupil);
+}
+
+
+/*//////////////GHOST DIVIDER//////////////*/
+
+.cs-bubble:not(.cs-event)
+.cs-character::after{
+  content:"";
+
+  position:absolute;
+
+  inset-block:5px;
+  inset-inline-end:-7px;
+
+  inline-size:2px;
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      var(--shell-accent) 0 5px,
+      transparent 5px 9px
+    );
+
+  opacity:.28;
+
+  animation:
+    csDividerGlitch
+    360ms
+    steps(1,end)
+    340ms
+    both;
+}
+
+
+/*//////////////HEADER//////////////*/
+
+.cs-header{
+  position:relative;
+  z-index:3;
+
+  display:flex;
+
+  align-items:center;
+
+  inline-size:100%;
+
+  min-inline-size:0;
+
+  margin-block-end:6px;
+}
+
+.cs-bubble.cs-username-position-inline
+.cs-header{
+  display:none;
+}
+
+
+/*//////////////USER//////////////*/
+
+.cs-user,
+.cs-user--inline{
+  position:relative;
+  z-index:3;
+
+  min-inline-size:0;
+
+  align-items:center;
+
+  gap:4px;
+
+  line-height:1;
+
+  background:transparent;
+
+  border:0;
+
+  box-shadow:none;
+}
+
+
+/*//////////////NO EXTRA DOT//////////////*/
+
+.cs-user::before,
+.cs-user--inline::before{
+  content:none;
+
+  display:none;
+}
+
+
+/*//////////////INLINE USER//////////////*/
+
+.cs-user--inline{
+  animation-name:
+    var(
+      --cs-username-animation,
+      csUsernameGlitch
+    );
+
+  animation-duration:
+    var(
+      --cs-username-animation-duration,
+      420ms
+    );
+
+  animation-delay:
+    var(
+      --cs-username-animation-delay,
+      280ms
+    );
+
+  animation-timing-function:
+    var(
+      --cs-username-animation-timing-function,
+      steps(1,end)
+    );
+
+  animation-fill-mode:both;
+}
+
+
+/*//////////////USERNAME//////////////*/
+
+.cs-username,
+.cs-username--inline{
+  position:relative;
+
+  display:inline-flex;
+
+  align-items:center;
+
+  min-inline-size:0;
+
+  max-inline-size:100%;
+
+  min-block-size:
+    calc(
+      var(--cs-username-font-size,12px) + 2px
+    );
+
+  overflow:hidden;
+
+  line-height:1;
+
+  letter-spacing:.045em;
+
+  text-overflow:ellipsis;
+
+  white-space:nowrap;
+
+  text-transform:uppercase;
+}
+
+
+/*//////////////PRONOUNS//////////////*/
+
+.cs-pronouns{
+  margin-inline-end:5px;
+
+  font-size:.68em;
+
+  line-height:1;
+
+  opacity:.7;
+}
+
+
+/*//////////////BADGES//////////////*/
+
+.cs-badges,
+.cs-badges--inline{
+  position:relative;
+  z-index:3;
+
+  align-self:center;
+  align-items:center;
+
+  block-size:
+    calc(
+      var(--cs-username-font-size,12px) + 2px
+    );
+
+  gap:3px;
+
+  line-height:0;
+
+  vertical-align:middle;
+}
+
+.cs-badges--inline{
+  margin-inline-end:3px;
+}
+
+.cs-badges img,
+.cs-badges svg,
+.cs-badges--inline img,
+.cs-badges--inline svg{
+  display:block;
+
+  flex:0 0 auto;
+
+  inline-size:
+    calc(
+      var(--cs-username-font-size,12px) + 1px
+    );
+
+  block-size:
+    calc(
+      var(--cs-username-font-size,12px) + 1px
+    );
+
+  margin:0;
+  padding:0;
+
+  object-fit:contain;
+
+  vertical-align:middle;
+
+  animation:
+    csBadgeGlitch
+    380ms
+    steps(1,end)
+    220ms
+    both;
+}
+
+
+/*//////////////CONTENT//////////////*/
+
+.cs-content{
+  position:relative;
+  z-index:3;
+
+  inline-size:100%;
+
+  min-inline-size:0;
+}
+
+
+/*//////////////CONTENT DIVIDER//////////////*/
+
+.cs-bubble:not(
+  .cs-username-position-inline,
+  .cs-event
+)
+.cs-content::before{
+  content:"";
+
+  display:block;
+
+  inline-size:100%;
+  block-size:2px;
+
+  margin-block-end:7px;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--shell-accent) 0 9px,
+      transparent 9px 13px
+    );
+
+  opacity:.27;
+
+  animation:
+    csDividerGlitch
+    380ms
+    steps(1,end)
+    410ms
+    both;
+}
+
+
+/*//////////////MESSAGE//////////////*/
+
+.cs-message{
+  position:relative;
+  z-index:3;
+
+  inline-size:100%;
+
+  min-inline-size:0;
+  max-inline-size:100%;
+
+  line-height:1.5;
+
+  letter-spacing:.01em;
+
+  white-space:normal;
+
+  overflow-wrap:anywhere;
+
+  word-break:normal;
+
+  background:transparent;
+
+  border:0;
+
+  box-shadow:none;
+}
+
+.cs-message__track{
+  display:block;
+
+  min-inline-size:0;
+
+  max-inline-size:100%;
+
+  margin:0;
+
+  font-family:
+    var(
+      --cs-message-font-family,
+      "Press Start 2P"
+    ),
+    monospace;
+
+  white-space:normal;
+
+  overflow-wrap:anywhere;
+
+  word-break:normal;
+}
+
+
+/*//////////////INLINE MODE//////////////*/
+
+.cs-bubble.cs-username-position-inline
+.cs-content{
+  display:block;
+
+  line-height:1.5;
+}
+
+.cs-bubble.cs-username-position-inline
+.cs-user--inline{
+  align-items:center;
+
+  margin-inline-end:6px;
+
+  vertical-align:middle;
+}
+
+.cs-bubble.cs-username-position-inline
+.cs-message{
+  inline-size:auto;
+}
+
+.cs-bubble.cs-username-position-inline
+.cs-message__track{
+  display:inline;
+}
+
+
+/*//////////////RTL//////////////*/
+
+.cs-bubble.cs-direction-rtl{
+  padding-inline-start:calc(
+    14px +
+    var(
+      --cs-bubble-padding-left,
+      var(--cs-bubble-padding,0px)
+    )
+  );
+
+  padding-inline-end:calc(
+    var(--character-column) +
+    var(
+      --cs-bubble-padding-right,
+      var(--cs-bubble-padding,0px)
+    )
+  );
+
+  --cs-username-animation:
+    csUsernameGlitchRTL;
+
+  --cs-message-animation:
+    csMessageGlitchRTL;
+}
+
+
+/*//////////////NORMAL RTL GHOST//////////////*/
+
+.cs-bubble.cs-direction-rtl:not(
+  .cs-event,
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+)
+.cs-ghost{
+  transform:
+    scaleX(-1);
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  SPECIAL ROLES
+//////////////////////////////////////////////////////////////*/
+
+
+/*
+  SUB
+  VIP
+  MODERATOR
+  BROADCASTER
+
+  verwenden jetzt alle exakt denselben Reveal.
+*/
+
+
+/*//////////////ROLE TIMING//////////////*/
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event){
+  --role-run-duration:850ms;
+
+  --role-border-delay:850ms;
+  --role-panel-delay:880ms;
+
+  --role-content-delay:920ms;
+
+  --role-badge-delay:970ms;
+  --role-user-delay:960ms;
+
+  --role-divider-delay:1010ms;
+
+  --role-message-delay:1080ms;
+
+
+  --cs-username-animation:
+    csUsernameGlitch;
+
+  --cs-username-animation-delay:
+    var(--role-user-delay);
+
+  --cs-message-animation:
+    csMessageGlitch;
+
+  --cs-message-animation-delay:
+    var(--role-message-delay);
+}
+
+
+/*//////////////ROLE BORDER//////////////*/
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)::before{
+  animation:
+    csBorderGlitch
+    430ms
+    steps(1,end)
+    var(--role-border-delay)
+    both;
+}
+
+
+/*//////////////ROLE PANEL//////////////*/
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)::after{
+  animation:
+    csPanelGlitch
+    400ms
+    steps(1,end)
+    var(--role-panel-delay)
+    both;
+}
+
+
+/*//////////////ROLE CONTENT//////////////*/
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)
+.cs-header,
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)
+.cs-content{
+  visibility:hidden;
+
+  animation:
+    csRoleContentOn
+    1ms
+    step-end
+    var(--role-content-delay)
+    both;
+}
+
+
+/*//////////////ROLE BADGES//////////////*/
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)
+.cs-badges img,
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)
+.cs-badges svg,
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)
+.cs-badges--inline img,
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)
+.cs-badges--inline svg{
+  animation-delay:
+    var(--role-badge-delay);
+}
+
+
+/*//////////////ROLE DIVIDER//////////////*/
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)
+.cs-character::after{
+  visibility:hidden;
+
+  animation:
+    csRoleDividerOn
+    1ms
+    step-end
+    var(--role-divider-delay)
+    both;
+}
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(
+  .cs-event,
+  .cs-username-position-inline
+)
+.cs-content::before{
+  animation:
+    csDividerGlitch
+    380ms
+    steps(1,end)
+    var(--role-divider-delay)
+    both;
+}
+
+
+/*//////////////ROLE GHOST LTR//////////////*/
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(
+  .cs-event,
+  .cs-direction-rtl
+)
+.cs-character{
+  inset-inline-start:auto;
+
+  left:
+    calc(
+      100% -
+      var(--ghost-size) -
+      var(--character-inset)
+    );
+
+  animation:
+    csRoleGhostRun
+    var(--role-run-duration)
+    steps(1,end)
+    both;
+}
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(
+  .cs-event,
+  .cs-direction-rtl
+)
+.cs-ghost{
+  animation:
+    csRoleGhostFacing
+    var(--role-run-duration)
+    steps(1,end)
+    both;
+}
+
+
+/*//////////////ROLE GHOST RTL//////////////*/
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+).cs-direction-rtl:not(.cs-event)
+.cs-character{
+  inset-inline-start:auto;
+
+  left:auto;
+
+  right:
+    calc(
+      100% -
+      var(--ghost-size) -
+      var(--character-inset)
+    );
+
+  animation:
+    csRoleGhostRunRTL
+    var(--role-run-duration)
+    steps(1,end)
+    both;
+}
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+).cs-direction-rtl:not(.cs-event)
+.cs-ghost{
+  animation:
+    csRoleGhostFacingRTL
+    var(--role-run-duration)
+    steps(1,end)
+    both;
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  EVENTS
+//////////////////////////////////////////////////////////////*/
+
+
+/*//////////////EVENT BASE//////////////*/
+
+.cs-bubble.cs-event{
+  --event-ghost-space:13px;
+
+  --event-strip-height:
+    calc(
+      var(--ghost-size) +
+      var(--event-ghost-space) +
+      var(--event-ghost-space)
+    );
+
+
+  position:relative;
+
+  display:flex;
+  flex-direction:column;
+
+  align-items:stretch;
+
+
+  /* Responsive Width */
+
+  inline-size:
+    min(
+      380px,
+      calc(100% - 8px)
+    );
+
+  min-inline-size:0;
+
+  max-inline-size:
+    calc(100% - 8px);
+
+
+  /*
+    Initial exakt:
+
+    Ghost
+    + gleicher Abstand oben
+    + gleicher Abstand unten
+  */
+
+  min-block-size:
+    var(--event-strip-height);
+
+  padding:0;
+
+  overflow:hidden;
+}
+
+
+/*//////////////EVENT BORDER//////////////*/
+
+.cs-bubble.cs-event::before{
+  animation:
+    csEventBorderGlitch
+    1900ms
+    steps(1,end)
+    both;
+}
+
+
+/*//////////////EVENT PANEL//////////////*/
+
+.cs-bubble.cs-event::after{
+  animation:
+    csEventPanelGlitch
+    1900ms
+    steps(1,end)
+    both;
+}
+
+
+/*//////////////EVENT HEADER//////////////*/
+
+.cs-bubble.cs-event
+.cs-header{
+  display:none;
+}
+
+
+/*//////////////EVENT CHARACTER//////////////*/
+
+.cs-bubble.cs-event
+.cs-character{
+  position:absolute;
+
+  inset:auto;
+
+  top:
+    var(--event-ghost-space);
+
+  left:
+    calc(
+      100% -
+      var(--event-ghost-space) -
+      var(--ghost-size)
+    );
+
+  inline-size:
+    var(--ghost-size);
+
+  block-size:
+    var(--ghost-size);
+
+  translate:
+    0
+    0;
+
+  animation:
+    csEventGhostTravel
+    1100ms
+    steps(1,end)
+    100ms
+    both;
+}
+
+
+/*//////////////EVENT GHOST//////////////*/
+
+.cs-bubble.cs-event
+.cs-ghost{
+  inline-size:
+    var(--ghost-size);
+
+  block-size:
+    var(--ghost-size);
+
+  animation:
+    csEventGhostFacing
+    1100ms
+    steps(1,end)
+    100ms
+    both;
+}
+
+
+/*//////////////EVENT RTL//////////////*/
+
+.cs-bubble.cs-event.cs-direction-rtl
+.cs-ghost{
+  animation-name:
+    csEventGhostFacingRTL;
+}
+
+
+/*//////////////EVENT CONTENT//////////////*/
+
+.cs-bubble.cs-event
+.cs-content{
+  position:relative;
+  z-index:3;
+
+  flex:
+    0
+    0
+    auto;
+
+  inline-size:100%;
+
+  min-inline-size:0;
+
+  max-block-size:0;
+
+  margin-block-start:
+    var(--event-strip-height);
+
+  padding-inline:
+    clamp(
+      8px,
+      4vw,
+      16px
+    );
+
+  overflow:hidden;
+
+  text-align:center;
+
+  animation:
+    csEventContentExpand
+    560ms
+    steps(7,end)
+    1200ms
+    both;
+}
+
+
+/*//////////////EVENT USER//////////////*/
+
+.cs-bubble.cs-event
+.cs-user--inline{
+  display:flex;
+
+  justify-content:center;
+  align-items:center;
+
+  inline-size:fit-content;
+
+  max-inline-size:100%;
+
+  margin:
+    8px
+    auto
+    0;
+
+  text-align:center;
+
+  animation:
+    csEventUsernameGlitch
+    420ms
+    steps(1,end)
+    1280ms
+    both;
+}
+
+.cs-bubble.cs-event
+.cs-badges,
+.cs-bubble.cs-event
+.cs-badges--inline,
+.cs-bubble.cs-event
+.cs-pronouns{
+  display:none;
+}
+
+.cs-bubble.cs-event
+.cs-username--inline{
+  display:inline-flex;
+
+  justify-content:center;
+  align-items:center;
+
+  max-inline-size:100%;
+
+  overflow:hidden;
+
+  line-height:1;
+
+  text-align:center;
+
+  text-overflow:ellipsis;
+
+  white-space:nowrap;
+}
+
+
+/*//////////////EVENT MESSAGE//////////////*/
+
+.cs-bubble.cs-event
+.cs-message{
+  display:flex;
+
+  justify-content:center;
+  align-items:center;
+
+  inline-size:100%;
+
+  min-inline-size:0;
+  max-inline-size:100%;
+
+  margin:
+    8px
+    0
+    14px;
+
+  text-align:center;
+
+  animation:
+    csEventMessageGlitch
+    480ms
+    steps(1,end)
+    1420ms
+    both;
+}
+
+.cs-bubble.cs-event
+.cs-message__track{
+  inline-size:100%;
+
+  max-inline-size:100%;
+
+  text-align:center;
+
+  overflow-wrap:anywhere;
+}
+
+
+/*//////////////FULL WIDTH//////////////*/
+
+.cs-chat.cs-full-width
+.cs-bubble{
+  inline-size:
+    calc(100% - 8px);
+
+  max-inline-size:
+    calc(100% - 8px);
+
+  min-inline-size:0;
+}
+
+.cs-chat.cs-full-width
+.cs-bubble
+.cs-content{
+  inline-size:100%;
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  NORMAL GLITCH ANIMATIONS
+//////////////////////////////////////////////////////////////*/
+
+
+/*//////////////BORDER//////////////*/
+
+@keyframes csBorderGlitch{
+  0%{
+    visibility:hidden;
+
+    transform:
+      translateX(-8px);
+  }
+
+  8%{
+    visibility:visible;
+
+    transform:
+      translateX(5px);
+
+    filter:
+      drop-shadow(
+        -3px 0 0 #ff2da6
+      )
+      drop-shadow(
+        3px 0 0 #23dfff
+      );
+  }
+
+  16%{
+    visibility:hidden;
+  }
+
+  24%{
+    visibility:visible;
+
+    transform:
+      translateX(-4px);
+
+    filter:none;
+  }
+
+  32%{
+    transform:
+      translateX(4px);
+  }
+
+  40%{
+    visibility:hidden;
+  }
+
+  48%{
+    visibility:visible;
+
+    transform:
+      translateX(-2px);
+
+    filter:
+      drop-shadow(
+        2px 0 0 #23dfff
+      );
+  }
+
+  58%{
+    transform:
+      translateX(2px);
+  }
+
+  68%{
+    transform:
+      translateX(-1px);
+
+    filter:none;
+  }
+
+  80%{
+    transform:
+      translateX(1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    transform:none;
+
+    filter:none;
+  }
+}
+
+
+/*//////////////PANEL//////////////*/
+
+@keyframes csPanelGlitch{
+  0%{
+    visibility:hidden;
+
+    transform:
+      translateX(6px);
+  }
+
+  12%{
+    visibility:visible;
+
+    transform:
+      translateX(-4px);
+  }
+
+  21%{
+    visibility:hidden;
+  }
+
+  30%{
+    visibility:visible;
+
+    transform:
+      translateX(3px);
+  }
+
+  41%{
+    transform:
+      translateX(-2px);
+  }
+
+  51%{
+    visibility:hidden;
+  }
+
+  59%{
+    visibility:visible;
+
+    transform:
+      translateX(2px);
+  }
+
+  72%{
+    transform:
+      translateX(-1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    transform:none;
+  }
+}
+
+
+/*//////////////NORMAL GHOST//////////////*/
+
+@keyframes csGhostGlitch{
+  0%{
+    visibility:hidden;
+
+    translate:
+      -8px
+      -50%;
+  }
+
+  10%{
+    visibility:visible;
+
+    translate:
+      5px
+      -50%;
+  }
+
+  19%{
+    visibility:hidden;
+  }
+
+  27%{
+    visibility:visible;
+
+    translate:
+      -4px
+      -50%;
+  }
+
+  36%{
+    translate:
+      4px
+      -50%;
+  }
+
+  44%{
+    visibility:hidden;
+  }
+
+  52%{
+    visibility:visible;
+
+    translate:
+      -2px
+      -50%;
+  }
+
+  63%{
+    translate:
+      2px
+      -50%;
+  }
+
+  75%{
+    translate:
+      -1px
+      -50%;
+  }
+
+  100%{
+    visibility:visible;
+
+    translate:
+      0
+      -50%;
+  }
+}
+
+
+/*//////////////BADGE//////////////*/
+
+@keyframes csBadgeGlitch{
+  0%{
+    visibility:hidden;
+
+    transform:
+      translateX(-4px);
+  }
+
+  14%{
+    visibility:visible;
+
+    transform:
+      translateX(3px);
+  }
+
+  25%{
+    visibility:hidden;
+  }
+
+  36%{
+    visibility:visible;
+
+    transform:
+      translateX(-2px);
+  }
+
+  49%{
+    transform:
+      translateX(2px);
+  }
+
+  61%{
+    visibility:hidden;
+  }
+
+  70%{
+    visibility:visible;
+
+    transform:
+      translateX(-1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    transform:none;
+  }
+}
+
+
+/*//////////////USERNAME//////////////*/
+
+@keyframes csUsernameGlitch{
+  0%{
+    visibility:hidden;
+
+    clip-path:
+      inset(0 100% 0 0);
+
+    transform:
+      translateX(-7px);
+  }
+
+  12%{
+    visibility:visible;
+
+    clip-path:
+      inset(0 64% 0 0);
+
+    transform:
+      translateX(4px);
+  }
+
+  22%{
+    visibility:hidden;
+  }
+
+  31%{
+    visibility:visible;
+
+    clip-path:
+      inset(0 34% 0 0);
+
+    transform:
+      translateX(-3px);
+  }
+
+  42%{
+    clip-path:
+      inset(0 14% 0 0);
+
+    transform:
+      translateX(3px);
+  }
+
+  52%{
+    visibility:hidden;
+  }
+
+  61%{
+    visibility:visible;
+
+    clip-path:
+      inset(0 4% 0 0);
+
+    transform:
+      translateX(-1px);
+  }
+
+  75%{
+    clip-path:
+      inset(0);
+
+    transform:
+      translateX(1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    clip-path:
+      inset(0);
+
+    transform:none;
+  }
+}
+
+
+/*//////////////USERNAME RTL//////////////*/
+
+@keyframes csUsernameGlitchRTL{
+  0%{
+    visibility:hidden;
+
+    clip-path:
+      inset(0 0 0 100%);
+
+    transform:
+      translateX(7px);
+  }
+
+  12%{
+    visibility:visible;
+
+    clip-path:
+      inset(0 0 0 64%);
+
+    transform:
+      translateX(-4px);
+  }
+
+  22%{
+    visibility:hidden;
+  }
+
+  31%{
+    visibility:visible;
+
+    clip-path:
+      inset(0 0 0 34%);
+
+    transform:
+      translateX(3px);
+  }
+
+  42%{
+    clip-path:
+      inset(0 0 0 14%);
+
+    transform:
+      translateX(-3px);
+  }
+
+  52%{
+    visibility:hidden;
+  }
+
+  61%{
+    visibility:visible;
+
+    clip-path:
+      inset(0 0 0 4%);
+
+    transform:
+      translateX(1px);
+  }
+
+  75%{
+    clip-path:
+      inset(0);
+
+    transform:
+      translateX(-1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    clip-path:
+      inset(0);
+
+    transform:none;
+  }
+}
+
+
+/*//////////////MESSAGE//////////////*/
+
+@keyframes csMessageGlitch{
+  0%{
+    visibility:hidden;
+
+    clip-path:
+      inset(0 100% 0 0);
+
+    transform:
+      translateX(-7px);
+  }
+
+  11%{
+    visibility:visible;
+
+    clip-path:
+      inset(0 74% 0 0);
+
+    transform:
+      translateX(5px);
+  }
+
+  20%{
+    visibility:hidden;
+  }
+
+  29%{
+    visibility:visible;
+
+    clip-path:
+      inset(0 52% 0 0);
+
+    transform:
+      translateX(-4px);
+  }
+
+  38%{
+    clip-path:
+      inset(0 31% 0 0);
+
+    transform:
+      translateX(3px);
+  }
+
+  47%{
+    visibility:hidden;
+  }
+
+  55%{
+    visibility:visible;
+
+    clip-path:
+      inset(0 15% 0 0);
+
+    transform:
+      translateX(-2px);
+  }
+
+  66%{
+    clip-path:
+      inset(0 5% 0 0);
+
+    transform:
+      translateX(2px);
+  }
+
+  76%{
+    visibility:hidden;
+  }
+
+  83%{
+    visibility:visible;
+
+    clip-path:
+      inset(0);
+
+    transform:
+      translateX(-1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    clip-path:
+      inset(0);
+
+    transform:none;
+  }
+}
+
+
+/*//////////////MESSAGE RTL//////////////*/
+
+@keyframes csMessageGlitchRTL{
+  0%{
+    visibility:hidden;
+
+    clip-path:
+      inset(0 0 0 100%);
+
+    transform:
+      translateX(7px);
+  }
+
+  11%{
+    visibility:visible;
+
+    clip-path:
+      inset(0 0 0 74%);
+
+    transform:
+      translateX(-5px);
+  }
+
+  20%{
+    visibility:hidden;
+  }
+
+  29%{
+    visibility:visible;
+
+    clip-path:
+      inset(0 0 0 52%);
+
+    transform:
+      translateX(4px);
+  }
+
+  38%{
+    clip-path:
+      inset(0 0 0 31%);
+
+    transform:
+      translateX(-3px);
+  }
+
+  47%{
+    visibility:hidden;
+  }
+
+  55%{
+    visibility:visible;
+
+    clip-path:
+      inset(0 0 0 15%);
+
+    transform:
+      translateX(2px);
+  }
+
+  66%{
+    clip-path:
+      inset(0 0 0 5%);
+
+    transform:
+      translateX(-2px);
+  }
+
+  76%{
+    visibility:hidden;
+  }
+
+  83%{
+    visibility:visible;
+
+    clip-path:
+      inset(0);
+
+    transform:
+      translateX(1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    clip-path:
+      inset(0);
+
+    transform:none;
+  }
+}
+
+
+/*//////////////DIVIDER//////////////*/
+
+@keyframes csDividerGlitch{
+  0%{
+    visibility:hidden;
+
+    transform:
+      scaleX(.2);
+  }
+
+  16%{
+    visibility:visible;
+
+    transform:
+      scaleX(.55);
+  }
+
+  27%{
+    visibility:hidden;
+  }
+
+  38%{
+    visibility:visible;
+
+    transform:
+      scaleX(.8);
+  }
+
+  50%{
+    transform:
+      scaleX(.45);
+  }
+
+  62%{
+    visibility:hidden;
+  }
+
+  71%{
+    visibility:visible;
+
+    transform:
+      scaleX(1);
+  }
+
+  82%{
+    transform:
+      scaleX(.86);
+  }
+
+  100%{
+    visibility:visible;
+
+    transform:
+      scaleX(1);
+  }
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  SPECIAL ROLE ANIMATIONS
+//////////////////////////////////////////////////////////////*/
+
+
+/*//////////////ROLE CONTENT ON//////////////*/
+
+@keyframes csRoleContentOn{
+  from{
+    visibility:hidden;
+  }
+
+  to{
+    visibility:visible;
+  }
+}
+
+
+/*//////////////ROLE DIVIDER ON//////////////*/
+
+@keyframes csRoleDividerOn{
+  from{
+    visibility:hidden;
+  }
+
+  to{
+    visibility:visible;
+  }
+}
+
+
+/*//////////////ROLE GHOST RUN//////////////*/
+
+@keyframes csRoleGhostRun{
+  /*
+    Start rechts.
+  */
+
+  0%{
+    left:
+      calc(
+        100% -
+        var(--ghost-size) -
+        var(--character-inset)
+      );
+
+    translate:
+      0
+      -50%;
+  }
+
+
+  /*
+    Pixeliger Lauf nach links.
+  */
+
+  10%{
+    left:82%;
+  }
+
+  20%{
+    left:72%;
+  }
+
+  30%{
+    left:61%;
+  }
+
+  40%{
+    left:51%;
+  }
+
+  50%{
+    left:41%;
+  }
+
+  60%{
+    left:31%;
+  }
+
+  70%{
+    left:22%;
+  }
+
+  80%{
+    left:14%;
+  }
+
+
+  /*
+    Normaler Character Slot.
+  */
+
+  90%,
+  100%{
+    left:
+      var(--character-inset);
+
+    translate:
+      0
+      -50%;
+  }
+}
+
+
+/*//////////////ROLE FACING//////////////*/
+
+@keyframes csRoleGhostFacing{
+  /*
+    Während des Laufs:
+    nach links schauen.
+  */
+
+  0%,
+  89%{
+    transform:
+      scaleX(-1);
+  }
+
+
+  /*
+    Finaler Zustand:
+    normale Richtung.
+  */
+
+  90%,
+  100%{
+    transform:
+      scaleX(1);
+  }
+}
+
+
+/*//////////////ROLE GHOST RUN RTL//////////////*/
+
+@keyframes csRoleGhostRunRTL{
+  /*
+    RTL beginnt physisch links.
+  */
+
+  0%{
+    right:
+      calc(
+        100% -
+        var(--ghost-size) -
+        var(--character-inset)
+      );
+
+    translate:
+      0
+      -50%;
+  }
+
+  10%{
+    right:82%;
+  }
+
+  20%{
+    right:72%;
+  }
+
+  30%{
+    right:61%;
+  }
+
+  40%{
+    right:51%;
+  }
+
+  50%{
+    right:41%;
+  }
+
+  60%{
+    right:31%;
+  }
+
+  70%{
+    right:22%;
+  }
+
+  80%{
+    right:14%;
+  }
+
+  90%,
+  100%{
+    right:
+      var(--character-inset);
+
+    translate:
+      0
+      -50%;
+  }
+}
+
+
+/*//////////////ROLE FACING RTL//////////////*/
+
+@keyframes csRoleGhostFacingRTL{
+  /*
+    Bewegung nach rechts.
+  */
+
+  0%,
+  89%{
+    transform:
+      scaleX(1);
+  }
+
+
+  /*
+    Final RTL:
+    Ghost schaut nach links.
+  */
+
+  90%,
+  100%{
+    transform:
+      scaleX(-1);
+  }
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  EVENT ANIMATIONS
+//////////////////////////////////////////////////////////////*/
+
+
+/*//////////////EVENT CONTENT EXPANSION//////////////*/
+
+@keyframes csEventContentExpand{
+  0%{
+    max-block-size:0;
+  }
+
+  14%{
+    max-block-size:14px;
+  }
+
+  28%{
+    max-block-size:28px;
+  }
+
+  42%{
+    max-block-size:44px;
+  }
+
+  57%{
+    max-block-size:60px;
+  }
+
+  71%{
+    max-block-size:82px;
+  }
+
+  85%{
+    max-block-size:120px;
+  }
+
+  100%{
+    max-block-size:600px;
+  }
+}
+
+
+/*//////////////EVENT GHOST TRAVEL//////////////*/
+
+@keyframes csEventGhostTravel{
+  /*
+    Rechts -> links.
+  */
+
+  0%{
+    left:
+      calc(
+        100% -
+        var(--event-ghost-space) -
+        var(--ghost-size)
+      );
+
+    visibility:visible;
+  }
+
+  7%{
+    left:80%;
+
+    visibility:hidden;
+  }
+
+  13%{
+    left:70%;
+
+    visibility:visible;
+  }
+
+  20%{
+    left:58%;
+
+    visibility:visible;
+  }
+
+  27%{
+    left:46%;
+
+    visibility:hidden;
+  }
+
+  34%{
+    left:34%;
+
+    visibility:visible;
+  }
+
+  41%{
+    left:22%;
+
+    visibility:visible;
+  }
+
+  47%{
+    left:
+      var(--event-ghost-space);
+
+    visibility:hidden;
+  }
+
+
+  /*
+    Links.
+  */
+
+  52%{
+    left:
+      var(--event-ghost-space);
+
+    visibility:visible;
+  }
+
+  57%{
+    left:
+      var(--event-ghost-space);
+
+    visibility:hidden;
+  }
+
+
+  /*
+    Zur Mitte.
+  */
+
+  63%{
+    left:20%;
+
+    visibility:visible;
+  }
+
+  70%{
+    left:29%;
+
+    visibility:visible;
+  }
+
+  77%{
+    left:37%;
+
+    visibility:hidden;
+  }
+
+  84%{
+    left:43%;
+
+    visibility:visible;
+  }
+
+  91%{
+    left:
+      calc(
+        50% -
+        var(--ghost-half)
+      );
+
+    visibility:hidden;
+  }
+
+  95%,
+  100%{
+    left:
+      calc(
+        50% -
+        var(--ghost-half)
+      );
+
+    visibility:visible;
+  }
+}
+
+
+/*//////////////EVENT FACING//////////////*/
+
+@keyframes csEventGhostFacing{
+  0%,
+  57%{
+    transform:
+      scaleX(-1);
+  }
+
+  58%,
+  100%{
+    transform:
+      scaleX(1);
+  }
+}
+
+
+/*//////////////EVENT FACING RTL//////////////*/
+
+@keyframes csEventGhostFacingRTL{
+  0%,
+  57%{
+    transform:
+      scaleX(-1);
+  }
+
+  58%,
+  94%{
+    transform:
+      scaleX(1);
+  }
+
+  95%,
+  100%{
+    transform:
+      scaleX(-1);
+  }
+}
+
+
+/*//////////////EVENT BORDER//////////////*/
+
+@keyframes csEventBorderGlitch{
+  0%{
+    visibility:hidden;
+
+    transform:
+      translateX(-8px);
+  }
+
+  5%{
+    visibility:visible;
+
+    transform:
+      translateX(5px);
+
+    filter:
+      drop-shadow(
+        -3px 0 0 #ff2da6
+      )
+      drop-shadow(
+        3px 0 0 #23dfff
+      );
+  }
+
+  10%{
+    visibility:hidden;
+  }
+
+  14%{
+    visibility:visible;
+
+    transform:
+      translateX(-4px);
+
+    filter:none;
+  }
+
+  20%{
+    transform:
+      translateX(3px);
+  }
+
+  25%{
+    visibility:hidden;
+  }
+
+  29%,
+  63%{
+    visibility:visible;
+
+    transform:none;
+
+    filter:none;
+  }
+
+  67%{
+    transform:
+      translateX(4px);
+  }
+
+  70%{
+    visibility:hidden;
+  }
+
+  73%{
+    visibility:visible;
+
+    transform:
+      translateX(-3px);
+
+    filter:
+      drop-shadow(
+        -2px 0 0 #ff2da6
+      )
+      drop-shadow(
+        2px 0 0 #23dfff
+      );
+  }
+
+  77%{
+    transform:
+      translateX(2px);
+  }
+
+  81%{
+    visibility:hidden;
+  }
+
+  84%{
+    visibility:visible;
+
+    transform:
+      translateX(-1px);
+
+    filter:none;
+  }
+
+  90%{
+    transform:
+      translateX(1px);
+  }
+
+  95%,
+  100%{
+    visibility:visible;
+
+    transform:none;
+
+    filter:none;
+  }
+}
+
+
+/*//////////////EVENT PANEL//////////////*/
+
+@keyframes csEventPanelGlitch{
+  0%{
+    visibility:hidden;
+
+    transform:
+      translateX(5px);
+  }
+
+  7%{
+    visibility:visible;
+
+    transform:
+      translateX(-3px);
+  }
+
+  12%{
+    visibility:hidden;
+  }
+
+  17%{
+    visibility:visible;
+
+    transform:
+      translateX(3px);
+  }
+
+  23%{
+    transform:none;
+  }
+
+  24%,
+  64%{
+    visibility:visible;
+
+    transform:none;
+  }
+
+  68%{
+    transform:
+      translateX(-3px);
+  }
+
+  72%{
+    visibility:hidden;
+  }
+
+  75%{
+    visibility:visible;
+
+    transform:
+      translateX(2px);
+  }
+
+  80%{
+    transform:
+      translateX(-1px);
+  }
+
+  84%{
+    visibility:hidden;
+  }
+
+  87%{
+    visibility:visible;
+  }
+
+  100%{
+    visibility:visible;
+
+    transform:none;
+  }
+}
+
+
+/*//////////////EVENT USERNAME//////////////*/
+
+@keyframes csEventUsernameGlitch{
+  0%{
+    visibility:hidden;
+
+    clip-path:
+      inset(
+        0
+        50%
+        0
+        50%
+      );
+
+    transform:
+      translateX(-5px);
+  }
+
+  14%{
+    visibility:visible;
+
+    clip-path:
+      inset(
+        0
+        38%
+        0
+        38%
+      );
+
+    transform:
+      translateX(5px);
+  }
+
+  24%{
+    visibility:hidden;
+  }
+
+  34%{
+    visibility:visible;
+
+    clip-path:
+      inset(
+        0
+        25%
+        0
+        25%
+      );
+
+    transform:
+      translateX(-4px);
+  }
+
+  45%{
+    clip-path:
+      inset(
+        0
+        13%
+        0
+        13%
+      );
+
+    transform:
+      translateX(3px);
+  }
+
+  55%{
+    visibility:hidden;
+  }
+
+  64%{
+    visibility:visible;
+
+    clip-path:
+      inset(
+        0
+        5%
+        0
+        5%
+      );
+
+    transform:
+      translateX(-2px);
+  }
+
+  76%{
+    transform:
+      translateX(1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    clip-path:
+      inset(0);
+
+    transform:none;
+  }
+}
+
+
+/*//////////////EVENT MESSAGE//////////////*/
+
+@keyframes csEventMessageGlitch{
+  0%{
+    visibility:hidden;
+
+    clip-path:
+      inset(
+        50%
+        50%
+        50%
+        50%
+      );
+
+    transform:
+      translateX(6px);
+  }
+
+  12%{
+    visibility:visible;
+
+    clip-path:
+      inset(
+        39%
+        39%
+        39%
+        39%
+      );
+
+    transform:
+      translateX(-5px);
+  }
+
+  21%{
+    visibility:hidden;
+  }
+
+  30%{
+    visibility:visible;
+
+    clip-path:
+      inset(
+        28%
+        28%
+        28%
+        28%
+      );
+
+    transform:
+      translateX(4px);
+  }
+
+  40%{
+    clip-path:
+      inset(
+        18%
+        18%
+        18%
+        18%
+      );
+
+    transform:
+      translateX(-3px);
+  }
+
+  49%{
+    visibility:hidden;
+  }
+
+  58%{
+    visibility:visible;
+
+    clip-path:
+      inset(
+        10%
+        10%
+        10%
+        10%
+      );
+
+    transform:
+      translateX(2px);
+  }
+
+  69%{
+    clip-path:
+      inset(
+        4%
+        4%
+        4%
+        4%
+      );
+
+    transform:
+      translateX(-2px);
+  }
+
+  78%{
+    visibility:hidden;
+  }
+
+  85%{
+    visibility:visible;
+
+    clip-path:
+      inset(0);
+
+    transform:
+      translateX(1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    clip-path:
+      inset(0);
+
+    transform:none;
+  }
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  RESPONSIVE
+//////////////////////////////////////////////////////////////*/
+
+
+/*//////////////SMALL VIEWPORT//////////////*/
+
+@media (max-width:420px){
+
+  .cs-bubble{
+    --ghost-size:62px;
+    --ghost-half:31px;
+
+    --character-inset:7px;
+    --character-column:79px;
+
+    min-inline-size:
+      min(
+        170px,
+        calc(100% - 8px)
+      );
+
+    min-block-size:78px;
+
+    padding-block-start:10px;
+    padding-block-end:10px;
+
+    padding-inline-end:12px;
+
+    padding-inline-start:
+      var(--character-column);
+  }
+
+  .cs-bubble.cs-direction-rtl{
+    padding-inline-start:12px;
+
+    padding-inline-end:
+      var(--character-column);
+  }
+
+  .cs-bubble.cs-event{
+    --event-ghost-space:12px;
+
+    inline-size:
+      min(
+        360px,
+        calc(100% - 8px)
+      );
+
+    min-inline-size:0;
+
+    max-inline-size:
+      calc(100% - 8px);
+  }
+
+  .cs-bubble.cs-event
+  .cs-content{
+    padding-inline:10px;
+  }
+}
+
+
+/*//////////////VERY SMALL VIEWPORT//////////////*/
+
+@media (max-width:320px){
+
+  .cs-bubble{
+    --ghost-size:54px;
+    --ghost-half:27px;
+
+    --character-inset:6px;
+    --character-column:70px;
+
+    min-inline-size:
+      min(
+        150px,
+        calc(100% - 8px)
+      );
+
+    min-block-size:70px;
+
+    padding-block-start:8px;
+    padding-block-end:8px;
+
+    padding-inline-end:10px;
+
+    padding-inline-start:
+      var(--character-column);
+  }
+
+  .cs-bubble.cs-direction-rtl{
+    padding-inline-start:10px;
+
+    padding-inline-end:
+      var(--character-column);
+  }
+
+  .cs-bubble.cs-event{
+    --event-ghost-space:11px;
+
+    inline-size:
+      calc(100% - 8px);
+
+    min-inline-size:0;
+
+    max-inline-size:
+      calc(100% - 8px);
+  }
+
+  .cs-bubble.cs-event
+  .cs-content{
+    padding-inline:8px;
+  }
+}
+
+/*//////////////////////////////////////////////////////////////
+  RTL SYSTEM
+//////////////////////////////////////////////////////////////*/
+
+
+/*//////////////RTL BASE//////////////*/
+
+.cs-bubble.cs-direction-rtl{
+  direction:rtl;
+
+  text-align:start;
+}
+
+.cs-bubble.cs-direction-rtl
+.cs-header,
+.cs-bubble.cs-direction-rtl
+.cs-content,
+.cs-bubble.cs-direction-rtl
+.cs-user,
+.cs-bubble.cs-direction-rtl
+.cs-user--inline,
+.cs-bubble.cs-direction-rtl
+.cs-username,
+.cs-bubble.cs-direction-rtl
+.cs-username--inline,
+.cs-bubble.cs-direction-rtl
+.cs-message,
+.cs-bubble.cs-direction-rtl
+.cs-message__track{
+  text-align:start;
+}
+
+
+/*
+  Flex nicht künstlich row-reverse setzen.
+
+  direction:rtl übernimmt bereits die
+  Leserichtung und erhält dadurch auch
+  Badges Position Before / After korrekt.
+*/
+
+.cs-bubble.cs-direction-rtl
+.cs-user,
+.cs-bubble.cs-direction-rtl
+.cs-user--inline{
+  flex-direction:row;
+}
+
+
+/*//////////////NORMAL RTL GHOST//////////////*/
+
+.cs-bubble.cs-direction-rtl:not(
+  .cs-event,
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+)
+.cs-character{
+  animation-name:
+    csGhostGlitchRTL;
+}
+
+.cs-bubble.cs-direction-rtl:not(
+  .cs-event,
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+)
+.cs-ghost{
+  transform:
+    scaleX(-1);
+}
+
+
+/*//////////////NORMAL RTL BORDER//////////////*/
+
+.cs-bubble.cs-direction-rtl:not(.cs-event)::before{
+  animation-name:
+    csBorderGlitchRTL;
+}
+
+
+/*//////////////NORMAL RTL PANEL//////////////*/
+
+.cs-bubble.cs-direction-rtl:not(.cs-event)::after{
+  animation-name:
+    csPanelGlitchRTL;
+}
+
+
+/*//////////////RTL BADGES//////////////*/
+
+.cs-bubble.cs-direction-rtl
+.cs-badges img,
+.cs-bubble.cs-direction-rtl
+.cs-badges svg,
+.cs-bubble.cs-direction-rtl
+.cs-badges--inline img,
+.cs-bubble.cs-direction-rtl
+.cs-badges--inline svg{
+  animation-name:
+    csBadgeGlitchRTL;
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  SPECIAL ROLE RTL
+//////////////////////////////////////////////////////////////*/
+
+
+/*
+  Wichtig:
+
+  Der allgemeine Role-Block setzt weiter unten
+  normalerweise wieder die LTR Animationen.
+
+  Deshalb hier explizit zurück auf RTL.
+*/
+
+.cs-bubble.cs-direction-rtl:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event){
+  --cs-username-animation:
+    csUsernameGlitchRTL;
+
+  --cs-message-animation:
+    csMessageGlitchRTL;
+}
+
+
+/*//////////////ROLE RTL BORDER//////////////*/
+
+.cs-bubble.cs-direction-rtl:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)::before{
+  animation-name:
+    csBorderGlitchRTL;
+}
+
+
+/*//////////////ROLE RTL PANEL//////////////*/
+
+.cs-bubble.cs-direction-rtl:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)::after{
+  animation-name:
+    csPanelGlitchRTL;
+}
+
+
+/*//////////////ROLE RUN LTR - RESPONSIVE//////////////*/
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(
+  .cs-event,
+  .cs-direction-rtl
+)
+.cs-character{
+  inset-inline-start:auto;
+
+  left:
+    calc(
+      100% -
+      var(--ghost-size) -
+      var(--character-inset)
+    );
+
+  right:auto;
+
+  animation:
+    csRoleGhostRun
+    var(--role-run-duration)
+    steps(9,end)
+    both,
+
+    csRoleGhostBlink
+    var(--role-run-duration)
+    steps(1,end)
+    both;
+}
+
+
+/*//////////////ROLE RUN RTL - RESPONSIVE//////////////*/
+
+/*
+  Komplett gespiegelt:
+
+  LTR:
+  rechts -> links
+
+  RTL:
+  links -> rechts
+*/
+
+.cs-bubble.cs-direction-rtl:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)
+.cs-character{
+  inset-inline-start:auto;
+
+  left:auto;
+
+  right:
+    calc(
+      100% -
+      var(--ghost-size) -
+      var(--character-inset)
+    );
+
+  animation:
+    csRoleGhostRunRTL
+    var(--role-run-duration)
+    steps(9,end)
+    both,
+
+    csRoleGhostBlink
+    var(--role-run-duration)
+    steps(1,end)
+    both;
+}
+
+
+/*//////////////ROLE FACING LTR//////////////*/
+
+.cs-bubble:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(
+  .cs-event,
+  .cs-direction-rtl
+)
+.cs-ghost{
+  animation:
+    csRoleGhostFacing
+    var(--role-run-duration)
+    steps(1,end)
+    both;
+}
+
+
+/*//////////////ROLE FACING RTL//////////////*/
+
+.cs-bubble.cs-direction-rtl:is(
+  .cs-sub,
+  .cs-vip,
+  .cs-mod,
+  .cs-broadcaster
+):not(.cs-event)
+.cs-ghost{
+  animation:
+    csRoleGhostFacingRTL
+    var(--role-run-duration)
+    steps(1,end)
+    both;
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  EVENT RTL
+//////////////////////////////////////////////////////////////*/
+
+
+/*//////////////EVENT RTL LAYOUT//////////////*/
+
+.cs-bubble.cs-event.cs-direction-rtl{
+  direction:rtl;
+
+  padding:0;
+
+  text-align:center;
+}
+
+.cs-bubble.cs-event.cs-direction-rtl
+.cs-content,
+.cs-bubble.cs-event.cs-direction-rtl
+.cs-user--inline,
+.cs-bubble.cs-event.cs-direction-rtl
+.cs-username--inline,
+.cs-bubble.cs-event.cs-direction-rtl
+.cs-message,
+.cs-bubble.cs-event.cs-direction-rtl
+.cs-message__track{
+  text-align:center;
+}
+
+
+/*//////////////EVENT LTR RUN//////////////*/
+
+.cs-bubble.cs-event:not(.cs-direction-rtl)
+.cs-character{
+  left:
+    calc(
+      100% -
+      var(--event-ghost-space) -
+      var(--ghost-size)
+    );
+
+  right:auto;
+
+  animation:
+    csEventGhostTravel
+    1100ms
+    steps(7,end)
+    100ms
+    both,
+
+    csEventGhostBlink
+    1100ms
+    steps(1,end)
+    100ms
+    both;
+}
+
+
+/*//////////////EVENT RTL RUN//////////////*/
+
+/*
+  Event wird vollständig gespiegelt:
+
+  LTR:
+  rechts -> links -> Mitte
+
+  RTL:
+  links -> rechts -> Mitte
+*/
+
+.cs-bubble.cs-event.cs-direction-rtl
+.cs-character{
+  left:auto;
+
+  right:
+    calc(
+      100% -
+      var(--event-ghost-space) -
+      var(--ghost-size)
+    );
+
+  animation:
+    csEventGhostTravelRTL
+    1100ms
+    steps(7,end)
+    100ms
+    both,
+
+    csEventGhostBlink
+    1100ms
+    steps(1,end)
+    100ms
+    both;
+}
+
+
+/*//////////////EVENT FACING LTR//////////////*/
+
+.cs-bubble.cs-event:not(.cs-direction-rtl)
+.cs-ghost{
+  animation:
+    csEventGhostFacing
+    1100ms
+    steps(1,end)
+    100ms
+    both;
+}
+
+
+/*//////////////EVENT FACING RTL//////////////*/
+
+.cs-bubble.cs-event.cs-direction-rtl
+.cs-ghost{
+  animation:
+    csEventGhostFacingRTL
+    1100ms
+    steps(1,end)
+    100ms
+    both;
+}
+
+
+/*//////////////EVENT RTL BORDER//////////////*/
+
+.cs-bubble.cs-event.cs-direction-rtl::before{
+  animation-name:
+    csEventBorderGlitchRTL;
+}
+
+
+/*//////////////EVENT RTL PANEL//////////////*/
+
+.cs-bubble.cs-event.cs-direction-rtl::after{
+  animation-name:
+    csEventPanelGlitchRTL;
+}
+
+
+/*//////////////EVENT RTL USER//////////////*/
+
+.cs-bubble.cs-event.cs-direction-rtl
+.cs-user--inline{
+  animation-name:
+    csEventUsernameGlitchRTL;
+}
+
+
+/*//////////////EVENT RTL MESSAGE//////////////*/
+
+.cs-bubble.cs-event.cs-direction-rtl
+.cs-message{
+  animation-name:
+    csEventMessageGlitchRTL;
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  RESPONSIVE ROLE RUNS
+//////////////////////////////////////////////////////////////*/
+
+
+/*//////////////ROLE RUN LTR//////////////*/
+
+/*
+  Keine festen Zwischenpositionen mehr.
+
+  steps() erzeugt die Pixelbewegung zwischen
+  zwei mathematisch sicheren Positionen.
+*/
+
+@keyframes csRoleGhostRun{
+  0%{
+    left:
+      calc(
+        100% -
+        var(--ghost-size) -
+        var(--character-inset)
+      );
+  }
+
+  100%{
+    left:
+      var(--character-inset);
+  }
+}
+
+
+/*//////////////ROLE RUN RTL//////////////*/
+
+@keyframes csRoleGhostRunRTL{
+  0%{
+    right:
+      calc(
+        100% -
+        var(--ghost-size) -
+        var(--character-inset)
+      );
+  }
+
+  100%{
+    right:
+      var(--character-inset);
+  }
+}
+
+
+/*//////////////ROLE BLINK//////////////*/
+
+@keyframes csRoleGhostBlink{
+  0%,
+  8%{
+    visibility:visible;
+  }
+
+  9%,
+  15%{
+    visibility:hidden;
+  }
+
+  16%,
+  31%{
+    visibility:visible;
+  }
+
+  32%,
+  39%{
+    visibility:hidden;
+  }
+
+  40%,
+  56%{
+    visibility:visible;
+  }
+
+  57%,
+  63%{
+    visibility:hidden;
+  }
+
+  64%,
+  79%{
+    visibility:visible;
+  }
+
+  80%,
+  86%{
+    visibility:hidden;
+  }
+
+  87%,
+  100%{
+    visibility:visible;
+  }
+}
+
+
+/*//////////////ROLE FACING LTR//////////////*/
+
+@keyframes csRoleGhostFacing{
+  /*
+    Er läuft nach links.
+  */
+
+  0%,
+  91%{
+    transform:
+      scaleX(-1);
+  }
+
+
+  /*
+    Fertiger LTR Zustand.
+  */
+
+  92%,
+  100%{
+    transform:
+      scaleX(1);
+  }
+}
+
+
+/*//////////////ROLE FACING RTL//////////////*/
+
+@keyframes csRoleGhostFacingRTL{
+  /*
+    Er läuft nach rechts.
+  */
+
+  0%,
+  91%{
+    transform:
+      scaleX(1);
+  }
+
+
+  /*
+    Fertiger RTL Zustand.
+  */
+
+  92%,
+  100%{
+    transform:
+      scaleX(-1);
+  }
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  RESPONSIVE EVENT RUN
+//////////////////////////////////////////////////////////////*/
+
+
+/*//////////////EVENT RUN LTR//////////////*/
+
+/*
+  0 - 50:
+  rechts -> links
+
+  50 - 100:
+  links -> Mitte
+
+  steps() übernimmt die Pixel-Sprünge.
+*/
+
+@keyframes csEventGhostTravel{
+  0%{
+    left:
+      calc(
+        100% -
+        var(--event-ghost-space) -
+        var(--ghost-size)
+      );
+  }
+
+  50%{
+    left:
+      var(--event-ghost-space);
+  }
+
+  100%{
+    left:
+      calc(
+        50% -
+        var(--ghost-half)
+      );
+  }
+}
+
+
+/*//////////////EVENT RUN RTL//////////////*/
+
+@keyframes csEventGhostTravelRTL{
+  0%{
+    right:
+      calc(
+        100% -
+        var(--event-ghost-space) -
+        var(--ghost-size)
+      );
+  }
+
+  50%{
+    right:
+      var(--event-ghost-space);
+  }
+
+  100%{
+    right:
+      calc(
+        50% -
+        var(--ghost-half)
+      );
+  }
+}
+
+
+/*//////////////EVENT BLINK//////////////*/
+
+@keyframes csEventGhostBlink{
+  0%,
+  7%{
+    visibility:visible;
+  }
+
+  8%,
+  13%{
+    visibility:hidden;
+  }
+
+  14%,
+  25%{
+    visibility:visible;
+  }
+
+  26%,
+  31%{
+    visibility:hidden;
+  }
+
+  32%,
+  43%{
+    visibility:visible;
+  }
+
+  44%,
+  49%{
+    visibility:hidden;
+  }
+
+  50%,
+  62%{
+    visibility:visible;
+  }
+
+  63%,
+  68%{
+    visibility:hidden;
+  }
+
+  69%,
+  81%{
+    visibility:visible;
+  }
+
+  82%,
+  87%{
+    visibility:hidden;
+  }
+
+  88%,
+  100%{
+    visibility:visible;
+  }
+}
+
+
+/*//////////////EVENT FACING LTR//////////////*/
+
+@keyframes csEventGhostFacing{
+  /*
+    rechts -> links
+  */
+
+  0%,
+  50%{
+    transform:
+      scaleX(-1);
+  }
+
+
+  /*
+    links -> Mitte
+  */
+
+  51%,
+  100%{
+    transform:
+      scaleX(1);
+  }
+}
+
+
+/*//////////////EVENT FACING RTL//////////////*/
+
+@keyframes csEventGhostFacingRTL{
+  /*
+    links -> rechts
+  */
+
+  0%,
+  50%{
+    transform:
+      scaleX(1);
+  }
+
+
+  /*
+    rechts -> Mitte und final RTL
+  */
+
+  51%,
+  100%{
+    transform:
+      scaleX(-1);
+  }
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  MIRRORED NORMAL GLITCHES
+//////////////////////////////////////////////////////////////*/
+
+
+/*//////////////BORDER RTL//////////////*/
+
+@keyframes csBorderGlitchRTL{
+  0%{
+    visibility:hidden;
+
+    transform:
+      translateX(8px);
+  }
+
+  8%{
+    visibility:visible;
+
+    transform:
+      translateX(-5px);
+
+    filter:
+      drop-shadow(
+        3px 0 0 #ff2da6
+      )
+      drop-shadow(
+        -3px 0 0 #23dfff
+      );
+  }
+
+  16%{
+    visibility:hidden;
+  }
+
+  24%{
+    visibility:visible;
+
+    transform:
+      translateX(4px);
+
+    filter:none;
+  }
+
+  32%{
+    transform:
+      translateX(-4px);
+  }
+
+  40%{
+    visibility:hidden;
+  }
+
+  48%{
+    visibility:visible;
+
+    transform:
+      translateX(2px);
+
+    filter:
+      drop-shadow(
+        -2px 0 0 #23dfff
+      );
+  }
+
+  58%{
+    transform:
+      translateX(-2px);
+  }
+
+  68%{
+    transform:
+      translateX(1px);
+
+    filter:none;
+  }
+
+  80%{
+    transform:
+      translateX(-1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    transform:none;
+
+    filter:none;
+  }
+}
+
+
+/*//////////////PANEL RTL//////////////*/
+
+@keyframes csPanelGlitchRTL{
+  0%{
+    visibility:hidden;
+
+    transform:
+      translateX(-6px);
+  }
+
+  12%{
+    visibility:visible;
+
+    transform:
+      translateX(4px);
+  }
+
+  21%{
+    visibility:hidden;
+  }
+
+  30%{
+    visibility:visible;
+
+    transform:
+      translateX(-3px);
+  }
+
+  41%{
+    transform:
+      translateX(2px);
+  }
+
+  51%{
+    visibility:hidden;
+  }
+
+  59%{
+    visibility:visible;
+
+    transform:
+      translateX(-2px);
+  }
+
+  72%{
+    transform:
+      translateX(1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    transform:none;
+  }
+}
+
+
+/*//////////////NORMAL GHOST RTL//////////////*/
+
+@keyframes csGhostGlitchRTL{
+  0%{
+    visibility:hidden;
+
+    translate:
+      8px
+      -50%;
+  }
+
+  10%{
+    visibility:visible;
+
+    translate:
+      -5px
+      -50%;
+  }
+
+  19%{
+    visibility:hidden;
+  }
+
+  27%{
+    visibility:visible;
+
+    translate:
+      4px
+      -50%;
+  }
+
+  36%{
+    translate:
+      -4px
+      -50%;
+  }
+
+  44%{
+    visibility:hidden;
+  }
+
+  52%{
+    visibility:visible;
+
+    translate:
+      2px
+      -50%;
+  }
+
+  63%{
+    translate:
+      -2px
+      -50%;
+  }
+
+  75%{
+    translate:
+      1px
+      -50%;
+  }
+
+  100%{
+    visibility:visible;
+
+    translate:
+      0
+      -50%;
+  }
+}
+
+
+/*//////////////BADGE RTL//////////////*/
+
+@keyframes csBadgeGlitchRTL{
+  0%{
+    visibility:hidden;
+
+    transform:
+      translateX(4px);
+  }
+
+  14%{
+    visibility:visible;
+
+    transform:
+      translateX(-3px);
+  }
+
+  25%{
+    visibility:hidden;
+  }
+
+  36%{
+    visibility:visible;
+
+    transform:
+      translateX(2px);
+  }
+
+  49%{
+    transform:
+      translateX(-2px);
+  }
+
+  61%{
+    visibility:hidden;
+  }
+
+  70%{
+    visibility:visible;
+
+    transform:
+      translateX(1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    transform:none;
+  }
+}
+
+
+/*//////////////////////////////////////////////////////////////
+  EVENT RTL GLITCHES
+//////////////////////////////////////////////////////////////*/
+
+
+/*//////////////EVENT BORDER RTL//////////////*/
+
+@keyframes csEventBorderGlitchRTL{
+  0%{
+    visibility:hidden;
+
+    transform:
+      translateX(8px);
+  }
+
+  5%{
+    visibility:visible;
+
+    transform:
+      translateX(-5px);
+
+    filter:
+      drop-shadow(
+        3px 0 0 #ff2da6
+      )
+      drop-shadow(
+        -3px 0 0 #23dfff
+      );
+  }
+
+  10%{
+    visibility:hidden;
+  }
+
+  14%{
+    visibility:visible;
+
+    transform:
+      translateX(4px);
+
+    filter:none;
+  }
+
+  20%{
+    transform:
+      translateX(-3px);
+  }
+
+  25%{
+    visibility:hidden;
+  }
+
+  29%,
+  63%{
+    visibility:visible;
+
+    transform:none;
+
+    filter:none;
+  }
+
+  67%{
+    transform:
+      translateX(-4px);
+  }
+
+  70%{
+    visibility:hidden;
+  }
+
+  73%{
+    visibility:visible;
+
+    transform:
+      translateX(3px);
+
+    filter:
+      drop-shadow(
+        2px 0 0 #ff2da6
+      )
+      drop-shadow(
+        -2px 0 0 #23dfff
+      );
+  }
+
+  77%{
+    transform:
+      translateX(-2px);
+  }
+
+  81%{
+    visibility:hidden;
+  }
+
+  84%{
+    visibility:visible;
+
+    transform:
+      translateX(1px);
+
+    filter:none;
+  }
+
+  90%{
+    transform:
+      translateX(-1px);
+  }
+
+  95%,
+  100%{
+    visibility:visible;
+
+    transform:none;
+
+    filter:none;
+  }
+}
+
+
+/*//////////////EVENT PANEL RTL//////////////*/
+
+@keyframes csEventPanelGlitchRTL{
+  0%{
+    visibility:hidden;
+
+    transform:
+      translateX(-5px);
+  }
+
+  7%{
+    visibility:visible;
+
+    transform:
+      translateX(3px);
+  }
+
+  12%{
+    visibility:hidden;
+  }
+
+  17%{
+    visibility:visible;
+
+    transform:
+      translateX(-3px);
+  }
+
+  23%{
+    transform:none;
+  }
+
+  24%,
+  64%{
+    visibility:visible;
+
+    transform:none;
+  }
+
+  68%{
+    transform:
+      translateX(3px);
+  }
+
+  72%{
+    visibility:hidden;
+  }
+
+  75%{
+    visibility:visible;
+
+    transform:
+      translateX(-2px);
+  }
+
+  80%{
+    transform:
+      translateX(1px);
+  }
+
+  84%{
+    visibility:hidden;
+  }
+
+  87%{
+    visibility:visible;
+  }
+
+  100%{
+    visibility:visible;
+
+    transform:none;
+  }
+}
+
+
+/*//////////////EVENT USER RTL//////////////*/
+
+@keyframes csEventUsernameGlitchRTL{
+  0%{
+    visibility:hidden;
+
+    clip-path:
+      inset(
+        0
+        50%
+        0
+        50%
+      );
+
+    transform:
+      translateX(5px);
+  }
+
+  14%{
+    visibility:visible;
+
+    clip-path:
+      inset(
+        0
+        38%
+        0
+        38%
+      );
+
+    transform:
+      translateX(-5px);
+  }
+
+  24%{
+    visibility:hidden;
+  }
+
+  34%{
+    visibility:visible;
+
+    clip-path:
+      inset(
+        0
+        25%
+        0
+        25%
+      );
+
+    transform:
+      translateX(4px);
+  }
+
+  45%{
+    clip-path:
+      inset(
+        0
+        13%
+        0
+        13%
+      );
+
+    transform:
+      translateX(-3px);
+  }
+
+  55%{
+    visibility:hidden;
+  }
+
+  64%{
+    visibility:visible;
+
+    clip-path:
+      inset(
+        0
+        5%
+        0
+        5%
+      );
+
+    transform:
+      translateX(2px);
+  }
+
+  76%{
+    transform:
+      translateX(-1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    clip-path:
+      inset(0);
+
+    transform:none;
+  }
+}
+
+
+/*//////////////EVENT MESSAGE RTL//////////////*/
+
+@keyframes csEventMessageGlitchRTL{
+  0%{
+    visibility:hidden;
+
+    clip-path:
+      inset(
+        50%
+        50%
+        50%
+        50%
+      );
+
+    transform:
+      translateX(-6px);
+  }
+
+  12%{
+    visibility:visible;
+
+    clip-path:
+      inset(
+        39%
+        39%
+        39%
+        39%
+      );
+
+    transform:
+      translateX(5px);
+  }
+
+  21%{
+    visibility:hidden;
+  }
+
+  30%{
+    visibility:visible;
+
+    clip-path:
+      inset(
+        28%
+        28%
+        28%
+        28%
+      );
+
+    transform:
+      translateX(-4px);
+  }
+
+  40%{
+    clip-path:
+      inset(
+        18%
+        18%
+        18%
+        18%
+      );
+
+    transform:
+      translateX(3px);
+  }
+
+  49%{
+    visibility:hidden;
+  }
+
+  58%{
+    visibility:visible;
+
+    clip-path:
+      inset(
+        10%
+        10%
+        10%
+        10%
+      );
+
+    transform:
+      translateX(-2px);
+  }
+
+  69%{
+    clip-path:
+      inset(
+        4%
+        4%
+        4%
+        4%
+      );
+
+    transform:
+      translateX(2px);
+  }
+
+  78%{
+    visibility:hidden;
+  }
+
+  85%{
+    visibility:visible;
+
+    clip-path:
+      inset(0);
+
+    transform:
+      translateX(-1px);
+  }
+
+  100%{
+    visibility:visible;
+
+    clip-path:
+      inset(0);
+
+    transform:none;
+  }
+}</style><link rel="stylesheet" href="/assets/stream/chat.css">
+<body><main id="stream-chat" class="cs-chat cs-chat--bottom-up" data-template="pacchat-ghosts" data-avatar="hidden"></main>
+<template id="bubble"><div class="cs-bubble" style="--cs-usercolor:{{usercolor}};">
+  <div class="cs-character">
+    <svg class="cs-ghost" viewBox="0 0 74.083 74.083">
+      <path class="cs-ghost-body" d="M26.458 0h21.167v5.292h10.583v5.291H63.5v5.292h5.292V31.75h5.291v42.333h-5.291v-5.291H63.5V63.5h-5.292v5.292h-5.291v5.291H42.333V63.5H31.75v10.583H21.167v-5.291h-5.292V63.5h-5.292v5.292H5.292v5.291H0V31.75h5.292V15.875h5.291v-5.292h5.292V5.292h10.583z"/>
+
+      <path class="cs-ghost-eye" fill="#dfdfdf" d="M21.167 15.875H31.75v5.292h5.292v15.875H31.75v5.291H21.167v-5.291h-5.292V21.167h5.292zm31.75 0H63.5v5.292h5.292v15.875H63.5v5.291H52.917v-5.291h-5.292V21.167h5.292z"/>
+
+      <path class="cs-ghost-pupil" fill="#1b1bdf" d="M26.458 26.458h10.584v10.584H26.458zm31.75 0h10.584v10.584H58.208z"/>
+    </svg>
+  </div>
+
+  <div class="cs-header">
+    <div class="cs-avatar">{{avatar}}</div>
+
+    <div class="cs-user">
+      <span class="cs-badges">{{badges}}</span>
+
+      <span class="cs-username">
+        <span class="cs-pronouns">{{pronouns}}</span>
+        {{username}}
+      </span>
+    </div>
+  </div>
+
+  <div class="cs-content">
+    <span class="cs-user--inline">
+      <span class="cs-badges cs-badges--inline">{{badges}}</span>
+
+      <span class="cs-username--inline">
+        <span class="cs-pronouns">{{pronouns}}</span>
+        {{username}}
+      </span>
+    </span>
+
+    <div class="cs-message">
+      <span class="cs-message__track">{{message}}</span>
+    </div>
+  </div>
+</div></template><script src="/assets/stream/chat.js" defer></script></body></html>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import Link from 'next/link';
 import { useLocale } from './locale-provider';
 import { localizePath } from '@/lib/routing.mjs';
@@ -8,11 +8,15 @@ import type { Template } from '@/lib/catalog';
 import { useVideoState } from './video-provider';
 import { ChatStyleLogo } from './site-chrome';
 
-export function PreviewMedia({ template, mode, active = true, externalUrl }: { template: Pick<Template, 'slug' | 'name' | 'image' | 'video'>; mode: 'hero' | 'hover' | 'detail'; active?: boolean; externalUrl?: string }) {
+export function PreviewMedia({ template, mode, active = true, externalUrl }: { template: Pick<Template, 'slug' | 'name' | 'image' | 'video'>; mode: 'hero' | 'hover' | 'detail' | 'stream'; active?: boolean; externalUrl?: string }) {
   const { locale, t } = useLocale();
   const { reducedMotion, documentVisible } = useVideoState();
   const mediaRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const chatRef = useRef<HTMLIFrameElement>(null);
+  const lensVideoRef = useRef<HTMLVideoElement>(null);
+  const lensChatRef = useRef<HTMLIFrameElement>(null);
+  const [magnifying, setMagnifying] = useState(false);
   const [inView, setInView] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -49,13 +53,55 @@ export function PreviewMedia({ template, mode, active = true, externalUrl }: { t
     return () => { cancelled = true; video.pause(); };
   }, [wantsPlayback, template.video]);
 
-  const className = mode === 'hero' ? 'hero-media' : mode === 'detail' ? 'detail-media' : 'card-media';
+  const className = mode === 'hero' ? 'hero-media' : mode === 'detail' ? 'detail-media' : mode === 'stream' ? 'stream-media' : 'card-media';
   const sizes = mode === 'hero' ? '(max-width: 680px) 47vw, 23vw' : mode === 'detail' ? '(max-width: 680px) 100vw, 50vw' : '(max-width: 680px) 100vw, (max-width: 900px) 50vw, 33vw';
+  const responsiveImage = mode === 'hover' || mode === 'detail';
+  const streamChatUrl = `/assets/stream/chat/${template.slug}.html?lang=${locale}`;
+  const syncLensVideo = () => {
+    const source = videoRef.current;
+    const lens = lensVideoRef.current;
+    if (!source || !lens || !lens.readyState) return;
+    if (Math.abs(lens.currentTime - source.currentTime) > .12) lens.currentTime = source.currentTime;
+    if (source.paused) lens.pause();
+    else if (lens.paused) void lens.play().catch(() => {});
+  };
+  const syncChat = mode === 'stream' ? () => {
+    const message = { type: 'stream-preview-time', time: videoRef.current?.currentTime ?? 0 };
+    chatRef.current?.contentWindow?.postMessage(message, window.location.origin);
+    lensChatRef.current?.contentWindow?.postMessage(message, window.location.origin);
+    syncLensVideo();
+  } : undefined;
+  const moveLens = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    const media = event.currentTarget;
+    const rect = media.getBoundingClientRect();
+    media.style.setProperty('--lens-x', `${event.clientX - rect.left - media.clientLeft}px`);
+    media.style.setProperty('--lens-y', `${event.clientY - rect.top - media.clientTop}px`);
+    if (!magnifying) setMagnifying(true);
+  };
   const media = <>
-    <img src={template.image} srcSet={mode === 'hero' ? undefined : `${template.image.replace('.webp', '.360.webp')} 360w, ${template.image.replace('.webp', '.720.webp')} 720w, ${template.image} 1080w`} sizes={mode === 'hero' ? undefined : sizes} alt={`${template.name} ${t.ui.overlay}`} width="1080" height="1080" loading={mode === 'hover' ? 'lazy' : 'eager'} decoding="async" fetchPriority={mode === 'detail' || mode === 'hero' && template.slug === 'neo-tokyo' ? 'high' : 'auto'}/>
-    <video ref={videoRef} className="inline-video" data-inline-video={mode} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPause={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false); }}/>
+    <img src={template.image} srcSet={responsiveImage ? `${template.image.replace('.webp', '.360.webp')} 360w, ${template.image.replace('.webp', '.720.webp')} 720w, ${template.image} 1080w` : undefined} sizes={responsiveImage ? sizes : undefined} alt={`${template.name} – ${t.ui.overlay}`} width={mode === 'stream' ? 1280 : 1080} height={mode === 'stream' ? 720 : 1080} loading={mode === 'hover' || mode === 'stream' ? 'lazy' : 'eager'} decoding="async" fetchPriority={mode === 'detail' || mode === 'hero' && template.slug === 'neo-tokyo' ? 'high' : 'auto'}/>
+    <video ref={videoRef} className="inline-video" data-inline-video={mode} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onTimeUpdate={syncChat} onPause={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false); }}/>
   </>;
   const mediaClass = `${className}${playing ? ' is-playing' : ''}`;
+  if (mode === 'stream') return <div ref={node => { mediaRef.current = node; }} className={mediaClass}
+    onPointerEnter={moveLens} onPointerMove={moveLens} onPointerLeave={() => setMagnifying(false)} onPointerCancel={() => setMagnifying(false)}>
+    {media}
+    <iframe ref={chatRef} src={streamChatUrl} title={template.name} loading="lazy"
+      tabIndex={-1} aria-hidden="true" onLoad={syncChat}/>
+    <span className="stream-lens-hint">{t.ui.streamZoomHint}</span>
+    {magnifying && documentVisible && <div className="stream-lens" aria-hidden="true">
+      <div className="stream-lens-window">
+        <div className="stream-lens-zoom">
+          <img src={template.image} alt=""/>
+          {playing && <video ref={lensVideoRef} src={template.video} muted loop playsInline
+            tabIndex={-1} onLoadedData={syncLensVideo}/>}
+          <iframe ref={lensChatRef} src={streamChatUrl}
+            title={template.name} tabIndex={-1} onLoad={syncChat}/>
+        </div>
+      </div>
+    </div>}
+  </div>;
   if (externalUrl) return <a ref={node => { mediaRef.current = node; }} className={`${mediaClass} community-preview`} href={externalUrl} target="_blank" rel="noopener" aria-label={`${template.name} – ChatStyle (${t.ui.newTab})`}>{media}<span className="community-brand"><ChatStyleLogo/></span></a>;
   if (mode !== 'detail') return <Link ref={node => { mediaRef.current = node; }} prefetch={false} className={mediaClass} data-preview={template.slug} href={localizePath(`/overlays/${template.slug}/`, locale)} aria-label={`${template.name} – ${t.ui.details}`}>{media}</Link>;
   return <div className="detail-preview"><div ref={node => { mediaRef.current = node; }} className={mediaClass}>{media}</div></div>;

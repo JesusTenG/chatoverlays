@@ -29,7 +29,7 @@ export function ChatStyleButton({ href = config.creatorUrl, label, className = '
 
 export function Footer() {
   const { locale, t } = useLocale();
-  return <footer className="footer wrap"><span>© JesusTenG</span><nav aria-label={t.ui.morePages}><Link href={localizePath('/guides/', locale)}>{t.ui.guides}</Link><ChatStyleLink/></nav></footer>;
+  return <footer className="footer wrap"><span>© JesusTenG</span><nav aria-label={t.ui.morePages}><Link href={localizePath('/guides/', locale)}>{t.ui.guides}</Link><Link href={localizePath('/impressum/', locale)}>Impressum</Link><Link href={localizePath('/datenschutz/', locale)}>{locale === 'de' ? 'Datenschutz' : locale === 'es' ? 'Privacidad' : 'Privacy'}</Link><ChatStyleLink/></nav></footer>;
 }
 
 export function Breadcrumbs({ name, category }: { name: string; category?: Category }) {

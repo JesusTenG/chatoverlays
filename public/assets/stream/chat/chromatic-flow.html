@@ -1,0 +1,1424 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.chatstyle.gg; base-uri 'none'; form-action 'none'">
+<title>Chromatic Flow</title><link rel="stylesheet" href="/assets/skins/shared/cad414f221929ba99d52.css"><link rel="stylesheet" href="/assets/skins/shared/238d0b760d93ce311d0c.css">
+<style>
+
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+
+	inline-size: 100%;
+	max-inline-size: 100%;
+
+	overflow: visible;
+	background: transparent;
+}
+
+/*//////////////CHAT//////////////////*/
+
+.cs-chat {
+	--cs-bubble-gap: 7px;
+	--cs-chat-padding: 8px;
+
+	inline-size: 100%;
+	min-inline-size: 0;
+
+	box-sizing: border-box;
+}
+
+/*//////////////BASE//////////////////*/
+
+.cs-bubble,
+.cs-bubble *,
+.cs-panel::before,
+.cs-panel::after,
+.cs-event-tag::before,
+.cs-event-tag::after {
+	box-sizing: border-box;
+}
+
+.cs-bubble {
+	--cs-bubble-width: 600px;
+
+	--cs-bubble-padding-top: 7px;
+	--cs-bubble-padding-right: 14px;
+	--cs-bubble-padding-bottom: 7px;
+	--cs-bubble-padding-left: 14px;
+
+	--cs-bubble-background-color: #12091d;
+	--cs-bubble-background-gradient: none;
+
+	--cs-bubble-border-width: 2px;
+	--cs-bubble-border-color: #7c3aed;
+	--cs-bubble-border-radius: 8px;
+
+	--cs-bubble-animation: bp-slide-in-left;
+	--cs-bubble-animation-duration: 560ms;
+	--cs-bubble-animation-delay: 0ms;
+	--cs-bubble-animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+
+	--cs-avatar-size: 36px;
+	--cs-avatar-padding: 0px;
+	--cs-avatar-background-color: #12091d;
+	--cs-avatar-border-width: 2px;
+	--cs-avatar-border-color: #7c3aed;
+	--cs-avatar-border-radius: 7px;
+	--cs-avatar-animation: none;
+
+	--cs-username-padding: 0px;
+	--cs-username-font-family: Inter;
+	--cs-username-font-size: 13px;
+	--cs-username-font-weight: 700;
+	--cs-username-font-color: #fff;
+	--cs-username-animation: none;
+
+	--cs-message-padding: 0px;
+	--cs-message-font-family: Inter;
+	--cs-message-font-size: 13px;
+	--cs-message-font-weight: 400;
+	--cs-message-font-color: rgba(255, 255, 255, .9);
+	--cs-message-animation: none;
+
+	--avatar-duration: 380ms;
+	--entry-gap: 70ms;
+
+	--avatar-push: 48px;
+	--avatar-push-safe:
+		min(
+			var(--avatar-push),
+			16vw
+		);
+
+	--event-tag-width: 164px;
+	--event-tag-intro-width: 340px;
+	--event-tag-height: 42px;
+
+	--event-push: 172px;
+	--event-push-safe:
+		min(
+			var(--event-push),
+			45vw
+		);
+
+	--event-tag-width-safe:
+		min(
+			var(--event-tag-width),
+			calc(
+				var(--event-push-safe) -
+				8px
+			)
+		);
+
+	--event-intro-duration: 1320ms;
+	--event-panel-duration: 540ms;
+	--event-panel-delay: 1080ms;
+
+	--flow: var(--cs-bubble-border-color, #7c3aed);
+	--line: var(--cs-bubble-border-width, 2px);
+
+	--static:
+		linear-gradient(
+			135deg,
+			#77f2c2,
+			#ff4fbd 30%,
+			#fff 47%,
+			var(--cs-avatar-border-color, var(--flow)) 64%,
+			#09050e
+		);
+
+	--chroma:
+		linear-gradient(
+			90deg,
+			#000,
+			var(--flow),
+			#fff,
+			#ff4fbd,
+			#77f2c2,
+			#6d5dfc,
+			#000
+		);
+
+	--vip-chroma:
+		linear-gradient(
+			90deg,
+			#12091d,
+			#7c3aed,
+			#ff4fbd,
+			#fff,
+			#c084fc,
+			#ff4fbd,
+			#12091d
+		);
+
+	position: relative;
+
+	inline-size: fit-content;
+	max-inline-size:
+		min(
+			var(--cs-bubble-width),
+			100%
+		);
+
+	min-inline-size: 0;
+
+	flex-shrink: 1;
+
+	padding: 0;
+
+	background: none;
+	border: 0;
+	box-shadow: none;
+
+	overflow: visible;
+	isolation: isolate;
+
+	animation: none;
+}
+
+/*//////////////RESPONSIVE PUSH SPACE//////////////////*/
+
+.cs-bubble:is(
+	.cs-sub,
+	.cs-vip,
+	.cs-mod,
+	.cs-broadcaster
+),
+.cs-bubble:has(
+	.cs-sub,
+	.cs-vip,
+	.cs-mod,
+	.cs-broadcaster
+) {
+	padding-inline-end:
+		var(--avatar-push-safe);
+}
+
+.cs-bubble.cs-event {
+	padding-inline-end:
+		var(--event-push-safe);
+}
+
+.cs-bubble.cs-direction-rtl:is(
+	.cs-sub,
+	.cs-vip,
+	.cs-mod,
+	.cs-broadcaster
+),
+.cs-bubble.cs-direction-rtl:has(
+	.cs-sub,
+	.cs-vip,
+	.cs-mod,
+	.cs-broadcaster
+) {
+	padding-inline-start:
+		var(--avatar-push-safe);
+
+	padding-inline-end: 0;
+}
+
+.cs-bubble.cs-event.cs-direction-rtl {
+	padding-inline-start:
+		var(--event-push-safe);
+
+	padding-inline-end: 0;
+}
+
+/*//////////////ENTRY//////////////////*/
+
+.cs-panel-entry {
+	inline-size: fit-content;
+	max-inline-size: 100%;
+	min-inline-size: 0;
+
+	animation:
+		var(--cs-bubble-animation)
+		var(--cs-bubble-animation-duration)
+		var(--cs-bubble-animation-timing-function)
+		var(--cs-bubble-animation-delay)
+		both;
+}
+
+/*//////////////PANEL//////////////////*/
+
+.cs-panel {
+	position: relative;
+	isolation: isolate;
+
+	display: grid;
+
+	grid-template-columns:
+		max-content
+		minmax(0, 1fr);
+
+	grid-template-areas: "u m";
+
+	align-items: center;
+
+	gap: 10px;
+
+	inline-size: fit-content;
+	max-inline-size: 100%;
+	min-inline-size: 0;
+
+	min-block-size: 42px;
+
+	padding:
+		var(--cs-bubble-padding-top)
+		var(--cs-bubble-padding-right)
+		var(--cs-bubble-padding-bottom)
+		var(--cs-bubble-padding-left);
+
+	background:
+		var(--cs-bubble-background-color);
+
+	border-radius:
+		var(--cs-bubble-border-radius);
+}
+
+.cs-panel::before {
+	content: "";
+
+	position: absolute;
+	z-index: 2;
+
+	inset: 0;
+
+	padding: var(--line);
+
+	border-radius: inherit;
+
+	pointer-events: none;
+
+	background: var(--static);
+
+	-webkit-mask:
+		linear-gradient(#fff 0 0) content-box,
+		linear-gradient(#fff 0 0);
+
+	-webkit-mask-composite: xor;
+
+	mask:
+		linear-gradient(#fff 0 0) content-box,
+		linear-gradient(#fff 0 0);
+
+	mask-composite: exclude;
+}
+
+.cs-panel > .cs-header,
+.cs-panel > .cs-content {
+	position: relative;
+	z-index: 1;
+
+	min-inline-size: 0;
+}
+
+/*//////////////AVATAR//////////////////*/
+
+.cs-avatar-stage {
+	display: none;
+
+	position: absolute;
+	z-index: 5;
+
+	top: 50%;
+	left: 0;
+
+	opacity: 0;
+
+	transform:
+		translate3d(
+			-30px,
+			-50%,
+			0
+		);
+
+	animation:
+		avatar-in
+		var(--avatar-duration)
+		cubic-bezier(.22, 1, .36, 1)
+		calc(
+			var(--cs-bubble-animation-delay) +
+			var(--cs-bubble-animation-duration) +
+			var(--entry-gap)
+		)
+		both;
+}
+
+.cs-bubble:is(
+	.cs-sub,
+	.cs-vip,
+	.cs-mod,
+	.cs-broadcaster
+) .cs-avatar-stage,
+.cs-bubble:has(
+	.cs-sub,
+	.cs-vip,
+	.cs-mod,
+	.cs-broadcaster
+) .cs-avatar-stage {
+	display: block;
+}
+
+.cs-avatar {
+	display: flex;
+
+	padding:
+		var(--cs-avatar-border-width);
+
+	border: 0;
+
+	border-radius:
+		calc(
+			var(--cs-avatar-border-radius) +
+			var(--cs-avatar-border-width)
+		);
+
+	background: var(--static);
+}
+
+.cs-avatar img {
+	display: block;
+
+	inline-size:
+		var(--cs-avatar-size);
+
+	block-size:
+		var(--cs-avatar-size);
+
+	padding:
+		var(--cs-avatar-padding);
+
+	object-fit: cover;
+
+	border: 0;
+
+	border-radius:
+		var(--cs-avatar-border-radius);
+
+	background:
+		var(--cs-avatar-background-color);
+}
+
+/*//////////////AVATAR PUSH//////////////////*/
+
+.cs-bubble:is(
+	.cs-sub,
+	.cs-vip,
+	.cs-mod,
+	.cs-broadcaster
+) .cs-panel,
+.cs-bubble:has(
+	.cs-sub,
+	.cs-vip,
+	.cs-mod,
+	.cs-broadcaster
+) .cs-panel {
+	animation:
+		panel-push
+		var(--avatar-duration)
+		cubic-bezier(.22, 1, .36, 1)
+		calc(
+			var(--cs-bubble-animation-delay) +
+			var(--cs-bubble-animation-duration) +
+			var(--entry-gap)
+		)
+		both;
+}
+
+/*//////////////VIP//////////////////*/
+
+.cs-bubble.cs-vip .cs-panel::after,
+.cs-bubble:has(.cs-vip) .cs-panel::after {
+	content: "";
+
+	position: absolute;
+	z-index: 0;
+
+	inset: var(--line);
+
+	border-radius:
+		calc(
+			var(--cs-bubble-border-radius) -
+			var(--line)
+		);
+
+	pointer-events: none;
+
+	background:
+		linear-gradient(
+			rgba(18, 9, 29, .28),
+			rgba(18, 9, 29, .56)
+		),
+		var(--vip-chroma);
+
+	background-size:
+		100% 100%,
+		400% 100%;
+
+	background-position:
+		0 0,
+		0% 50%;
+
+	animation:
+		vip-flow
+		7s
+		linear
+		infinite;
+}
+
+/*//////////////MOD + BROADCASTER//////////////////*/
+
+.cs-bubble.cs-mod .cs-panel::before,
+.cs-bubble.cs-broadcaster .cs-panel::before,
+.cs-bubble:has(.cs-mod) .cs-panel::before,
+.cs-bubble:has(.cs-broadcaster) .cs-panel::before {
+	background: var(--chroma);
+
+	background-size: 400% 100%;
+	background-position: 0% 50%;
+
+	animation:
+		border-flow
+		10s
+		linear
+		infinite;
+}
+
+/*//////////////HEADER//////////////////*/
+
+.cs-header {
+	grid-area: u;
+
+	display: flex;
+	align-items: center;
+
+	min-inline-size: 0;
+	max-inline-size: 100%;
+}
+
+.cs-user {
+	display: flex;
+	align-items: center;
+
+	min-inline-size: 0;
+	max-inline-size: 100%;
+
+	gap: 5px;
+}
+
+.cs-username,
+.cs-username--inline {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+
+	white-space: nowrap;
+	line-height: 1.25;
+}
+
+.cs-username {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.cs-pronouns,
+.cs-pronouns--inline {
+	display: none;
+}
+
+.cs-badges,
+.cs-badges--inline {
+	flex-shrink: 0;
+}
+
+/*//////////////CONTENT//////////////////*/
+
+.cs-content {
+	grid-area: m;
+
+	inline-size: auto;
+	min-inline-size: 0;
+
+	max-inline-size:
+		min(
+			420px,
+			100%
+		);
+}
+
+.cs-message {
+	display: flex;
+
+	align-items: center;
+	flex-wrap: wrap;
+
+	gap: 4px;
+
+	min-inline-size: 0;
+	max-inline-size: 100%;
+
+	line-height: 1.35;
+
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.cs-message::before,
+.cs-message::after {
+	content: none;
+}
+
+/*//////////////EMOTES//////////////////*/
+
+.cs-message .emote {
+	display: inline-block;
+
+	flex: 0 0 auto;
+
+	inline-size: auto !important;
+
+	block-size:
+		calc(
+			var(--cs-message-font-size, 13px)
+			* 1.55
+		)
+		!important;
+
+	max-inline-size: none !important;
+
+	max-block-size:
+		calc(
+			var(--cs-message-font-size, 13px)
+			* 1.55
+		)
+		!important;
+
+	margin: 0;
+
+	object-fit: contain;
+}
+
+/*//////////////EVENT TAG//////////////////*/
+
+.cs-event-tag {
+	display: none;
+
+	position: absolute;
+	z-index: 6;
+
+	top: 50%;
+	left: 0;
+
+	inline-size:
+		var(--event-tag-width-safe);
+
+	max-inline-size: 100%;
+
+	block-size:
+		var(--event-tag-height);
+
+	padding:
+		var(--cs-avatar-border-width);
+
+	overflow: hidden;
+
+	border-radius:
+		calc(
+			var(--cs-avatar-border-radius) +
+			var(--cs-avatar-border-width)
+		);
+
+	background:
+		var(--static);
+
+	opacity: 0;
+
+	transform:
+		translate3d(
+			-28px,
+			-50%,
+			0
+		);
+}
+
+.cs-event-tag::before {
+	content: "EVENT";
+
+	position: relative;
+	z-index: 1;
+
+	display: grid;
+	place-items: center;
+
+	inline-size: 100%;
+	block-size: 100%;
+
+	min-inline-size: 0;
+
+	padding: 4px 12px;
+
+	overflow: hidden;
+
+	border-radius:
+		var(--cs-avatar-border-radius);
+
+	background:
+		linear-gradient(
+			rgba(8, 3, 14, .48),
+			rgba(8, 3, 14, .72)
+		),
+		var(--vip-chroma);
+
+	background-size:
+		100% 100%,
+		400% 100%;
+
+	background-position:
+		0 0,
+		0% 50%;
+
+	color: #fff;
+
+	font-family:
+		Inter,
+		sans-serif;
+
+	font-size: 11px;
+	font-weight: 900;
+
+	line-height: 1;
+
+	letter-spacing: .9px;
+
+	white-space: nowrap;
+
+	text-align: center;
+	text-transform: uppercase;
+
+	-webkit-text-stroke:
+		.2px
+		rgba(255, 255, 255, .48);
+
+	text-shadow:
+		0 1px 1px rgba(0, 0, 0, .95),
+		0 2px 4px rgba(0, 0, 0, .8),
+		0 0 7px rgba(255, 255, 255, .15);
+
+	animation:
+		event-label-intro
+		var(--event-intro-duration)
+		linear
+		var(--cs-bubble-animation-delay)
+		both,
+		event-tag-flow
+		7s
+		linear
+		infinite;
+}
+
+.cs-event-tag::after {
+	content: "";
+
+	position: absolute;
+	z-index: 2;
+
+	top: -50%;
+	left: -60%;
+
+	inline-size: 28%;
+	block-size: 200%;
+
+	pointer-events: none;
+
+	background:
+		linear-gradient(
+			90deg,
+			transparent,
+			rgba(255, 255, 255, .56),
+			transparent
+		);
+
+	transform:
+		rotate(12deg)
+		translateX(-240%);
+}
+
+/*//////////////EVENT TYPES//////////////////*/
+
+.cs-bubble.cs-event-action .cs-event-tag::before {
+	content: "ACTION";
+}
+
+.cs-bubble.cs-event-cheer .cs-event-tag::before {
+	content: "CHEER";
+}
+
+.cs-bubble.cs-event-highlight .cs-event-tag::before {
+	content: "HIGHLIGHT";
+}
+
+.cs-bubble.cs-event-channel-points .cs-event-tag::before {
+	content: "POINTS";
+}
+
+.cs-bubble.cs-event-announcement .cs-event-tag::before {
+	content: "ANNOUNCEMENT";
+}
+
+.cs-bubble.cs-event-gigantified .cs-event-tag::before {
+	content: "GIGANTIFIED";
+}
+
+.cs-bubble.cs-event-sub .cs-event-tag::before {
+	content: "SUB";
+}
+
+.cs-bubble.cs-event-resub .cs-event-tag::before {
+	content: "RESUB";
+}
+
+.cs-bubble.cs-event-subgift .cs-event-tag::before {
+	content: "SUB GIFT";
+}
+
+.cs-bubble.cs-event-mystery-gift .cs-event-tag::before {
+	content: "MYSTERY GIFT";
+}
+
+.cs-bubble.cs-event-gift-upgrade .cs-event-tag::before {
+	content: "GIFT UPGRADE";
+}
+
+.cs-bubble.cs-event-reward-gift .cs-event-tag::before {
+	content: "REWARD GIFT";
+}
+
+.cs-bubble.cs-event-anon-gift-upgrade .cs-event-tag::before {
+	content: "ANON UPGRADE";
+}
+
+.cs-bubble.cs-event-raid .cs-event-tag::before {
+	content: "RAID";
+}
+
+.cs-bubble.cs-event-unraid .cs-event-tag::before {
+	content: "UNRAID";
+}
+
+.cs-bubble.cs-event-bits-badge .cs-event-tag::before {
+	content: "BITS BADGE";
+}
+
+.cs-bubble.cs-event-shared-chat .cs-event-tag::before {
+	content: "SHARED CHAT";
+}
+
+.cs-bubble.cs-event-external .cs-event-tag::before {
+	content: "EXTERNAL";
+}
+
+.cs-bubble.cs-event-kofi .cs-event-tag::before {
+	content: "KO-FI";
+}
+
+/*//////////////EVENT META//////////////////*/
+
+.cs-bubble.cs-event .cs-avatar-stage {
+	display: none;
+}
+
+.cs-bubble.cs-event .cs-badges,
+.cs-bubble.cs-event .cs-badges--inline,
+.cs-bubble.cs-event .cs-pronouns,
+.cs-bubble.cs-event .cs-pronouns--inline {
+	display: none;
+}
+
+/*//////////////EVENT INTRO//////////////////*/
+
+.cs-bubble.cs-event .cs-panel-entry {
+	animation: none;
+}
+
+.cs-bubble.cs-event .cs-event-tag {
+	display: block;
+
+	animation:
+		event-tag-intro
+		var(--event-intro-duration)
+		linear
+		var(--cs-bubble-animation-delay)
+		both;
+}
+
+.cs-bubble.cs-event .cs-event-tag::after {
+	animation:
+		event-tag-sheen
+		820ms
+		cubic-bezier(.22, 1, .36, 1)
+		calc(
+			var(--cs-bubble-animation-delay) +
+			210ms
+		)
+		both;
+}
+
+/*//////////////EVENT PANEL//////////////////*/
+
+.cs-bubble.cs-event .cs-panel {
+	animation:
+		event-panel-reveal
+		var(--event-panel-duration)
+		cubic-bezier(.22, 1, .36, 1)
+		calc(
+			var(--cs-bubble-animation-delay) +
+			var(--event-panel-delay)
+		)
+		both;
+}
+
+/*//////////////EVENT BACKGROUND//////////////////*/
+
+.cs-bubble.cs-event .cs-panel::after {
+	content: none;
+}
+
+/*//////////////EVENT BORDER PRIORITY//////////////////*/
+
+.cs-bubble.cs-event.cs-mod .cs-panel::before,
+.cs-bubble.cs-event.cs-broadcaster .cs-panel::before {
+	background: var(--static);
+	background-size: auto;
+	animation: none;
+}
+
+.cs-bubble.cs-event.cs-vip .cs-panel::after,
+.cs-bubble.cs-event.cs-mod .cs-panel::after,
+.cs-bubble.cs-event.cs-broadcaster .cs-panel::after {
+	content: none;
+}
+
+.cs-events {
+	position: relative;
+	z-index: 1;
+}
+
+/*//////////////RTL//////////////////*/
+
+.cs-bubble.cs-direction-rtl .cs-panel {
+	grid-template-columns:
+		minmax(0, 1fr)
+		max-content;
+
+	grid-template-areas: "m u";
+
+	text-align: right;
+}
+
+.cs-bubble.cs-direction-rtl .cs-user,
+.cs-bubble.cs-direction-rtl .cs-message {
+	justify-content: flex-end;
+	text-align: right;
+}
+
+.cs-bubble.cs-direction-rtl .cs-avatar-stage {
+	left: auto;
+	right: 0;
+
+	transform:
+		translate3d(
+			30px,
+			-50%,
+			0
+		);
+
+	animation-name:
+		avatar-in-rtl;
+}
+
+.cs-bubble.cs-direction-rtl:is(
+	.cs-sub,
+	.cs-vip,
+	.cs-mod,
+	.cs-broadcaster
+) .cs-panel,
+.cs-bubble.cs-direction-rtl:has(
+	.cs-sub,
+	.cs-vip,
+	.cs-mod,
+	.cs-broadcaster
+) .cs-panel {
+	animation-name:
+		panel-push-rtl;
+}
+
+/*//////////////EVENT RTL//////////////////*/
+
+.cs-bubble.cs-event.cs-direction-rtl .cs-event-tag {
+	left: auto;
+	right: 0;
+}
+
+.cs-bubble.cs-event.cs-direction-rtl .cs-panel {
+	animation-name:
+		event-panel-reveal-rtl;
+}
+
+/*//////////////VISIBILITY//////////////////*/
+
+.cs-bubble.cs-avatar-hidden .cs-avatar-stage {
+	display: none;
+}
+
+.cs-bubble.cs-avatar-hidden:not(.cs-event) {
+	padding-inline-end: 0;
+	padding-inline-start: 0;
+}
+
+.cs-bubble.cs-avatar-hidden:not(.cs-event) .cs-panel {
+	animation: none;
+}
+
+.cs-bubble.cs-avatar-hidden.cs-event .cs-event-tag {
+	display: block;
+}
+
+/*//////////////NORMAL PUSH//////////////////*/
+
+@keyframes panel-push {
+	from {
+		transform:
+			translateX(0);
+	}
+
+	to {
+		transform:
+			translateX(
+				var(--avatar-push-safe)
+			);
+	}
+}
+
+@keyframes panel-push-rtl {
+	from {
+		transform:
+			translateX(0);
+	}
+
+	to {
+		transform:
+			translateX(
+				calc(
+					var(--avatar-push-safe) *
+					-1
+				)
+			);
+	}
+}
+
+/*//////////////AVATAR REVEAL//////////////////*/
+
+@keyframes avatar-in {
+	from {
+		transform:
+			translate3d(
+				-30px,
+				-50%,
+				0
+			);
+
+		opacity: 0;
+	}
+
+	to {
+		transform:
+			translate3d(
+				0,
+				-50%,
+				0
+			);
+
+		opacity: 1;
+	}
+}
+
+@keyframes avatar-in-rtl {
+	from {
+		transform:
+			translate3d(
+				30px,
+				-50%,
+				0
+			);
+
+		opacity: 0;
+	}
+
+	to {
+		transform:
+			translate3d(
+				0,
+				-50%,
+				0
+			);
+
+		opacity: 1;
+	}
+}
+
+/*//////////////EVENT TAG INTRO//////////////////*/
+
+@keyframes event-tag-intro {
+	0% {
+		inline-size:
+			var(--event-tag-width-safe);
+
+		opacity: 0;
+
+		transform:
+			translate3d(
+				-34px,
+				-50%,
+				0
+			)
+			scale(.9);
+
+		animation-timing-function:
+			cubic-bezier(.16, 1, .3, 1);
+	}
+
+	28% {
+		inline-size:
+			min(
+				var(--event-tag-intro-width),
+				100%
+			);
+
+		opacity: 1;
+
+		transform:
+			translate3d(
+				0,
+				-50%,
+				0
+			)
+			scale(1.025);
+
+		animation-timing-function:
+			cubic-bezier(.22, 1, .36, 1);
+	}
+
+	38% {
+		inline-size:
+			min(
+				var(--event-tag-intro-width),
+				100%
+			);
+
+		transform:
+			translate3d(
+				0,
+				-50%,
+				0
+			)
+			scale(1);
+
+		animation-timing-function:
+			linear;
+	}
+
+	60% {
+		inline-size:
+			min(
+				var(--event-tag-intro-width),
+				100%
+			);
+
+		opacity: 1;
+
+		transform:
+			translate3d(
+				0,
+				-50%,
+				0
+			)
+			scale(1);
+
+		animation-timing-function:
+			cubic-bezier(.65, 0, .35, 1);
+	}
+
+	100% {
+		inline-size:
+			var(--event-tag-width-safe);
+
+		opacity: 1;
+
+		transform:
+			translate3d(
+				0,
+				-50%,
+				0
+			)
+			scale(1);
+	}
+}
+
+/*//////////////EVENT LABEL INTRO//////////////////*/
+
+@keyframes event-label-intro {
+	0% {
+		font-size: 11px;
+		letter-spacing: .9px;
+
+		opacity: 0;
+
+		transform: scale(.92);
+
+		animation-timing-function:
+			cubic-bezier(.16, 1, .3, 1);
+	}
+
+	28% {
+		font-size: 17px;
+		letter-spacing: 1.8px;
+
+		opacity: 1;
+
+		transform: scale(1.02);
+
+		animation-timing-function:
+			cubic-bezier(.22, 1, .36, 1);
+	}
+
+	38% {
+		font-size: 17px;
+		letter-spacing: 1.7px;
+
+		transform: scale(1);
+
+		animation-timing-function:
+			linear;
+	}
+
+	60% {
+		font-size: 17px;
+		letter-spacing: 1.7px;
+
+		opacity: 1;
+
+		transform: scale(1);
+
+		animation-timing-function:
+			cubic-bezier(.65, 0, .35, 1);
+	}
+
+	100% {
+		font-size: 11px;
+		letter-spacing: .9px;
+
+		opacity: 1;
+
+		transform: scale(1);
+	}
+}
+
+/*//////////////EVENT PANEL REVEAL//////////////////*/
+
+@keyframes event-panel-reveal {
+	0% {
+		opacity: 0;
+
+		transform:
+			translateX(
+				calc(
+					var(--event-tag-width-safe) -
+					18px
+				)
+			);
+
+		clip-path:
+			inset(
+				0 100% 0 0
+				round var(--cs-bubble-border-radius)
+			);
+	}
+
+	18% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 1;
+
+		transform:
+			translateX(
+				var(--event-push-safe)
+			);
+
+		clip-path:
+			inset(
+				0 0 0 0
+				round var(--cs-bubble-border-radius)
+			);
+	}
+}
+
+@keyframes event-panel-reveal-rtl {
+	0% {
+		opacity: 0;
+
+		transform:
+			translateX(
+				calc(
+					(
+						var(--event-tag-width-safe) -
+						18px
+					) *
+					-1
+				)
+			);
+
+		clip-path:
+			inset(
+				0 0 0 100%
+				round var(--cs-bubble-border-radius)
+			);
+	}
+
+	18% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 1;
+
+		transform:
+			translateX(
+				calc(
+					var(--event-push-safe) *
+					-1
+				)
+			);
+
+		clip-path:
+			inset(
+				0 0 0 0
+				round var(--cs-bubble-border-radius)
+			);
+	}
+}
+
+/*//////////////EVENT SHEEN//////////////////*/
+
+@keyframes event-tag-sheen {
+	0% {
+		transform:
+			rotate(12deg)
+			translateX(-240%);
+
+		opacity: 0;
+	}
+
+	18% {
+		opacity: 1;
+	}
+
+	72% {
+		opacity: 1;
+	}
+
+	100% {
+		transform:
+			rotate(12deg)
+			translateX(760%);
+
+		opacity: 0;
+	}
+}
+
+/*//////////////EVENT TAG FLOW//////////////////*/
+
+@keyframes event-tag-flow {
+	from {
+		background-position:
+			0 0,
+			0% 50%;
+	}
+
+	to {
+		background-position:
+			0 0,
+			400% 50%;
+	}
+}
+
+/*//////////////VIP FLOW//////////////////*/
+
+@keyframes vip-flow {
+	from {
+		background-position:
+			0 0,
+			0% 50%;
+	}
+
+	to {
+		background-position:
+			0 0,
+			400% 50%;
+	}
+}
+
+/*//////////////STANDARD BORDER FLOW//////////////////*/
+
+@keyframes border-flow {
+	from {
+		background-position:
+			0% 50%;
+	}
+
+	to {
+		background-position:
+			400% 50%;
+	}
+}</style><link rel="stylesheet" href="/assets/stream/chat.css">
+<body><main id="stream-chat" class="cs-chat cs-chat--bottom-up" data-template="chromatic-flow" data-avatar="left"></main>
+<template id="bubble"><div class="cs-bubble" style="--cs-usercolor:{{usercolor}};">
+	<div class="cs-avatar-stage">
+		<div class="cs-avatar">{{avatar}}</div>
+	</div>
+
+	<div class="cs-event-tag"></div>
+
+	<div class="cs-panel-entry">
+		<div class="cs-panel">
+			<div class="cs-header">
+				<div class="cs-user">
+					<span class="cs-badges">{{badges}}</span>
+
+					<span class="cs-username">
+						<span class="cs-pronouns">{{pronouns}}</span>
+						{{username}}
+					</span>
+				</div>
+			</div>
+
+			<div class="cs-content">
+				<span class="cs-user--inline">
+					<span class="cs-badges cs-badges--inline">
+						{{badges}}
+					</span>
+
+					<span class="cs-username--inline">
+						<span class="cs-pronouns">{{pronouns}}</span>
+						{{username}}
+					</span>
+				</span>
+
+				<div class="cs-message">{{message}}</div>
+			</div>
+		</div>
+	</div>
+</div></template><script src="/assets/stream/chat.js" defer></script></body></html>

@@ -1,0 +1,2566 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://cdn.chatstyle.gg; base-uri 'none'; form-action 'none'">
+<title>Prism Shift</title><link rel="stylesheet" href="/assets/skins/shared/cad414f221929ba99d52.css"><link rel="stylesheet" href="/assets/skins/shared/238d0b760d93ce311d0c.css">
+<style>
+
+
+/*//////////////BASE//////////////*/
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+
+.cs-bubble,
+.cs-bubble *,
+.cs-bubble::before,
+.cs-bubble::after {
+    box-sizing: border-box;
+}
+
+
+/*//////////////BUBBLE//////////////*/
+
+.cs-bubble {
+    --prism-ink: #171521;
+    --prism-violet: #7657ff;
+    --prism-cyan: #52e5ff;
+    --prism-pink: #ff62bd;
+
+    /*//////////////DESIGN DEFAULTS//////////////*/
+
+    --cs-bubble-padding-top: 12px;
+    --cs-bubble-padding-right: 16px;
+    --cs-bubble-padding-bottom: 13px;
+    --cs-bubble-padding-left: 16px;
+
+    --cs-bubble-background-color: #fffdfb;
+
+    --cs-bubble-border-width: 1px;
+    --cs-bubble-border-style: solid;
+    --cs-bubble-border-color: rgba(255, 255, 255, .88);
+
+    --cs-bubble-border-radius-top-left: 10px;
+    --cs-bubble-border-radius-top-right: 26px;
+    --cs-bubble-border-radius-bottom-right: 26px;
+    --cs-bubble-border-radius-bottom-left: 20px;
+
+    --cs-avatar-size: 38px;
+    --cs-avatar-padding: 0px;
+    --cs-avatar-background-color: rgba(255, 255, 255, .36);
+
+    --cs-avatar-border-width: 1px;
+    --cs-avatar-border-style: solid;
+
+    --cs-avatar-border-color:
+        color-mix(
+            in srgb,
+            var(--cs-usercolor) 30%,
+            white
+        );
+
+    --cs-avatar-border-radius: 11px;
+
+    --cs-username-padding-top: 5px;
+    --cs-username-padding-right: 10px;
+    --cs-username-padding-bottom: 5px;
+    --cs-username-padding-left: 10px;
+
+    --cs-username-background-color: var(--cs-usercolor);
+
+    --cs-username-border-width: 1px;
+    --cs-username-border-style: solid;
+    --cs-username-border-color: rgba(255, 255, 255, .48);
+
+    --cs-username-border-radius-top-left: 8px;
+    --cs-username-border-radius-top-right: 16px;
+    --cs-username-border-radius-bottom-right: 16px;
+    --cs-username-border-radius-bottom-left: 8px;
+
+    --cs-username-font-color: #ffffff;
+    --cs-username-font-size: 13px;
+    --cs-username-font-weight: 800;
+
+    --cs-message-padding: 0px;
+    --cs-message-background-color: transparent;
+    --cs-message-border-width: 0px;
+
+    --cs-message-font-color: var(--prism-ink);
+    --cs-message-font-size: 15px;
+    --cs-message-font-weight: 570;
+
+    --cs-pronouns-font-color: currentColor;
+    --cs-pronouns-background-color: rgba(255, 255, 255, .18);
+
+    /*//////////////DEFAULT GEOMETRY//////////////*/
+
+    --ring-x: calc(100% - 68px);
+    --ring-y: -54px;
+    --ring-size: 126px;
+    --ring-rotate: -10deg;
+
+    --slab-x: -40px;
+    --slab-y: calc(100% - 45px);
+    --slab-width: 120px;
+    --slab-height: 76px;
+    --slab-rotate: 18deg;
+
+    --diamond-x: 77%;
+    --diamond-y: 48%;
+    --diamond-size: 48px;
+    --diamond-rotate: 45deg;
+
+    --beam-x: 23%;
+    --beam-y: 8px;
+    --beam-width: 108px;
+    --beam-rotate: -4deg;
+
+    --orb-x: 49%;
+    --orb-y: 38%;
+    --orb-size: 44px;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    inline-size: fit-content;
+    min-inline-size: 180px;
+    max-inline-size: var(--cs-bubble-width, 400px);
+
+    flex-shrink: 0;
+
+    isolation: isolate;
+    overflow: visible;
+
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+
+    padding-block-start:
+        var(
+            --cs-bubble-padding-top,
+            var(--cs-bubble-padding, 12px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-bubble-padding-right,
+            var(--cs-bubble-padding, 16px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-bubble-padding-bottom,
+            var(--cs-bubble-padding, 13px)
+        );
+
+    padding-inline-start:
+        var(
+            --cs-bubble-padding-left,
+            var(--cs-bubble-padding, 16px)
+        );
+
+    animation: none;
+}
+
+
+/*//////////////DEPTH//////////////*/
+
+.cs-bubble::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    inset:
+        4px
+        -4px
+        -4px
+        4px;
+
+    pointer-events: none;
+
+    border-start-start-radius:
+        var(
+            --cs-bubble-border-radius-top-left,
+            var(--cs-bubble-border-radius, 10px)
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-bubble-border-radius-top-right,
+            var(--cs-bubble-border-radius, 26px)
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-bubble-border-radius-bottom-right,
+            var(--cs-bubble-border-radius, 26px)
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-bubble-border-radius-bottom-left,
+            var(--cs-bubble-border-radius, 20px)
+        );
+
+    background:
+        linear-gradient(
+            125deg,
+
+            var(--cs-usercolor),
+
+            color-mix(
+                in srgb,
+                var(--cs-usercolor) 48%,
+                var(--prism-violet)
+            ) 48%,
+
+            var(--prism-cyan)
+        );
+
+    box-shadow:
+        0 10px 22px
+        rgba(17, 19, 46, .16);
+
+    opacity: 0;
+
+    transform:
+        translate3d(-8px, 7px, 0)
+        rotate(-1deg)
+        scale(.96);
+
+    animation:
+        prism-depth-in
+        500ms
+        1000ms
+        cubic-bezier(.18, .78, .2, 1)
+        both;
+}
+
+
+/*//////////////VISIBLE BUBBLE SHELL//////////////*/
+
+.cs-prism-art {
+    position: absolute;
+    z-index: 0;
+
+    inset: 0;
+
+    pointer-events: none;
+    overflow: hidden;
+
+    background-color:
+        var(
+            --cs-bubble-background-color,
+            #fffdfb
+        );
+
+    background-image:
+        radial-gradient(
+            circle at 8% 0%,
+
+            color-mix(
+                in srgb,
+                var(--cs-usercolor) 24%,
+                transparent
+            ),
+
+            transparent 44%
+        ),
+
+        radial-gradient(
+            circle at 100% 100%,
+
+            rgba(82, 229, 255, .14),
+
+            transparent 46%
+        ),
+
+        linear-gradient(
+            135deg,
+
+            rgba(255, 255, 255, .22),
+
+            rgba(247, 243, 255, .13) 52%,
+
+            rgba(237, 251, 255, .20)
+        ),
+
+        var(
+            --cs-bubble-background-gradient,
+            none
+        );
+
+    background-repeat: no-repeat;
+
+    border-width:
+        var(
+            --cs-bubble-border-width,
+            1px
+        );
+
+    border-style:
+        var(
+            --cs-bubble-border-style,
+            solid
+        );
+
+    border-color:
+        var(
+            --cs-bubble-border-color,
+            rgba(255, 255, 255, .88)
+        );
+
+    border-start-start-radius:
+        var(
+            --cs-bubble-border-radius-top-left,
+            var(--cs-bubble-border-radius, 10px)
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-bubble-border-radius-top-right,
+            var(--cs-bubble-border-radius, 26px)
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-bubble-border-radius-bottom-right,
+            var(--cs-bubble-border-radius, 26px)
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-bubble-border-radius-bottom-left,
+            var(--cs-bubble-border-radius, 20px)
+        );
+
+    box-shadow:
+        var(--cs-bubble-box-shadow-inset,)
+        var(--cs-bubble-box-shadow-offset-x, 0px)
+        var(--cs-bubble-box-shadow-offset-y, 12px)
+        var(--cs-bubble-box-shadow-blur-radius, 26px)
+        var(--cs-bubble-box-shadow-spread-radius, 0px)
+        var(
+            --cs-bubble-box-shadow-color,
+            rgba(17, 19, 46, .13)
+        );
+
+    opacity: 0;
+
+    transform-origin: center;
+
+    animation:
+        prism-shell-in
+        500ms
+        1000ms
+        cubic-bezier(.18, .78, .2, 1)
+        both;
+}
+
+
+/*//////////////INNER WASH//////////////*/
+
+.cs-prism-art::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            135deg,
+
+            rgba(255, 255, 255, .18),
+
+            transparent 37%,
+
+            rgba(118, 87, 255, .035) 66%,
+
+            rgba(82, 229, 255, .07)
+        );
+}
+
+
+/*//////////////INNER RIM//////////////*/
+
+.cs-prism-rim {
+    position: absolute;
+    z-index: 1;
+
+    inset: 5px;
+
+    pointer-events: none;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, .42);
+
+    border-radius: inherit;
+
+    opacity: 0;
+
+    transform:
+        scale(.95);
+
+    animation:
+        prism-rim-in
+        260ms
+        1520ms
+        cubic-bezier(.18, .78, .2, 1)
+        both;
+}
+
+
+/*//////////////SHAPES BASE//////////////*/
+
+.cs-prism-shape {
+    position: absolute;
+    z-index: 1;
+
+    display: block;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transform-origin: center;
+
+    animation-duration: 300ms;
+
+    animation-timing-function:
+        cubic-bezier(.16, .8, .2, 1);
+
+    animation-fill-mode: both;
+}
+
+
+/*//////////////RING//////////////*/
+
+.cs-prism-ring {
+    inset-inline-start: var(--ring-x);
+    inset-block-start: var(--ring-y);
+
+    inline-size: var(--ring-size);
+    block-size: var(--ring-size);
+
+    border:
+        14px solid
+        color-mix(
+            in srgb,
+            var(--cs-usercolor) 42%,
+            transparent
+        );
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 7px
+        color-mix(
+            in srgb,
+            var(--prism-cyan) 18%,
+            transparent
+        ),
+
+        inset 0 0 0 1px
+        rgba(255, 255, 255, .32);
+
+    animation-name:
+        prism-ring-in;
+
+    animation-delay:
+        1580ms;
+}
+
+
+/*//////////////SLAB//////////////*/
+
+.cs-prism-slab {
+    inset-inline-start: var(--slab-x);
+    inset-block-start: var(--slab-y);
+
+    inline-size: var(--slab-width);
+    block-size: var(--slab-height);
+
+    border-radius: 27px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, .40);
+
+    background:
+        linear-gradient(
+            135deg,
+
+            color-mix(
+                in srgb,
+                var(--prism-pink) 45%,
+                transparent
+            ),
+
+            color-mix(
+                in srgb,
+                var(--cs-usercolor) 34%,
+                transparent
+            ) 48%,
+
+            color-mix(
+                in srgb,
+                var(--prism-cyan) 42%,
+                transparent
+            )
+        );
+
+    animation-name:
+        prism-slab-in;
+
+    animation-delay:
+        1660ms;
+}
+
+
+/*//////////////DIAMOND//////////////*/
+
+.cs-prism-diamond {
+    inset-inline-start: var(--diamond-x);
+    inset-block-start: var(--diamond-y);
+
+    inline-size: var(--diamond-size);
+    block-size: var(--diamond-size);
+
+    border-radius: 8px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, .52);
+
+    background:
+        linear-gradient(
+            135deg,
+
+            color-mix(
+                in srgb,
+                var(--cs-usercolor) 42%,
+                white
+            ),
+
+            color-mix(
+                in srgb,
+                var(--prism-cyan) 32%,
+                white
+            )
+        );
+
+    animation-name:
+        prism-diamond-in;
+
+    animation-delay:
+        1740ms;
+}
+
+
+/*//////////////BEAM//////////////*/
+
+.cs-prism-beam {
+    inset-inline-start: var(--beam-x);
+    inset-block-start: var(--beam-y);
+
+    inline-size: var(--beam-width);
+    block-size: 12px;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            90deg,
+
+            transparent,
+
+            color-mix(
+                in srgb,
+                var(--cs-usercolor) 52%,
+                transparent
+            ) 18%,
+
+            rgba(255, 255, 255, .64) 50%,
+
+            color-mix(
+                in srgb,
+                var(--prism-cyan) 50%,
+                transparent
+            ) 82%,
+
+            transparent
+        );
+
+    box-shadow:
+        0 0 0 1px
+        rgba(255, 255, 255, .14);
+
+    animation-name:
+        prism-beam-in;
+
+    animation-delay:
+        1820ms;
+}
+
+
+/*//////////////ORB//////////////*/
+
+.cs-prism-orb {
+    inset-inline-start: var(--orb-x);
+    inset-block-start: var(--orb-y);
+
+    inline-size: var(--orb-size);
+    block-size: var(--orb-size);
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, .26);
+
+    background:
+        radial-gradient(
+            circle at 31% 27%,
+
+            rgba(255, 255, 255, .90),
+
+            rgba(255, 255, 255, .36) 22%,
+
+            color-mix(
+                in srgb,
+                var(--cs-usercolor) 42%,
+                transparent
+            ) 50%,
+
+            color-mix(
+                in srgb,
+                var(--prism-cyan) 30%,
+                transparent
+            ) 69%,
+
+            transparent 72%
+        );
+
+    animation-name:
+        prism-orb-in;
+
+    animation-delay:
+        1900ms;
+}
+
+
+/*//////////////SHINE//////////////*/
+
+.cs-prism-shine {
+    position: absolute;
+    z-index: 2;
+
+    inset-block-start: -25%;
+    inset-inline-start: -34%;
+
+    inline-size: 23%;
+    block-size: 150%;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+
+            transparent,
+
+            rgba(255, 255, 255, .08) 22%,
+
+            rgba(255, 255, 255, .52) 47%,
+
+            rgba(255, 255, 255, .78) 53%,
+
+            color-mix(
+                in srgb,
+                var(--prism-cyan) 20%,
+                white
+            ) 61%,
+
+            transparent
+        );
+
+    transform:
+        skewX(-18deg);
+
+    animation:
+        prism-shine-in
+        340ms
+        2230ms
+        cubic-bezier(.2, .72, .24, 1)
+        both;
+}
+
+
+/*//////////////NORMAL GEOMETRY//////////////*/
+
+.cs-bubble:not(.cs-sub):not(.cs-vip):not(.cs-mod):not(.cs-broadcaster) {
+    --ring-x: calc(100% - 68px);
+    --ring-y: -54px;
+    --ring-size: 126px;
+    --ring-rotate: -10deg;
+
+    --slab-x: -40px;
+    --slab-y: calc(100% - 45px);
+    --slab-width: 120px;
+    --slab-height: 76px;
+    --slab-rotate: 18deg;
+
+    --diamond-x: 77%;
+    --diamond-y: 48%;
+    --diamond-size: 48px;
+    --diamond-rotate: 45deg;
+
+    --beam-x: 23%;
+    --beam-y: 8px;
+    --beam-width: 108px;
+    --beam-rotate: -4deg;
+
+    --orb-x: 49%;
+    --orb-y: 38%;
+    --orb-size: 44px;
+}
+
+
+/*//////////////SUBSCRIBER//////////////*/
+
+.cs-bubble.cs-sub:not(.cs-vip):not(.cs-mod):not(.cs-broadcaster) {
+    --ring-x: -52px;
+    --ring-y: calc(100% - 72px);
+    --ring-size: 118px;
+    --ring-rotate: 9deg;
+
+    --slab-x: -10px;
+    --slab-y: calc(100% - 49px);
+    --slab-width: 136px;
+    --slab-height: 68px;
+    --slab-rotate: -12deg;
+
+    --diamond-x: 80%;
+    --diamond-y: -12px;
+    --diamond-size: 52px;
+    --diamond-rotate: 45deg;
+
+    --beam-x: 31%;
+    --beam-y: 20%;
+    --beam-width: 132px;
+    --beam-rotate: 11deg;
+
+    --orb-x: 72%;
+    --orb-y: 23%;
+    --orb-size: 47px;
+}
+
+
+/*//////////////VIP//////////////*/
+
+.cs-bubble.cs-vip:not(.cs-mod):not(.cs-broadcaster) {
+    --ring-x: 29%;
+    --ring-y: -82px;
+    --ring-size: 150px;
+    --ring-rotate: 0deg;
+
+    --slab-x: 64%;
+    --slab-y: calc(100% - 51px);
+    --slab-width: 136px;
+    --slab-height: 72px;
+    --slab-rotate: -18deg;
+
+    --diamond-x: -21px;
+    --diamond-y: 38%;
+    --diamond-size: 60px;
+    --diamond-rotate: 45deg;
+
+    --beam-x: 30%;
+    --beam-y: 17%;
+    --beam-width: 145px;
+    --beam-rotate: -8deg;
+
+    --orb-x: 61%;
+    --orb-y: 18%;
+    --orb-size: 50px;
+}
+
+
+/*//////////////MODERATOR//////////////*/
+
+.cs-bubble.cs-mod:not(.cs-broadcaster) {
+    --ring-x: -54px;
+    --ring-y: -51px;
+    --ring-size: 122px;
+    --ring-rotate: 0deg;
+
+    --slab-x: 63%;
+    --slab-y: calc(100% - 51px);
+    --slab-width: 130px;
+    --slab-height: 70px;
+    --slab-rotate: 16deg;
+
+    --diamond-x: 82%;
+    --diamond-y: 5px;
+    --diamond-size: 50px;
+    --diamond-rotate: 45deg;
+
+    --beam-x: 14%;
+    --beam-y: 53%;
+    --beam-width: 152px;
+    --beam-rotate: -17deg;
+
+    --orb-x: 35%;
+    --orb-y: 24%;
+    --orb-size: 46px;
+}
+
+
+/*//////////////BROADCASTER//////////////*/
+
+.cs-bubble.cs-broadcaster {
+    --ring-x: calc(100% - 83px);
+    --ring-y: -45px;
+    --ring-size: 138px;
+    --ring-rotate: 0deg;
+
+    --slab-x: -49px;
+    --slab-y: 23%;
+    --slab-width: 146px;
+    --slab-height: 76px;
+    --slab-rotate: -8deg;
+
+    --diamond-x: 52%;
+    --diamond-y: 69%;
+    --diamond-size: 55px;
+    --diamond-rotate: 45deg;
+
+    --beam-x: 16%;
+    --beam-y: 19%;
+    --beam-width: 160px;
+    --beam-rotate: 4deg;
+
+    --orb-x: 80%;
+    --orb-y: 49%;
+    --orb-size: 49px;
+}
+
+
+/*//////////////RTL ART//////////////*/
+
+.cs-bubble.cs-direction-rtl .cs-prism-art {
+    transform: scaleX(-1);
+}
+
+
+/*//////////////CONTENT LAYERS//////////////*/
+
+.cs-header,
+.cs-content {
+    position: relative;
+    z-index: 3;
+}
+
+
+/*//////////////HEADER//////////////*/
+
+.cs-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 9px;
+
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+
+    margin-block-end: 8px;
+}
+
+
+/*//////////////AVATAR LEFT//////////////*/
+
+.cs-bubble.cs-avatar-position-left .cs-header {
+    flex-direction: row;
+}
+
+
+/*//////////////AVATAR RIGHT//////////////*/
+
+.cs-bubble.cs-avatar-position-right .cs-header {
+    flex-direction: row-reverse;
+}
+
+
+.cs-bubble.cs-avatar-position-right .cs-user {
+    flex-direction: row-reverse;
+}
+
+
+/*//////////////AVATAR CENTER//////////////*/
+
+.cs-bubble.cs-avatar-position-center .cs-header {
+    flex-direction: row;
+
+    align-self: center;
+    justify-content: center;
+
+    text-align: left;
+}
+
+
+/*//////////////EMPTY HEADER//////////////*/
+
+.cs-bubble.cs-avatar-hidden.cs-username-position-inline .cs-header {
+    display: none;
+}
+
+
+/*//////////////AVATAR//////////////*/
+
+.cs-avatar {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    opacity: 0;
+
+    animation:
+        prism-avatar-wrap-in
+        360ms
+        2600ms
+        cubic-bezier(.18, .78, .2, 1)
+        both;
+}
+
+
+.cs-avatar img {
+    display: block;
+
+    flex: 0 0 auto;
+
+    animation:
+        prism-avatar-in
+        var(--cs-avatar-animation-duration, 400ms)
+        2600ms
+        var(
+            --cs-avatar-animation-timing-function,
+            cubic-bezier(.18, .78, .2, 1)
+        )
+        both;
+}
+
+
+/*//////////////USER WRAPPER//////////////*/
+
+.cs-user {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+
+    flex: 0 1 auto;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: 0;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    opacity: 0;
+
+    transform-origin: left center;
+
+    animation:
+        prism-user-wrap-in
+        360ms
+        2680ms
+        cubic-bezier(.18, .78, .2, 1)
+        both;
+}
+
+
+/*//////////////BADGES//////////////*/
+
+.cs-badges {
+    display: inline-flex;
+    align-items: center;
+
+    flex: 0 0 auto;
+
+    gap: 3px;
+
+    inline-size: fit-content;
+
+    opacity: 0;
+
+    transform-origin: center;
+
+    animation:
+        prism-badges-in
+        300ms
+        2760ms
+        cubic-bezier(.18, .78, .2, 1)
+        both;
+}
+
+
+.cs-badges:empty {
+    display: none;
+}
+
+
+/*//////////////USERNAME PILL//////////////*/
+
+.cs-username {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 4px;
+
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+
+    flex: 0 1 auto;
+
+    padding-block-start:
+        var(
+            --cs-username-padding-top,
+            var(--cs-username-padding, 5px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-username-padding-right,
+            var(--cs-username-padding, 10px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-username-padding-bottom,
+            var(--cs-username-padding, 5px)
+        );
+
+    padding-inline-start:
+        var(
+            --cs-username-padding-left,
+            var(--cs-username-padding, 10px)
+        );
+
+    color:
+        var(
+            --cs-username-font-color,
+            #ffffff
+        );
+
+    background-color:
+        var(
+            --cs-username-background-color,
+            var(--cs-usercolor)
+        );
+
+    background-image:
+        var(
+            --cs-username-background-gradient,
+
+            linear-gradient(
+                110deg,
+
+                rgba(255, 255, 255, .08),
+
+                transparent 38%,
+
+                color-mix(
+                    in srgb,
+                    var(--prism-violet) 28%,
+                    transparent
+                ) 70%,
+
+                color-mix(
+                    in srgb,
+                    var(--prism-cyan) 24%,
+                    transparent
+                )
+            )
+        );
+
+    background-repeat: no-repeat;
+
+    border-width:
+        var(
+            --cs-username-border-width,
+            1px
+        );
+
+    border-style:
+        var(
+            --cs-username-border-style,
+            solid
+        );
+
+    border-color:
+        var(
+            --cs-username-border-color,
+            rgba(255, 255, 255, .48)
+        );
+
+    border-start-start-radius:
+        var(
+            --cs-username-border-radius-top-left,
+            var(--cs-username-border-radius, 8px)
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-username-border-radius-top-right,
+            var(--cs-username-border-radius, 16px)
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-username-border-radius-bottom-right,
+            var(--cs-username-border-radius, 16px)
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-username-border-radius-bottom-left,
+            var(--cs-username-border-radius, 8px)
+        );
+
+    box-shadow:
+        var(--cs-username-box-shadow-inset,)
+        var(--cs-username-box-shadow-offset-x, 0px)
+        var(--cs-username-box-shadow-offset-y, 5px)
+        var(--cs-username-box-shadow-blur-radius, 12px)
+        var(--cs-username-box-shadow-spread-radius, 0px)
+        var(
+            --cs-username-box-shadow-color,
+            color-mix(
+                in srgb,
+                var(--cs-usercolor) 22%,
+                transparent
+            )
+        );
+
+    font-family:
+        var(
+            --cs-username-font-family,
+            Inter
+        ),
+        sans-serif;
+
+    font-size:
+        var(
+            --cs-username-font-size,
+            13px
+        );
+
+    font-weight:
+        var(
+            --cs-username-font-weight,
+            800
+        );
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    opacity: 0;
+
+    transform-origin: left center;
+
+    animation:
+        prism-name-in
+        340ms
+        2840ms
+        cubic-bezier(.18, .78, .2, 1)
+        both;
+}
+
+
+/*//////////////INLINE USER WRAPPER//////////////*/
+
+.cs-bubble.cs-username-position-inline .cs-user--inline {
+    position: relative;
+    z-index: 3;
+
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    inline-size: fit-content;
+    max-inline-size: 100%;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: 0;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    opacity: 0;
+
+    transform-origin: left center;
+
+    animation:
+        prism-user-wrap-in
+        360ms
+        2680ms
+        cubic-bezier(.18, .78, .2, 1)
+        both;
+}
+
+
+/*//////////////INLINE BADGES//////////////*/
+
+.cs-badges--inline {
+    display: inline-flex;
+    align-items: center;
+
+    flex: 0 0 auto;
+
+    gap: 3px;
+
+    inline-size: fit-content;
+
+    opacity: 0;
+
+    transform-origin: center;
+
+    animation:
+        prism-badges-in
+        300ms
+        2760ms
+        cubic-bezier(.18, .78, .2, 1)
+        both;
+}
+
+
+.cs-badges--inline:empty {
+    display: none;
+}
+
+
+/*//////////////INLINE USERNAME PILL//////////////*/
+
+.cs-bubble.cs-username-position-inline .cs-username--inline {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 4px;
+
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+
+    flex: 0 1 auto;
+
+    padding-block-start:
+        var(
+            --cs-username-padding-top,
+            var(--cs-username-padding, 5px)
+        );
+
+    padding-inline-end:
+        var(
+            --cs-username-padding-right,
+            var(--cs-username-padding, 10px)
+        );
+
+    padding-block-end:
+        var(
+            --cs-username-padding-bottom,
+            var(--cs-username-padding, 5px)
+        );
+
+    padding-inline-start:
+        var(
+            --cs-username-padding-left,
+            var(--cs-username-padding, 10px)
+        );
+
+    color:
+        var(
+            --cs-username-font-color,
+            #ffffff
+        );
+
+    background-color:
+        var(
+            --cs-username-background-color,
+            var(--cs-usercolor)
+        );
+
+    background-image:
+        var(
+            --cs-username-background-gradient,
+
+            linear-gradient(
+                110deg,
+
+                rgba(255, 255, 255, .08),
+
+                transparent 38%,
+
+                color-mix(
+                    in srgb,
+                    var(--prism-violet) 28%,
+                    transparent
+                ) 70%,
+
+                color-mix(
+                    in srgb,
+                    var(--prism-cyan) 24%,
+                    transparent
+                )
+            )
+        );
+
+    background-repeat: no-repeat;
+
+    border-width:
+        var(
+            --cs-username-border-width,
+            1px
+        );
+
+    border-style:
+        var(
+            --cs-username-border-style,
+            solid
+        );
+
+    border-color:
+        var(
+            --cs-username-border-color,
+            rgba(255, 255, 255, .48)
+        );
+
+    border-start-start-radius:
+        var(
+            --cs-username-border-radius-top-left,
+            var(--cs-username-border-radius, 8px)
+        );
+
+    border-start-end-radius:
+        var(
+            --cs-username-border-radius-top-right,
+            var(--cs-username-border-radius, 16px)
+        );
+
+    border-end-end-radius:
+        var(
+            --cs-username-border-radius-bottom-right,
+            var(--cs-username-border-radius, 16px)
+        );
+
+    border-end-start-radius:
+        var(
+            --cs-username-border-radius-bottom-left,
+            var(--cs-username-border-radius, 8px)
+        );
+
+    box-shadow:
+        var(--cs-username-box-shadow-inset,)
+        var(--cs-username-box-shadow-offset-x, 0px)
+        var(--cs-username-box-shadow-offset-y, 5px)
+        var(--cs-username-box-shadow-blur-radius, 12px)
+        var(--cs-username-box-shadow-spread-radius, 0px)
+        var(
+            --cs-username-box-shadow-color,
+            color-mix(
+                in srgb,
+                var(--cs-usercolor) 22%,
+                transparent
+            )
+        );
+
+    font-family:
+        var(
+            --cs-username-font-family,
+            Inter
+        ),
+        sans-serif;
+
+    font-size:
+        var(
+            --cs-username-font-size,
+            13px
+        );
+
+    font-weight:
+        var(
+            --cs-username-font-weight,
+            800
+        );
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    opacity: 0;
+
+    transform-origin: left center;
+
+    animation:
+        prism-name-in
+        340ms
+        2840ms
+        cubic-bezier(.18, .78, .2, 1)
+        both;
+}
+
+
+/*//////////////BADGE IMAGES//////////////*/
+
+.cs-badges img,
+.cs-badges--inline img {
+    object-fit: contain;
+
+    opacity: 0;
+
+    animation:
+        prism-badge-in
+        260ms
+        cubic-bezier(.16, .8, .2, 1)
+        both;
+}
+
+
+.cs-badges img:nth-child(1),
+.cs-badges--inline img:nth-child(1) {
+    animation-delay: 2780ms;
+}
+
+
+.cs-badges img:nth-child(2),
+.cs-badges--inline img:nth-child(2) {
+    animation-delay: 2815ms;
+}
+
+
+.cs-badges img:nth-child(3),
+.cs-badges--inline img:nth-child(3) {
+    animation-delay: 2850ms;
+}
+
+
+.cs-badges img:nth-child(4),
+.cs-badges--inline img:nth-child(4) {
+    animation-delay: 2885ms;
+}
+
+
+.cs-badges img:nth-child(n + 5),
+.cs-badges--inline img:nth-child(n + 5) {
+    animation-delay: 2920ms;
+}
+
+
+/*//////////////PRONOUNS//////////////*/
+
+.cs-pronouns {
+    display: inline-flex;
+    align-items: center;
+
+    margin-inline-end: 4px;
+
+    padding: 2px 5px;
+
+    border-radius: 999px;
+
+    color:
+        var(
+            --cs-pronouns-font-color,
+            currentColor
+        );
+
+    background-color:
+        var(
+            --cs-pronouns-background-color,
+            rgba(255, 255, 255, .18)
+        );
+
+    font-size: .7em;
+    font-weight: 700;
+
+    letter-spacing: .03em;
+
+    opacity: 0;
+
+    animation:
+        prism-pronouns-in
+        280ms
+        2910ms
+        cubic-bezier(.18, .78, .2, 1)
+        both;
+}
+
+
+/*//////////////CONTENT//////////////*/
+
+.cs-content {
+    position: relative;
+    z-index: 3;
+
+    min-inline-size: 0;
+    max-inline-size: 100%;
+
+    /*
+        Message benutzt unabhängig
+        vom Avatar die volle Breite.
+    */
+
+    padding-inline-start: 0;
+    padding-inline-end: 0;
+}
+
+
+/*//////////////NO AVATAR//////////////*/
+
+.cs-bubble.cs-avatar-hidden .cs-header {
+    gap: 0;
+}
+
+
+/*//////////////MESSAGE//////////////*/
+
+.cs-message {
+    position: relative;
+    z-index: 3;
+
+    min-inline-size: 0;
+    max-inline-size: 100%;
+
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+
+    opacity: 0;
+
+    animation:
+        prism-message-in
+        var(--cs-message-animation-duration, 460ms)
+        3020ms
+        var(
+            --cs-message-animation-timing-function,
+            cubic-bezier(.18, .78, .2, 1)
+        )
+        both;
+}
+
+
+/*//////////////EMOTES//////////////*/
+
+.cs-message .emote {
+    transform-origin: center;
+}
+
+
+/*//////////////EVENTS//////////////*/
+
+.cs-event .cs-avatar,
+.cs-event .cs-badges,
+.cs-event .cs-badges--inline,
+.cs-event .cs-pronouns {
+    display: none;
+}
+
+
+/*//////////////EVENT HEADER//////////////*/
+
+.cs-event .cs-header {
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: center;
+
+    inline-size: 100%;
+    max-inline-size: 100%;
+
+    margin-block-end: 7px;
+
+    text-align: center;
+}
+
+
+/*//////////////EVENT USER//////////////*/
+
+.cs-event .cs-user {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    inline-size: 100%;
+    max-inline-size: 100%;
+
+    flex: 1 1 100%;
+
+    text-align: center;
+}
+
+
+/*//////////////EVENT USERNAME//////////////*/
+
+.cs-event .cs-username {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    inline-size: fit-content;
+    max-inline-size: 100%;
+
+    margin-inline: auto;
+
+    white-space: normal;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+/*//////////////EVENT CONTENT//////////////*/
+
+.cs-event .cs-content {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    inline-size: 100%;
+    max-inline-size: 100%;
+
+    padding-inline-start: 0;
+    padding-inline-end: 0;
+
+    text-align: center;
+}
+
+
+/*//////////////EVENT MESSAGE//////////////*/
+
+.cs-event .cs-message {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    inline-size: 100%;
+    max-inline-size: 100%;
+
+    margin-inline: auto;
+
+    text-align: center;
+}
+
+
+/*//////////////EVENT INLINE MODE//////////////*/
+
+.cs-event.cs-username-position-inline .cs-header {
+    display: none;
+}
+
+
+.cs-event.cs-username-position-inline .cs-content {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    inline-size: 100%;
+
+    padding-inline-start: 0;
+    padding-inline-end: 0;
+
+    text-align: center;
+}
+
+
+.cs-event.cs-username-position-inline .cs-user--inline {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    inline-size: 100%;
+    max-inline-size: 100%;
+
+    margin: 0 0 7px;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: 0;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    text-align: center;
+}
+
+
+.cs-event.cs-username-position-inline .cs-username--inline {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    inline-size: fit-content;
+    max-inline-size: 100%;
+
+    margin-inline: auto;
+
+    white-space: normal;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+.cs-event.cs-username-position-inline .cs-message {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    inline-size: 100%;
+
+    margin-inline: auto;
+
+    text-align: center;
+}
+
+
+/*//////////////SHELL REVEAL//////////////*/
+
+@keyframes prism-shell-in {
+    0% {
+        opacity: 0;
+
+        clip-path:
+            inset(
+                46% 48%
+                round 26px
+            );
+
+        transform:
+            scale(.94);
+    }
+
+    35% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                20% 22%
+                round 24px
+            );
+
+        transform:
+            scale(.975);
+    }
+
+    72% {
+        clip-path:
+            inset(
+                0
+                round 22px
+            );
+
+        transform:
+            scale(1.006);
+    }
+
+    86% {
+        transform:
+            scale(.999);
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                0
+                round 0
+            );
+
+        transform:
+            scale(1);
+    }
+}
+
+
+/*//////////////DEPTH REVEAL//////////////*/
+
+@keyframes prism-depth-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(-8px, 7px, 0)
+            rotate(-1deg)
+            scale(.96);
+    }
+
+    65% {
+        opacity: .52;
+
+        transform:
+            translate3d(1px, 0, 0)
+            rotate(.8deg)
+            scale(1.008);
+    }
+
+    100% {
+        opacity: .50;
+
+        transform:
+            translate3d(0, 0, 0)
+            rotate(.65deg)
+            scale(1);
+    }
+}
+
+
+/*//////////////RIM REVEAL//////////////*/
+
+@keyframes prism-rim-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            scale(.95);
+    }
+
+    70% {
+        opacity: 1;
+
+        transform:
+            scale(1.006);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            scale(1);
+    }
+}
+
+
+/*//////////////RING REVEAL//////////////*/
+
+@keyframes prism-ring-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(18px, -12px, 0)
+            rotate(
+                calc(
+                    var(--ring-rotate)
+                    - 8deg
+                )
+            )
+            scale(.56);
+    }
+
+    68% {
+        opacity: 1;
+
+        transform:
+            translate3d(-.5px, .3px, 0)
+            rotate(
+                calc(
+                    var(--ring-rotate)
+                    + .8deg
+                )
+            )
+            scale(1.025);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            rotate(
+                var(--ring-rotate)
+            )
+            scale(1);
+    }
+}
+
+
+/*//////////////SLAB REVEAL//////////////*/
+
+@keyframes prism-slab-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(-18px, 12px, 0)
+            rotate(
+                calc(
+                    var(--slab-rotate)
+                    - 7deg
+                )
+            )
+            scale(.60);
+    }
+
+    68% {
+        opacity: 1;
+
+        transform:
+            translate3d(.5px, -.3px, 0)
+            rotate(
+                calc(
+                    var(--slab-rotate)
+                    + .7deg
+                )
+            )
+            scale(1.025);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            rotate(
+                var(--slab-rotate)
+            )
+            scale(1);
+    }
+}
+
+
+/*//////////////DIAMOND REVEAL//////////////*/
+
+@keyframes prism-diamond-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(12px, 9px, 0)
+            rotate(
+                calc(
+                    var(--diamond-rotate)
+                    - 8deg
+                )
+            )
+            scale(.56);
+    }
+
+    68% {
+        opacity: 1;
+
+        transform:
+            translate3d(-.4px, 0, 0)
+            rotate(
+                calc(
+                    var(--diamond-rotate)
+                    + .8deg
+                )
+            )
+            scale(1.03);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            rotate(
+                var(--diamond-rotate)
+            )
+            scale(1);
+    }
+}
+
+
+/*//////////////BEAM REVEAL//////////////*/
+
+@keyframes prism-beam-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(-18px, 0, 0)
+            rotate(
+                var(--beam-rotate)
+            )
+            scaleX(.15);
+    }
+
+    68% {
+        opacity: 1;
+
+        transform:
+            translate3d(.5px, 0, 0)
+            rotate(
+                var(--beam-rotate)
+            )
+            scaleX(1.025);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            rotate(
+                var(--beam-rotate)
+            )
+            scaleX(1);
+    }
+}
+
+
+/*//////////////ORB REVEAL//////////////*/
+
+@keyframes prism-orb-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(8px, 10px, 0)
+            scale(.48);
+    }
+
+    66% {
+        opacity: 1;
+
+        transform:
+            translate3d(-.3px, -.2px, 0)
+            scale(1.05);
+    }
+
+    84% {
+        transform:
+            scale(.995);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            scale(1);
+    }
+}
+
+
+/*//////////////SHINE REVEAL//////////////*/
+
+@keyframes prism-shine-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            skewX(-18deg)
+            translateX(0);
+    }
+
+    14% {
+        opacity: .44;
+    }
+
+    48% {
+        opacity: .58;
+    }
+
+    76% {
+        opacity: .20;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            skewX(-18deg)
+            translateX(680%);
+    }
+}
+
+
+/*//////////////AVATAR WRAPPER REVEAL//////////////*/
+
+@keyframes prism-avatar-wrap-in {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+
+/*//////////////AVATAR REVEAL//////////////*/
+
+@keyframes prism-avatar-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(-9px, 2px, 0)
+            rotate(-4deg)
+            scale(.72);
+    }
+
+    66% {
+        opacity: 1;
+
+        transform:
+            translate3d(.6px, 0, 0)
+            rotate(.5deg)
+            scale(1.035);
+    }
+
+    84% {
+        transform:
+            rotate(-.1deg)
+            scale(.997);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform: none;
+    }
+}
+
+
+/*//////////////USERNAME WRAPPER REVEAL//////////////*/
+
+@keyframes prism-user-wrap-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(-8px, 0, 0)
+            scaleX(.78);
+    }
+
+    62% {
+        opacity: 1;
+
+        transform:
+            translate3d(.5px, 0, 0)
+            scaleX(1.02);
+    }
+
+    82% {
+        transform:
+            translate3d(-.1px, 0, 0)
+            scaleX(.998);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform: none;
+    }
+}
+
+
+/*//////////////BADGES REVEAL//////////////*/
+
+@keyframes prism-badges-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(-5px, 0, 0)
+            scale(.82);
+    }
+
+    68% {
+        opacity: 1;
+
+        transform:
+            translate3d(.3px, 0, 0)
+            scale(1.025);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform: none;
+    }
+}
+
+
+/*//////////////BADGE REVEAL//////////////*/
+
+@keyframes prism-badge-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(-3px, 2px, 0)
+            rotate(-5deg)
+            scale(.55);
+    }
+
+    66% {
+        opacity: 1;
+
+        transform:
+            translate3d(.3px, 0, 0)
+            rotate(.5deg)
+            scale(1.06);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform: none;
+    }
+}
+
+
+/*//////////////USERNAME REVEAL//////////////*/
+
+@keyframes prism-name-in {
+    0% {
+        opacity: 0;
+
+        clip-path:
+            inset(
+                0
+                100%
+                0
+                0
+            );
+
+        transform:
+            translate3d(-7px, 0, 0);
+    }
+
+    58% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                0
+                12%
+                0
+                0
+            );
+
+        transform:
+            translate3d(-.3px, 0, 0);
+    }
+
+    78% {
+        clip-path:
+            inset(
+                0
+                0
+                0
+                0
+            );
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                0
+                0
+                0
+                0
+            );
+
+        transform: none;
+    }
+}
+
+
+/*//////////////PRONOUNS REVEAL//////////////*/
+
+@keyframes prism-pronouns-in {
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(-4px, 0, 0)
+            scale(.72);
+    }
+
+    68% {
+        opacity: 1;
+
+        transform:
+            translate3d(.3px, 0, 0)
+            scale(1.03);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform: none;
+    }
+}
+
+
+/*//////////////MESSAGE REVEAL//////////////*/
+
+@keyframes prism-message-in {
+    0% {
+        opacity: 0;
+
+        clip-path:
+            inset(
+                0
+                0
+                100%
+                0
+            );
+
+        transform:
+            translate3d(0, 7px, 0);
+    }
+
+    46% {
+        opacity: .70;
+
+        clip-path:
+            inset(
+                0
+                0
+                24%
+                0
+            );
+    }
+
+    76% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                0
+                0
+                0
+                0
+            );
+
+        transform:
+            translate3d(0, -.3px, 0);
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            inset(
+                0
+                0
+                0
+                0
+            );
+
+        transform: none;
+    }
+}
+
+
+/*//////////////MOBILE//////////////*/
+
+@media (max-width: 420px) {
+    .cs-bubble {
+        min-inline-size: 160px;
+
+        --cs-bubble-padding-top: 10px;
+        --cs-bubble-padding-right: 12px;
+        --cs-bubble-padding-bottom: 11px;
+        --cs-bubble-padding-left: 12px;
+    }
+}
+
+
+/*//////////////REDUCED MOTION//////////////*/
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-bubble::before,
+    .cs-prism-art,
+    .cs-prism-rim,
+    .cs-prism-shape,
+    .cs-prism-shine,
+    .cs-avatar,
+    .cs-avatar img,
+    .cs-user,
+    .cs-user--inline,
+    .cs-badges,
+    .cs-badges--inline,
+    .cs-badges img,
+    .cs-badges--inline img,
+    .cs-username,
+    .cs-username--inline,
+    .cs-pronouns,
+    .cs-message {
+        animation: none;
+    }
+
+    .cs-bubble::before {
+        opacity: .5;
+
+        transform:
+            rotate(.65deg);
+    }
+
+    .cs-prism-art,
+    .cs-prism-rim,
+    .cs-prism-shape,
+    .cs-avatar,
+    .cs-avatar img,
+    .cs-user,
+    .cs-user--inline,
+    .cs-badges,
+    .cs-badges--inline,
+    .cs-badges img,
+    .cs-badges--inline img,
+    .cs-username,
+    .cs-username--inline,
+    .cs-pronouns,
+    .cs-message {
+        opacity: 1;
+    }
+
+    .cs-prism-ring {
+        transform:
+            rotate(
+                var(--ring-rotate)
+            );
+    }
+
+    .cs-prism-slab {
+        transform:
+            rotate(
+                var(--slab-rotate)
+            );
+    }
+
+    .cs-prism-diamond {
+        transform:
+            rotate(
+                var(--diamond-rotate)
+            );
+    }
+
+    .cs-prism-beam {
+        transform:
+            rotate(
+                var(--beam-rotate)
+            );
+    }
+
+    .cs-prism-shine {
+        display: none;
+    }
+}</style><link rel="stylesheet" href="/assets/stream/chat.css">
+<body><main id="stream-chat" class="cs-chat cs-chat--bottom-up" data-template="prism-shift" data-avatar="hidden"></main>
+<template id="bubble"><div class="cs-bubble" style="--cs-usercolor: {{usercolor}};">
+
+    <div class="cs-prism-art">
+        <span class="cs-prism-rim"></span>
+
+        <span class="cs-prism-shape cs-prism-ring"></span>
+        <span class="cs-prism-shape cs-prism-slab"></span>
+        <span class="cs-prism-shape cs-prism-diamond"></span>
+        <span class="cs-prism-shape cs-prism-beam"></span>
+        <span class="cs-prism-shape cs-prism-orb"></span>
+
+        <span class="cs-prism-shine"></span>
+    </div>
+
+    <div class="cs-header">
+        <div class="cs-avatar">{{avatar}}</div>
+
+        <div class="cs-user">
+            <span class="cs-badges">{{badges}}</span>
+
+            <span class="cs-username">
+                <span class="cs-pronouns">{{pronouns}}</span>
+                {{username}}
+            </span>
+        </div>
+    </div>
+
+    <div class="cs-content">
+        <span class="cs-user--inline">
+            <span class="cs-badges cs-badges--inline">
+                {{badges}}
+            </span>
+
+            <span class="cs-username--inline" style="--cs-usercolor: {{usercolor}};">
+                <span class="cs-pronouns">{{pronouns}}</span>
+                {{username}}
+            </span>
+        </span>
+
+        <div class="cs-message">{{message}}</div>
+    </div>
+
+</div></template><script src="/assets/stream/chat.js" defer></script></body></html>

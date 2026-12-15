@@ -54,6 +54,7 @@
     "more": "Mehr Templates",
     "details": "Details ansehen",
     "overlay": "Chat-Overlay",
+    "streamZoomHint": "Mit der Maus vergrößern",
     "pause": "Pausieren",
     "play": "Abspielen",
     "pausePreviews": "Vorschauen pausieren",
@@ -77,6 +78,10 @@
     "guides": "Ratgeber"
   },
   "home": {
+    "streamFeature": "Chat-Designs im Stream erleben",
+    "streamFeatureLink": "{name} entdecken",
+    "streamDetail": "{name} im Stream",
+    "streamOfficialPreview": "{name} in Aktion",
     "hero": [
       "Chat mit",
       "Charakter"

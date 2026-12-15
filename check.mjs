@@ -10,6 +10,7 @@ const config = JSON.parse(await readFile('site.config.json', 'utf8'));
 const original = JSON.parse(await readFile('source/catalog.json', 'utf8'));
 const catalog = JSON.parse(await readFile('out/assets/catalog.json', 'utf8'));
 const skinCatalog = JSON.parse(await readFile('source/skins.json', 'utf8'));
+const streamTemplates = JSON.parse(await readFile('source/stream-templates.json', 'utf8'));
 const baseRoutes = ['/', ...catalog.map(item => `/overlays/${item.slug}/`), ...categories.map(item => `/styles/${item.slug}/`), '/ratgeber/chat-overlay-auswaehlen/', guidesPath, ...guideSlugs.map(articlePath)];
 const entries = locales.flatMap(locale => baseRoutes.map(base => ({ locale, base, route: localizePath(base, locale) })));
 const routes = entries.map(entry => entry.route);
@@ -27,7 +28,7 @@ for (const { file, locale, base, route } of files) {
   assert(title && !titles.has(title), `Missing/duplicate title: ${file}`); titles.add(title);
   assert(description && !descriptions.has(description), `Missing/duplicate description: ${file}`); descriptions.add(description);
   const robots = [...html.matchAll(/<meta name="robots" content="([^"]*)"/g)].map(match => match[1]);
-  assert(robots.some(value => config.indexable ? /(^|,\s*)index(,|$)/.test(value) : value.includes('noindex')), `Robots: ${file}`);
+  assert(robots.some(value => base === '/404.html' || !config.indexable ? value.includes('noindex') : /(^|,\s*)index(,|$)/.test(value)), `Robots: ${file}`);
   assert(html.includes(`rel="canonical" href="${config.origin}${route}"`), `Canonical: ${file}`);
   if (base !== '/404.html') {
     for (const lang of [...locales, 'x-default']) {
@@ -52,6 +53,11 @@ for (const { file, locale, base, route } of files) {
   }
 }
 assert.equal(catalog.length, 40);
+assert.deepEqual(new Set(streamTemplates), new Set(catalog.map(item => item.slug)), 'Every template needs a stream preview');
+for (const slug of streamTemplates) {
+  const stream = await readFile(path.join(root, 'assets/stream/chat', `${slug}.html`), 'utf8');
+  assert(stream.includes('{{username}}') && stream.includes('{{message}}'), `Stream preview message slots: ${slug}`);
+}
 assert.equal(routes.length, new Set(routes).size, 'Every localized route must be unique');
 assert.equal(guideSlugs.length, 18, 'Existing guides, makeover and two ChatStyle guides');
 for (const item of catalog) {

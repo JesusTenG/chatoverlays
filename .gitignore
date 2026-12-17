@@ -5,7 +5,7 @@ source/*.html
 *.log
 qa/
 .next/
-out/
+/out/
 dist/
 *.tsbuildinfo
 .env*

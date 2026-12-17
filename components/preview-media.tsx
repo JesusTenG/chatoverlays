@@ -8,6 +8,7 @@ import type { Template } from '@/lib/catalog';
 import { useVideoState } from './video-provider';
 import { ChatStyleLogo } from './site-chrome';
 import { useStreamChatDocument } from './stream-chat-document';
+import { chatStyleOutboundPath } from '@/lib/outbound.mjs';
 
 export function PreviewMedia({ template, mode, active = true, externalUrl }: { template: Pick<Template, 'slug' | 'name' | 'image' | 'video'>; mode: 'hero' | 'hover' | 'detail' | 'stream'; active?: boolean; externalUrl?: string }) {
   const { locale, t } = useLocale();
@@ -103,7 +104,7 @@ export function PreviewMedia({ template, mode, active = true, externalUrl }: { t
       </div>
     </div>}
   </div>;
-  if (externalUrl) return <a ref={node => { mediaRef.current = node; }} className={`${mediaClass} community-preview`} href={externalUrl} target="_blank" rel="noopener" aria-label={`${template.name} – ChatStyle (${t.ui.newTab})`}>{media}<span className="community-brand"><ChatStyleLogo/></span></a>;
+  if (externalUrl) return <a ref={node => { mediaRef.current = node; }} className={`${mediaClass} community-preview`} href={chatStyleOutboundPath(externalUrl)} target="_blank" rel="noopener" aria-label={`${template.name} – ChatStyle (${t.ui.newTab})`}>{media}<span className="community-brand"><ChatStyleLogo/></span></a>;
   if (mode !== 'detail') return <Link ref={node => { mediaRef.current = node; }} prefetch={false} className={mediaClass} data-preview={template.slug} href={localizePath(`/overlays/${template.slug}/`, locale)} aria-label={`${template.name} – ${t.ui.details}`}>{media}</Link>;
   return <div className="detail-preview"><div ref={node => { mediaRef.current = node; }} className={mediaClass}>{media}</div></div>;
 }

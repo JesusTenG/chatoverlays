@@ -6,6 +6,7 @@ import config from '@/site.config.json';
 import type { Category } from '@/lib/catalog';
 import { localizePath } from '@/lib/routing.mjs';
 import { useLocale } from './locale-provider';
+import { chatStyleOutboundPath } from '@/lib/outbound.mjs';
 
 export function BrandMark() {
   return <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M25 6H9a4 4 0 0 0-4 4v14l6-5h14a4 4 0 0 0 4-4v-5a4 4 0 0 0-4-4Z" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"/><path d="M16 24v3a4 4 0 0 0 4 4h9l6 5V19a4 4 0 0 0-4-4" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg>;
@@ -17,7 +18,7 @@ export function ChatStyleLogo() {
 
 export function ChatStyleLink({ href = config.creatorUrl, children, className = '', id }: { href?: string; children?: ReactNode; className?: string; id?: string }) {
   const { t } = useLocale();
-  return <a id={id} className={`chatstyle-link ${className}`} href={href} target="_blank" rel="noopener">
+  return <a id={id} className={`chatstyle-link ${className}`} href={chatStyleOutboundPath(href)} target="_blank" rel="noopener">
     {children ?? <ChatStyleLogo/>}<span className="sr-only"> ({t.ui.newTab})</span>
   </a>;
 }
